@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Japanese Core // Lexicon</title>
-  
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Japanese%20Core%20%2F%2F%20Lexicon%22%2C%22short_name%22%3A%22Lexicon%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23090a0c%22%2C%22theme_color%22%3A%22%23090a0c%22%7D" />
+
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#090a0c" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -23,7 +23,7 @@
       --text: #f0f1f4;
       --text-muted: #848794;
       --text-dim: #535560;
-      
+
       --accent: #ededed;
       --accent-green: #10b981;
       --accent-cyan: #06b6d4;
@@ -126,6 +126,7 @@
     }
     .btn:active { transform: scale(0.98); }
     .btn:hover { background: var(--surface-hover); border-color: var(--border-hover); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); font-weight: 600; }
     .btn-primary:hover { opacity: 0.92; background: var(--text); }
     .btn-danger { background: rgba(225, 29, 72, 0.12); color: var(--danger); border-color: rgba(225, 29, 72, 0.35); }
@@ -186,7 +187,7 @@
       flex: 1;
       min-width: 52px;
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
       padding: 0.35rem 0.25rem;
       display: flex;
       flex-direction: column;
@@ -253,7 +254,47 @@
     .dash-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .dash-course-title { font-size: clamp(0.95rem, 4vw, 1.05rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
     .dash-course-desc { font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: 0.15rem; }
-    
+
+    .group-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.55rem;
+    }
+    .group-pill {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .group-pill:hover { border-color: var(--border-hover); color: var(--text); }
+    .group-pill.active {
+      background: var(--accent-cyan-glow);
+      color: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    .corpus-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.5rem 0.75rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
     .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.65rem; }
     .dash-card {
       background: var(--surface);
@@ -306,6 +347,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 0.75rem;
+      gap: 0.5rem;
     }
 
     .mastery-test-banner {
@@ -534,6 +576,16 @@
       transition: all 0.15s;
     }
 
+    .match-complete-banner {
+      display: none;
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 0.5rem;
+    }
+
     .sentence-pagination-bar {
       display: flex;
       justify-content: space-between;
@@ -568,7 +620,7 @@
       font-size: 0.76rem;
     }
     .review-search:focus { outline: none; border-color: var(--text-muted); }
-    
+
     .review-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -837,7 +889,7 @@
       border-radius: var(--radius);
       width: 100%;
       max-width: 680px;
-      height: min(540px, 92vh);
+      height: min(560px, 92vh);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -855,7 +907,7 @@
     }
     .modal-body { flex: 1; display: flex; overflow: hidden; }
     .modal-sidebar {
-      width: 160px;
+      width: 165px;
       background: var(--surface-subtle);
       border-right: 1px solid var(--border);
       padding: 0.45rem;
@@ -989,7 +1041,7 @@
             <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
             Cohort Mastered // Validation Ready
           </div>
-          <div class="mastery-test-sub">All words in current batch learned. Test to unlock next cohort!</div>
+          <div class="mastery-test-sub">All words in current batch learned. Score 100% to unlock next cohort!</div>
         </div>
         <button class="btn btn-primary" style="padding: 0.35rem 0.65rem; font-size: 0.72rem;" onclick="startCohortValidationTest()">
           Validate Cohort
@@ -1001,18 +1053,33 @@
         <div class="dash-hero">
           <div class="dash-hero-top">
             <div>
-              <div class="dash-course-title" id="dashCourseTitle">JLPT N5–N4 Daily Core</div>
-              <div class="dash-course-desc" id="dashCourseDesc">Curriculum Scope: Authentic Japanese Core</div>
+              <div class="dash-course-title" id="dashCourseTitle">Top 1,000 Most Common</div>
+              <div class="dash-course-desc" id="dashCourseDesc">Loading corpus...</div>
             </div>
             <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;" onclick="switchDailyCohort()">
               Next Batch
               <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-dim); font-family: var(--font-mono); margin-top: 0.45rem; border-top: 1px solid var(--border); padding-top: 0.4rem;">
+
+          <div class="group-pills" id="dashGroupPills">
+            <button class="group-pill active" data-group="1k" onclick="selectWordGroup('1k')">Top 1,000</button>
+            <button class="group-pill" data-group="2k" onclick="selectWordGroup('2k')">2,000</button>
+            <button class="group-pill" data-group="4k" onclick="selectWordGroup('4k')">4,000</button>
+            <button class="group-pill" data-group="6k" onclick="selectWordGroup('6k')">6,000+</button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--text-dim); font-family: var(--font-mono); margin-top: 0.55rem; border-top: 1px solid var(--border); padding-top: 0.4rem;">
             <span id="dashCohortLabel">Cohort #01 Active</span>
             <span id="dashEstCompletion">Est: ~25 days</span>
           </div>
+        </div>
+
+        <div class="corpus-bar" id="corpusStatusBar">
+          <span id="corpusStatusText">Core offline baseline ready</span>
+          <button class="btn" id="btnSyncCorpus" style="padding: 0.2rem 0.45rem; font-size: 0.65rem;" onclick="CorpusEngine.syncAll(true)">
+            Sync Full Packs
+          </button>
         </div>
 
         <div class="dash-grid">
@@ -1076,7 +1143,7 @@
           <div class="dash-card">
             <div>
               <div class="dash-card-label">
-                <span>TOTAL MASTERED</span>
+                <span>GROUP MASTERED</span>
                 <span id="dashTotalPct">0%</span>
               </div>
               <div class="dash-card-num"><span id="dashTotalNum">0</span> / <span id="dashTierTarget">1,000</span></div>
@@ -1107,36 +1174,25 @@
           </div>
         </div>
 
-        <div class="dash-section-title">Curriculum Distribution</div>
-        <div class="tier-stat-row">
-          <span>Tier 1: Daily Core (N5–N4 Everyday Essentials)</span>
-          <strong id="dashTier1Count" style="font-family: var(--font-mono);">0 / 0</strong>
-        </div>
-        <div class="tier-stat-row">
-          <span>Tier 2: Intermediate (N3 Fluency)</span>
-          <strong id="dashTier2Count" style="font-family: var(--font-mono);">0 / 0</strong>
-        </div>
-        <div class="tier-stat-row">
-          <span>Tier 3: Advanced (N2–N1 Professional)</span>
-          <strong id="dashTier3Count" style="font-family: var(--font-mono);">0 / 0</strong>
-        </div>
+        <div class="dash-section-title">Frequency Group Distribution</div>
+        <div id="dashGroupBreakdown"></div>
       </section>
 
       <!-- 2. FLASHCARDS -->
       <section id="tab-cards" style="display: none;">
         <div class="card-space" onclick="flipCard()">
           <div class="card-flipper" id="cardFlipper">
-            
+
             <div class="card-side">
               <div class="card-top">
                 <span id="cardIndexLabel">01 / 40</span>
                 <span class="card-status-tag" id="cardStatusTag">NEW</span>
                 <div class="audio-group" onclick="event.stopPropagation()">
-                  <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord.kana, state.speed)">
+                  <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord ? currentWord.kana : '', state.speed)">
                     <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                     Listen
                   </button>
-                  <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord.kana, 0.6)">
+                  <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord ? currentWord.kana : '', 0.6)">
                     <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     Slow
                   </button>
@@ -1155,7 +1211,7 @@
 
               <div class="card-bot">
                 <span>Tap card to flip for meaning & sentence</span>
-                <span id="cardTierTag">Tier 1</span>
+                <span id="cardTierTag">Top 1,000</span>
               </div>
             </div>
 
@@ -1168,14 +1224,14 @@
               <div class="card-mid">
                 <div class="meaning-text" id="cardEnglish">--</div>
                 <div style="display: flex; gap: 0.35rem; align-items: center; justify-content: center; margin-bottom: 0.35rem;">
-                  <span class="tier-label" id="cardBackTier">JLPT Core</span>
+                  <span class="tier-label" id="cardBackTier">Top 1,000</span>
                   <span class="category-badge" id="cardBackCategory">NOUN</span>
                 </div>
 
                 <div class="card-example-box" onclick="event.stopPropagation()">
                   <div class="card-example-header">
                     <span>EXAMPLE SENTENCE</span>
-                    <button class="btn btn-icon" style="padding: 2px 6px; font-size: 0.62rem;" onclick="AudioEngine.speak(currentWord.exJa, state.speed)" title="Listen to Sentence">
+                    <button class="btn btn-icon" style="padding: 2px 6px; font-size: 0.62rem;" onclick="AudioEngine.speak(currentWord && currentWord.exJa ? currentWord.exJa : (currentWord ? currentWord.kana : ''), state.speed)" title="Listen to Sentence">
                       <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                       Sentence
                     </button>
@@ -1210,7 +1266,7 @@
       <!-- 3. RAPID MEMORY FLUSH -->
       <section id="tab-flush" style="display: none;">
         <div class="flush-shell">
-          
+
           <div id="flushViewConfig">
             <div class="flush-card">
               <div class="flush-top-row">
@@ -1259,7 +1315,7 @@
                 <label class="form-label">Vocabulary Source</label>
                 <select class="input-control" id="flushSourceSelect">
                   <option value="cohort-unlearned" selected>Active Cohort (Unlearned Only)</option>
-                  <option value="tier-unlearned">Current Tier (Unlearned Words Only)</option>
+                  <option value="group-unlearned">Current Word Group (Unlearned Only)</option>
                   <option value="all-unlearned">All Unlearned Curriculum</option>
                 </select>
               </div>
@@ -1357,11 +1413,11 @@
             </div>
 
             <div style="display: flex; gap: 0.35rem; margin-bottom: 0.65rem;">
-              <button class="btn btn-cyan" style="flex: 1;" onclick="switchFlushView('config')">
+              <button class="btn btn-cyan" style="flex: 1;" onclick="cancelFlushToConfig()">
                 <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
                 New Burst
               </button>
-              <button class="btn btn-primary" style="flex: 1;" onclick="markAllFlushCorrectAsLearned()">
+              <button class="btn btn-primary" id="btnFlushCommit" style="flex: 1;" onclick="markAllFlushCorrectAsLearned()">
                 <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 Commit Correct Words
               </button>
@@ -1377,7 +1433,7 @@
       <!-- 4. REVIEW DIRECTORY -->
       <section id="tab-review" style="display: none;">
         <div class="review-filter-box">
-          <input type="text" class="review-search" id="reviewSearchInput" placeholder="Filter mastered words..." oninput="renderReviewList()">
+          <input type="text" class="review-search" id="reviewSearchInput" placeholder="Filter mastered words (kanji, kana, romaji, English)..." oninput="debouncedReviewRender()">
         </div>
         <div style="font-size: 0.68rem; color: var(--text-dim); font-family: var(--font-mono); margin-bottom: 0.55rem;" id="reviewCountLabel">
           Showing 0 learned words
@@ -1391,18 +1447,23 @@
           <div class="test-box">
             <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 0.68rem; color: var(--text-dim); font-family: var(--font-mono);" id="testProgressLabel">Queue: 0 / 0</span>
-              <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentTestWord ? currentTestWord.kana : '', state.speed)">
-                <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                Audio
-              </button>
+              <div style="display: flex; gap: 0.3rem;">
+                <button class="btn" id="btnCancelValidation" style="display: none; padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="cancelCohortValidation()">
+                  Exit Validation
+                </button>
+                <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentTestWord ? currentTestWord.kana : '', state.speed)">
+                  <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                  Audio
+                </button>
+              </div>
             </div>
-            
+
             <div class="test-word-jp" id="testKanji">--</div>
             <div class="test-word-reading" id="testKana">--</div>
             <div class="test-word-phonetic" id="testPhonetic">[ -- ]</div>
 
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;" id="testInstruction">
-              Choose the correct definition. Wrong answers drop interval stage.
+              Choose the correct definition. Wrong answers re-queue and drop interval stage.
             </div>
 
             <div class="test-options-grid" id="testOptionsGrid"></div>
@@ -1412,12 +1473,14 @@
           <div style="margin-bottom: 0.5rem; color: var(--accent-green);">
             <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
           </div>
-          <div>All clear! No words currently due for SRS review.</div>
-          <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem;">Practice new cards or test mastered vocabulary.</div>
-          <button class="btn" style="margin-top: 0.85rem;" onclick="startCustomReviewTest()">
-            <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
-            Test Mastered Words
-          </button>
+          <div id="testSummaryTitle">All clear! No words currently due for SRS review.</div>
+          <div id="testSummarySub" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem;">Practice new cards or test mastered vocabulary.</div>
+          <div style="display: flex; gap: 0.45rem; justify-content: center; margin-top: 0.85rem;">
+            <button class="btn" onclick="startCustomReviewTest()">
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              Practice Mastered (20)
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1451,6 +1514,14 @@
           </button>
         </div>
         <div class="match-grid count-8" id="matrixGrid"></div>
+        <div class="match-complete-banner" id="matchCompleteBanner">
+          <div style="color: var(--accent-green); margin-bottom: 0.4rem;">
+            <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem;">All Pairs Matched!</div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.75rem;">Ready for another randomized round?</div>
+          <button class="btn btn-primary" onclick="dealMatch()">Deal Next Round</button>
+        </div>
       </section>
     </main>
 
@@ -1508,7 +1579,7 @@
     <div class="modal-window">
       <div class="modal-header">
         <span>System Preferences</span>
-        <button class="btn btn-icon" onclick="toggleSettings(false)">
+        <button class="btn btn-icon" onclick="cancelSettings()">
           <svg class="icon" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
@@ -1517,7 +1588,7 @@
         <div class="modal-sidebar">
           <button id="sideBtn-general" class="sidebar-btn active" onclick="switchSettingsPanel('general')">General</button>
           <button id="sideBtn-voice" class="sidebar-btn" onclick="switchSettingsPanel('voice')">Voice & Audio</button>
-          <button id="sideBtn-curriculum" class="sidebar-btn" onclick="switchSettingsPanel('curriculum')">Vocabulary Tiers</button>
+          <button id="sideBtn-curriculum" class="sidebar-btn" onclick="switchSettingsPanel('curriculum')">Word Groups</button>
           <button id="sideBtn-progression" class="sidebar-btn" onclick="switchSettingsPanel('progression')">Progression Logic</button>
           <button id="sideBtn-background" class="sidebar-btn" onclick="switchSettingsPanel('background')">Background</button>
           <button id="sideBtn-legal" class="sidebar-btn" onclick="switchSettingsPanel('legal')">Legal & Citations</button>
@@ -1533,9 +1604,16 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">PWA Service Worker</label>
-              <div style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem; line-height: 1.4;">
-                Offline caching active. Complete local vocabulary access without internet requirement.
+              <label class="form-label">Offline & Corpus Sync</label>
+              <div id="cfgSwStatus" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem; line-height: 1.4;">
+                IndexedDB offline vocabulary cache active.
+              </div>
+              <div style="display: flex; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                <button class="btn btn-cyan" onclick="CorpusEngine.syncAll(true)">Sync Full 1k–6k+ Packs</button>
+                <label class="btn" style="cursor: pointer;">
+                  Import JSON / CSV Deck
+                  <input type="file" id="cfgDeckUpload" accept=".json,.csv" style="display: none;" onchange="handleDeckImport(event)">
+                </label>
               </div>
             </div>
           </div>
@@ -1568,17 +1646,26 @@
 
           <div class="panel" id="panel-curriculum">
             <div class="form-group">
-              <label class="form-label">Vocabulary Scope & Tier Depth</label>
-              <select class="input-control" id="cfgTier">
-                <option value="1" selected>Tier 1: Daily Core (JLPT N5–N4 Top Frequency Essentials)</option>
-                <option value="2">Tier 1 + 2: Intermediate (JLPT N5–N3 Everyday + Fluency)</option>
-                <option value="3">Tier 1 + 2 + 3: Full Lexicon (JLPT N5–N1 Complete Scope)</option>
+              <label class="form-label">Frequency Word Group</label>
+              <select class="input-control" id="cfgWordGroup">
+                <option value="1k">Top 1,000 Most Common (Core Survival)</option>
+                <option value="2k">2,000 Words (Everyday Fluency)</option>
+                <option value="4k">4,000 Words (Intermediate / Media)</option>
+                <option value="6k">6,000+ Words (Full JLPT N5–N1 Scope)</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Daily Batch Size</label>
-              <input type="number" class="input-control" id="cfgGoal" min="5" max="50" value="40">
+              <label class="form-label">Group Scope Mode</label>
+              <select class="input-control" id="cfgGroupScope">
+                <option value="band">Selected Band Only (e.g., 1,001–2,000 only)</option>
+                <option value="cumulative">Cumulative (Include all easier groups up to selection)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Daily Batch Size (5–100)</label>
+              <input type="number" class="input-control" id="cfgGoal" min="5" max="100" value="40">
             </div>
 
             <div class="dash-section-title" style="margin-top: 0.8rem;">Category Inclusions</div>
@@ -1600,7 +1687,7 @@
                 <input type="checkbox" class="switch-input" id="cfgCatAdverbs" checked>
               </label>
               <label class="switch-label">
-                <span>Nouns (Essential Lexicon & Concepts)</span>
+                <span>Nouns & Expressions (Core Lexicon)</span>
                 <input type="checkbox" class="switch-input" id="cfgCatNouns" checked>
               </label>
             </div>
@@ -1654,17 +1741,22 @@
             <div class="legal-card">
               <div class="legal-title">
                 <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                Software License & Warranty Disclaimer
+                Software License & Vocabulary Citations
               </div>
-              <div class="legal-body">Distributed under the MIT Open Source License.</div>
-              <div class="legal-mono">THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NONINFRINGEMENT.</div>
+              <div class="legal-body">
+                Application distributed under the MIT License. Extended frequency &amp; JLPT datasets automatically synced from open-licensed community corpora:
+              </div>
+              <div class="legal-mono">• Kanjikana Core 1000 (CC BY 4.0) — https://kanjikana.com/en/words/core-1000
+• OpenJLPT Vocabulary &amp; Examples (JMdict / EDRDG &amp; Tatoeba CC BY 2.0 FR) — github.com/evanclan/OpenJLPT
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</div>
             </div>
           </div>
         </div>
       </div>
 
       <div style="padding: 0.6rem 0.9rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 0.35rem;">
-        <button class="btn" onclick="toggleSettings(false)">Cancel</button>
+        <button class="btn" onclick="cancelSettings()">Cancel</button>
         <button class="btn btn-primary" onclick="saveSettings()">Save</button>
       </div>
     </div>
@@ -1672,7 +1764,7 @@
 
   <script>
     // =========================================================================
-    // SAFE STORAGE INTERFACE (PREVENTS CRASHES IN RESTRICTED / VS CODE WEBVIEWS)
+    // SAFE STORAGE INTERFACE
     // =========================================================================
     const SafeStorage = {
       _mem: {},
@@ -1715,6 +1807,100 @@
         delete this._mem[key];
       }
     };
+
+    // =========================================================================
+    // KANA -> ROMAJI & PHONETIC AUTO-GENERATOR (FOR AUTO-SYNCED / IMPORTED WORDS)
+    // =========================================================================
+    const KanaUtil = {
+      toHiragana(str) {
+        return (str || '').replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+      },
+      MAP: {
+        'きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho',
+        'ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo',
+        'ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo',
+        'りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo',
+        'じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo',
+        'ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo','ふぁ':'fa','ふぃ':'fi','ふぇ':'fe','ふぉ':'fo',
+        'てぃ':'ti','でぃ':'di','ちぇ':'che','しぇ':'she','じぇ':'je','うぃ':'wi','うぇ':'we','うぉ':'wo',
+        'あ':'a','い':'i','う':'u','え':'e','お':'o',
+        'か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko',
+        'さ':'sa','し':'shi','す':'su','せ':'se','そ':'so',
+        'た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to',
+        'な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no',
+        'は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho',
+        'ま':'ma','み':'mi','む':'mu','め':'me','も':'mo',
+        'や':'ya','ゆ':'yu','よ':'yo',
+        'ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro',
+        'わ':'wa','を':'o','ん':'n',
+        'が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go',
+        'ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo',
+        'だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do',
+        'ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo',
+        'ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po',
+        'ぁ':'a','ぃ':'i','ぅ':'u','ぇ':'e','ぉ':'o','ゃ':'ya','ゅ':'yu','ょ':'yo','っ':''
+      },
+      toRomaji(kana) {
+        const hira = this.toHiragana(kana).replace(/[〜～・\s]/g, '');
+        let out = '';
+        let syllables = [];
+        for (let i = 0; i < hira.length; i++) {
+          const ch = hira[i];
+          if (ch === 'ー') {
+            if (out.length > 0) {
+              const last = out[out.length - 1];
+              if ('aeiou'.includes(last)) out += last;
+            }
+            continue;
+          }
+          if (ch === 'っ') {
+            const next2 = hira.slice(i + 1, i + 3);
+            const next1 = hira[i + 1];
+            const nxt = this.MAP[next2] || this.MAP[next1] || '';
+            if (nxt && !'aeiou'.includes(nxt[0])) {
+              out += (nxt.startsWith('ch') ? 't' : nxt[0]);
+            }
+            continue;
+          }
+          const pair = hira.slice(i, i + 2);
+          if (this.MAP[pair]) {
+            out += this.MAP[pair];
+            syllables.push(this.MAP[pair]);
+            i++;
+          } else if (this.MAP[ch]) {
+            out += this.MAP[ch];
+            if (ch === 'ん' && syllables.length > 0) {
+              syllables[syllables.length - 1] += 'n';
+            } else {
+              syllables.push(this.MAP[ch]);
+            }
+          } else {
+            out += ch;
+          }
+        }
+        return {
+          romaji: out || kana,
+          phonetic: syllables.join('-') || out || kana
+        };
+      }
+    };
+
+    // =========================================================================
+    // WORD GROUPS CONFIGURATION (1,000 / 2,000 / 4,000 / 6,000+)
+    // =========================================================================
+    const WORD_GROUPS = [
+      { id: '1k', label: 'Top 1,000 Most Common', short: 'Top 1,000', minRank: 1,    maxRank: 1000, desc: 'Core Survival (Ranks 1–1,000)' },
+      { id: '2k', label: '2,000 Common Words',    short: '2,000',     minRank: 1001, maxRank: 2000, desc: 'Everyday Fluency (Ranks 1,001–2,000)' },
+      { id: '4k', label: '4,000 Intermediate',    short: '4,000',     minRank: 2001, maxRank: 4000, desc: 'Intermediate & Media (Ranks 2,001–4,000)' },
+      { id: '6k', label: '6,000+ Full Lexicon',   short: '6,000+',    minRank: 4001, maxRank: 99999, desc: 'Advanced JLPT N2–N1 (Ranks 4,001+)' }
+    ];
+
+    function getWordGroupId(word) {
+      if (word.group && WORD_GROUPS.some(g => g.id === word.group)) return word.group;
+      const r = word.rank || (word.tier === 1 ? 500 : word.tier === 2 ? 1500 : 4500);
+      const found = WORD_GROUPS.find(g => r >= g.minRank && r <= g.maxRank);
+      return found ? found.id : '6k';
+    }
 
     // =========================================================================
     // TIME TRACKING
@@ -1801,9 +1987,11 @@
         const cleanUser = this.clean(userInput);
         if (!cleanUser) return { match: false, status: 'wrong', dist: 99 };
 
-        const candidates = (targetDefinition || '')
+        // Strip parenthetical hints like "(weather)" or "(with neg)" BEFORE splitting
+        const strippedTarget = (targetDefinition || '').replace(/\([^)]*\)/g, '');
+        const candidates = strippedTarget
           .toLowerCase()
-          .split(/[\/,;()]/)
+          .split(/[\/,;]/)
           .map(s => this.clean(s))
           .filter(Boolean);
 
@@ -1829,171 +2017,489 @@
     };
 
     // =========================================================================
-    // AUTHENTIC JAPANESE VOCABULARY CORPUS WITH IMMUTABLE STRING KEYS
+    // BUILT-IN OFFLINE BASELINE CORPUS (127 CURATED WORDS)
     // =========================================================================
-    const RAW_VOCAB_DB = [
-      // -------------------------------------------------------------
-      // TIER 1: ESSENTIAL PARTICLES (助詞)
-      // -------------------------------------------------------------
-      { key: "p_wa", tier: 1, cat: "particle", kanji: "は", kana: "は", romaji: "wa", phonetic: "wah", en: "Topic marker", exJa: "これは本です。", exKana: "これ は ほん です。", exRomaji: "kore wa hon desu", exPhonetic: "koh-reh wah hon dess", exEn: "This is a book." },
-      { key: "p_ga", tier: 1, cat: "particle", kanji: "が", kana: "が", romaji: "ga", phonetic: "gah", en: "Subject marker", exJa: "猫がいます。", exKana: "ねこ が います。", exRomaji: "neko ga imasu", exPhonetic: "neh-koh gah ee-mahss", exEn: "There is a cat." },
-      { key: "p_o", tier: 1, cat: "particle", kanji: "を", kana: "を", romaji: "o", phonetic: "oh", en: "Direct object marker", exJa: "ご飯を食べます。", exKana: "ごはん を たべます。", exRomaji: "gohan o tabemasu", exPhonetic: "goh-hahn oh tah-beh-mahss", exEn: "I eat rice." },
-      { key: "p_ni", tier: 1, cat: "particle", kanji: "に", kana: "に", romaji: "ni", phonetic: "nee", en: "Target / At / To", exJa: "東京に行きます。", exKana: "とうきょう に いきます。", exRomaji: "toukyou ni ikimasu", exPhonetic: "toh-kyoh nee ee-kee-mahss", exEn: "I go to Tokyo." },
-      { key: "p_de", tier: 1, cat: "particle", kanji: "で", kana: "で", romaji: "de", phonetic: "deh", en: "By means of / At place", exJa: "電車で行きます。", exKana: "でんしゃ で いきます。", exRomaji: "densha de ikimasu", exPhonetic: "den-shah deh ee-kee-mahss", exEn: "I go by train." },
-      { key: "p_to", tier: 1, cat: "particle", kanji: "と", kana: "と", romaji: "to", phonetic: "toh", en: "And / Together with", exJa: "友達と話します。", exKana: "ともだち と はなします。", exRomaji: "tomodachi to hanashimasu", exPhonetic: "toh-moh-dah-chee toh hah-nah-shee-mahss", exEn: "I talk with a friend." },
-      { key: "p_mo", tier: 1, cat: "particle", kanji: "も", kana: "も", romaji: "mo", phonetic: "moh", en: "Also / Too", exJa: "私も行きます。", exKana: "わたし も いきます。", exRomaji: "watashi mo ikimasu", exPhonetic: "wah-tah-shee moh ee-kee-mahss", exEn: "I will go too." },
-      { key: "p_e", tier: 1, cat: "particle", kanji: "へ", kana: "へ", romaji: "e", phonetic: "eh", en: "Towards / Direction", exJa: "家へ帰ります。", exKana: "いえ へ かえります。", exRomaji: "ie e kaerimasu", exPhonetic: "ee-eh eh kah-eh-ree-mahss", exEn: "I return home." },
-      { key: "p_kara", tier: 1, cat: "particle", kanji: "から", kana: "から", romaji: "kara", phonetic: "kah-rah", en: "From / Since", exJa: "駅から歩きます。", exKana: "えき から あるきます。", exRomaji: "eki kara arukimasu", exPhonetic: "eh-kee kah-rah ah-roo-kee-mahss", exEn: "I walk from the station." },
-      { key: "p_made", tier: 1, cat: "particle", kanji: "まで", kana: "まで", romaji: "made", phonetic: "mah-deh", en: "Until / Up to", exJa: "五時まで勉強します。", exKana: "ごじ まで べんきょう します。", exRomaji: "goji made benkyou shimasu", exPhonetic: "goh-jee mah-deh ben-kyoh shee-mahss", exEn: "I study until 5 o'clock." },
-      { key: "p_dake", tier: 1, cat: "particle", kanji: "だけ", kana: "だけ", romaji: "dake", phonetic: "dah-keh", en: "Only / Merely", exJa: "一つだけあります。", exKana: "ひとつ だけ あります。", exRomaji: "hitotsu dake arimasu", exPhonetic: "hee-toh-tsoo dah-keh ah-ree-mahss", exEn: "There is only one." },
-      { key: "p_yori", tier: 1, cat: "particle", kanji: "より", kana: "より", romaji: "yori", phonetic: "yoh-ree", en: "More than / Compared to", exJa: "飛行機は新幹線より速いです。", exKana: "ひこうき は しんかんせん より はやい です。", exRomaji: "hikouki wa shinkansen yori hayai desu", exPhonetic: "hee-koh-kee wah sheen-kahn-sen yoh-ree hah-yye dess", exEn: "Airplanes are faster than bullet trains." },
-      { key: "p_hodo", tier: 1, cat: "particle", kanji: "ほど", kana: "ほど", romaji: "hodo", phonetic: "hoh-doh", en: "To the extent of / As much as", exJa: "昨日ほど寒くないです。", exKana: "きのう ほど さむくない です。", exRomaji: "kinou hodo samukunai desu", exPhonetic: "kee-noh hoh-doh sah-moo-koo-nye dess", exEn: "It is not as cold as yesterday." },
-      { key: "p_nado", tier: 1, cat: "particle", kanji: "など", kana: "など", romaji: "nado", phonetic: "nah-doh", en: "And so on / Such as", exJa: "本やノートなどを買いました。", exKana: "ほん や ノート など を かいました。", exRomaji: "hon ya nooto nado o kaimashita", exPhonetic: "hon yah noh-toh nah-doh oh kye-mah-shee-tah", exEn: "I bought books, notebooks, and so forth." },
-      { key: "p_shika", tier: 1, cat: "particle", kanji: "しか", kana: "しか", romaji: "shika", phonetic: "shee-kah", en: "Nothing but / Only (with neg)", exJa: "百円しかありません。", exKana: "ひゃくえん しか ありません。", exRomaji: "hyakuen shika arimasen", exPhonetic: "hyah-koo-en shee-kah ah-ree-mah-sen", exEn: "I only have one hundred yen." },
-      { key: "p_ne", tier: 1, cat: "particle", kanji: "ね", kana: "ね", romaji: "ne", phonetic: "neh", en: "Right? / Isn't it?", exJa: "いい天気ですね。", exKana: "いい てんき です ね。", exRomaji: "ii tenki desu ne", exPhonetic: "ee ten-kee dess neh", exEn: "Nice weather, isn't it?" },
-      { key: "p_yo", tier: 1, cat: "particle", kanji: "よ", kana: "よ", romaji: "yo", phonetic: "yoh", en: "Emphasis / I assure you", exJa: "これは美味しいですよ。", exKana: "これ は おいしい です よ。", exRomaji: "kore wa oishii desu yo", exPhonetic: "koh-reh wah oy-shee dess yoh", exEn: "This is really delicious, you know." },
-      { key: "p_ka", tier: 1, cat: "particle", kanji: "か", kana: "か", romaji: "ka", phonetic: "kah", en: "Question marker / Or", exJa: "行きますか。", exKana: "いきます か。", exRomaji: "ikimasu ka", exPhonetic: "ee-kee-mahss kah", exEn: "Will you go?" },
-      { key: "p_no", tier: 1, cat: "particle", kanji: "の", kana: "の", romaji: "no", phonetic: "noh", en: "Possessive / Of", exJa: "私の車です。", exKana: "わたし の くるま です。", exRomaji: "watashi no kuruma desu", exPhonetic: "wah-tah-shee noh koo-roo-mah dess", exEn: "It is my car." },
+    const BUILTIN_VOCAB_DB = [
+      // TIER 1: ESSENTIAL PARTICLES
+      { key: "p_wa", rank: 1, tier: 1, cat: "particle", kanji: "は", kana: "は", romaji: "wa", phonetic: "wah", en: "Topic marker", exJa: "これは本です。", exKana: "これ は ほん です。", exRomaji: "kore wa hon desu", exPhonetic: "koh-reh wah hon dess", exEn: "This is a book." },
+      { key: "p_ga", rank: 2, tier: 1, cat: "particle", kanji: "が", kana: "が", romaji: "ga", phonetic: "gah", en: "Subject marker", exJa: "猫がいます。", exKana: "ねこ が います。", exRomaji: "neko ga imasu", exPhonetic: "neh-koh gah ee-mahss", exEn: "There is a cat." },
+      { key: "p_o", rank: 3, tier: 1, cat: "particle", kanji: "を", kana: "を", romaji: "o", phonetic: "oh", en: "Direct object marker", exJa: "ご飯を食べます。", exKana: "ごはん を たべます。", exRomaji: "gohan o tabemasu", exPhonetic: "goh-hahn oh tah-beh-mahss", exEn: "I eat rice." },
+      { key: "p_ni", rank: 4, tier: 1, cat: "particle", kanji: "に", kana: "に", romaji: "ni", phonetic: "nee", en: "Target / At / To", exJa: "東京に行きます。", exKana: "とうきょう に いきます。", exRomaji: "toukyou ni ikimasu", exPhonetic: "toh-kyoh nee ee-kee-mahss", exEn: "I go to Tokyo." },
+      { key: "p_de", rank: 5, tier: 1, cat: "particle", kanji: "で", kana: "で", romaji: "de", phonetic: "deh", en: "By means of / At place", exJa: "電車で行きます。", exKana: "でんしゃ で いきます。", exRomaji: "densha de ikimasu", exPhonetic: "den-shah deh ee-kee-mahss", exEn: "I go by train." },
+      { key: "p_to", rank: 6, tier: 1, cat: "particle", kanji: "と", kana: "と", romaji: "to", phonetic: "toh", en: "And / Together with", exJa: "友達と話します。", exKana: "ともだち と はなします。", exRomaji: "tomodachi to hanashimasu", exPhonetic: "toh-moh-dah-chee toh hah-nah-shee-mahss", exEn: "I talk with a friend." },
+      { key: "p_mo", rank: 7, tier: 1, cat: "particle", kanji: "も", kana: "も", romaji: "mo", phonetic: "moh", en: "Also / Too", exJa: "私も行きます。", exKana: "わたし も いきます。", exRomaji: "watashi mo ikimasu", exPhonetic: "wah-tah-shee moh ee-kee-mahss", exEn: "I will go too." },
+      { key: "p_e", rank: 8, tier: 1, cat: "particle", kanji: "へ", kana: "へ", romaji: "e", phonetic: "eh", en: "Towards / Direction", exJa: "家へ帰ります。", exKana: "いえ へ かえります。", exRomaji: "ie e kaerimasu", exPhonetic: "ee-eh eh kah-eh-ree-mahss", exEn: "I return home." },
+      { key: "p_kara", rank: 9, tier: 1, cat: "particle", kanji: "から", kana: "から", romaji: "kara", phonetic: "kah-rah", en: "From / Since", exJa: "駅から歩きます。", exKana: "えき から あるきます。", exRomaji: "eki kara arukimasu", exPhonetic: "eh-kee kah-rah ah-roo-kee-mahss", exEn: "I walk from the station." },
+      { key: "p_made", rank: 10, tier: 1, cat: "particle", kanji: "まで", kana: "まで", romaji: "made", phonetic: "mah-deh", en: "Until / Up to", exJa: "五時まで勉強します。", exKana: "ごじ まで べんきょう します。", exRomaji: "goji made benkyou shimasu", exPhonetic: "goh-jee mah-deh ben-kyoh shee-mahss", exEn: "I study until 5 o'clock." },
+      { key: "p_dake", rank: 11, tier: 1, cat: "particle", kanji: "だけ", kana: "だけ", romaji: "dake", phonetic: "dah-keh", en: "Only / Merely", exJa: "一つだけあります。", exKana: "ひとつ だけ あります。", exRomaji: "hitotsu dake arimasu", exPhonetic: "hee-toh-tsoo dah-keh ah-ree-mahss", exEn: "There is only one." },
+      { key: "p_yori", rank: 12, tier: 1, cat: "particle", kanji: "より", kana: "より", romaji: "yori", phonetic: "yoh-ree", en: "More than / Compared to", exJa: "飛行機は新幹線より速いです。", exKana: "ひこうき は しんかんせん より はやい です。", exRomaji: "hikouki wa shinkansen yori hayai desu", exPhonetic: "hee-koh-kee wah sheen-kahn-sen yoh-ree hah-yye dess", exEn: "Airplanes are faster than bullet trains." },
+      { key: "p_hodo", rank: 13, tier: 1, cat: "particle", kanji: "ほど", kana: "ほど", romaji: "hodo", phonetic: "hoh-doh", en: "To the extent of / As much as", exJa: "昨日ほど寒くないです。", exKana: "きのう ほど さむくない です。", exRomaji: "kinou hodo samukunai desu", exPhonetic: "kee-noh hoh-doh sah-moo-koo-nye dess", exEn: "It is not as cold as yesterday." },
+      { key: "p_nado", rank: 14, tier: 1, cat: "particle", kanji: "など", kana: "など", romaji: "nado", phonetic: "nah-doh", en: "And so on / Such as", exJa: "本やノートなどを買いました。", exKana: "ほん や ノート など を かいました。", exRomaji: "hon ya nooto nado o kaimashita", exPhonetic: "hon yah noh-toh nah-doh oh kye-mah-shee-tah", exEn: "I bought books, notebooks, and so forth." },
+      { key: "p_shika", rank: 15, tier: 1, cat: "particle", kanji: "しか", kana: "しか", romaji: "shika", phonetic: "shee-kah", en: "Nothing but / Only (with neg)", exJa: "百円しかありません。", exKana: "ひゃくえん しか ありません。", exRomaji: "hyakuen shika arimasen", exPhonetic: "hyah-koo-en shee-kah ah-ree-mah-sen", exEn: "I only have one hundred yen." },
+      { key: "p_ne", rank: 16, tier: 1, cat: "particle", kanji: "ね", kana: "ね", romaji: "ne", phonetic: "neh", en: "Right? / Isn't it?", exJa: "いい天気ですね。", exKana: "いい てんき です ね。", exRomaji: "ii tenki desu ne", exPhonetic: "ee ten-kee dess neh", exEn: "Nice weather, isn't it?" },
+      { key: "p_yo", rank: 17, tier: 1, cat: "particle", kanji: "よ", kana: "よ", romaji: "yo", phonetic: "yoh", en: "Emphasis / I assure you", exJa: "これは美味しいですよ。", exKana: "これ は おいしい です よ。", exRomaji: "kore wa oishii desu yo", exPhonetic: "koh-reh wah oy-shee dess yoh", exEn: "This is really delicious, you know." },
+      { key: "p_ka", rank: 18, tier: 1, cat: "particle", kanji: "か", kana: "か", romaji: "ka", phonetic: "kah", en: "Question marker / Or", exJa: "行きますか。", exKana: "いきます か。", exRomaji: "ikimasu ka", exPhonetic: "ee-kee-mahss kah", exEn: "Will you go?" },
+      { key: "p_no", rank: 19, tier: 1, cat: "particle", kanji: "の", kana: "の", romaji: "no", phonetic: "noh", en: "Possessive / Of", exJa: "私の車です。", exKana: "わたし の くるま です。", exRomaji: "watashi no kuruma desu", exPhonetic: "wah-tah-shee noh koo-roo-mah dess", exEn: "It is my car." },
 
-      // -------------------------------------------------------------
-      // TIER 1: HIGH-FREQUENCY DAILY VERBS
-      // -------------------------------------------------------------
-      { key: "v_iku", tier: 1, cat: "verb", kanji: "行く", kana: "いく", romaji: "iku", phonetic: "ee-koo", en: "To go", exJa: "学校へ行きます。", exKana: "がっこう へ いきます。", exRomaji: "gakkou e ikimasu", exPhonetic: "gahk-koh eh ee-kee-mahss", exEn: "I go to school." },
-      { key: "v_kuru", tier: 1, cat: "verb", kanji: "来る", kana: "くる", romaji: "kuru", phonetic: "koo-roo", en: "To come", exJa: "友達が来ます。", exKana: "ともだち が きます。", exRomaji: "tomodachi ga kimasu", exPhonetic: "toh-moh-dah-chee gah kee-mahss", exEn: "A friend comes." },
-      { key: "v_suru", tier: 1, cat: "verb", kanji: "する", kana: "する", romaji: "suru", phonetic: "soo-roo", en: "To do", exJa: "宿題をします。", exKana: "しゅくだい を します。", exRomaji: "shukudai o shimasu", exPhonetic: "shoo-koo-dye oh shee-mahss", exEn: "I do homework." },
-      { key: "v_miru", tier: 1, cat: "verb", kanji: "見る", kana: "みる", romaji: "miru", phonetic: "mee-roo", en: "To see / To watch", exJa: "映画を見ます。", exKana: "えいが を みます。", exRomaji: "eiga o mimasu", exPhonetic: "ay-gah oh mee-mahss", exEn: "I watch a movie." },
-      { key: "v_taberu", tier: 1, cat: "verb", kanji: "食べる", kana: "たべる", romaji: "taberu", phonetic: "tah-beh-roo", en: "To eat", exJa: "朝食を食べます。", exKana: "ちょうしょく を たべます。", exRomaji: "choushoku o tabemasu", exPhonetic: "choh-shoh-koo oh tah-beh-mahss", exEn: "I eat breakfast." },
-      { key: "v_nomu", tier: 1, cat: "verb", kanji: "飲む", kana: "のむ", romaji: "nomu", phonetic: "noh-moo", en: "To drink", exJa: "お茶を飲みます。", exKana: "おちゃ を のみます。", exRomaji: "ocha o nomimasu", exPhonetic: "oh-chah oh noh-mee-mahss", exEn: "I drink tea." },
-      { key: "v_hanasu", tier: 1, cat: "verb", kanji: "話す", kana: "はなす", romaji: "hanasu", phonetic: "hah-nah-soo", en: "To speak / To talk", exJa: "日本語を話します。", exKana: "にほんご を はなします。", exRomaji: "nihongo o hanashimasu", exPhonetic: "nee-hon-goh oh hah-nah-shee-mahss", exEn: "I speak Japanese." },
-      { key: "v_kiku", tier: 1, cat: "verb", kanji: "聞く", kana: "きく", romaji: "kiku", phonetic: "kee-koo", en: "To listen / To hear", exJa: "音楽を聞きます。", exKana: "おんがく を ききます。", exRomaji: "ongaku o kikimasu", exPhonetic: "on-gah-koo oh kee-kee-mahss", exEn: "I listen to music." },
-      { key: "v_yomu", tier: 1, cat: "verb", kanji: "読む", kana: "よむ", romaji: "yomu", phonetic: "yoh-moo", en: "To read", exJa: "本を読みます。", exKana: "ほん を よみます。", exRomaji: "hon o yomimasu", exPhonetic: "hon oh yoh-mee-mahss", exEn: "I read a book." },
-      { key: "v_kaku", tier: 1, cat: "verb", kanji: "書く", kana: "かく", romaji: "kaku", phonetic: "kah-koo", en: "To write", exJa: "文字を書きます。", exKana: "もじ を かきます。", exRomaji: "moji o kakimasu", exPhonetic: "moh-jee oh kah-kee-mahss", exEn: "I write characters." },
-      { key: "v_kau", tier: 1, cat: "verb", kanji: "買う", kana: "かう", romaji: "kau", phonetic: "kah-oo", en: "To buy", exJa: "切符を買います。", exKana: "きっぷ を かいます。", exRomaji: "kippu o kaimasu", exPhonetic: "keep-poo oh kye-mahss", exEn: "I buy a ticket." },
-      { key: "v_matsu", tier: 1, cat: "verb", kanji: "待つ", kana: "まつ", romaji: "matsu", phonetic: "mah-tsoo", en: "To wait", exJa: "バスを待ちます。", exKana: "バス を まちます。", exRomaji: "basu o machimasu", exPhonetic: "bah-soo oh mah-chee-mahss", exEn: "I wait for the bus." },
-      { key: "v_benkyou", tier: 1, cat: "verb", kanji: "勉強する", kana: "べんきょうする", romaji: "benkyousuru", phonetic: "ben-kyoh-soo-roo", en: "To study", exJa: "毎日勉強します。", exKana: "まいにち べんきょう します。", exRomaji: "mainichi benkyou shimasu", exPhonetic: "mye-nee-chee ben-kyoh shee-mahss", exEn: "I study every day." },
-      { key: "v_oshieru", tier: 1, cat: "verb", kanji: "教える", kana: "おしえる", romaji: "oshieru", phonetic: "oh-shee-eh-roo", en: "To teach / To inform", exJa: "英語を教えます。", exKana: "えいご を おしえます。", exRomaji: "eigo o oshiemasu", exPhonetic: "ay-goh oh oh-shee-eh-mahss", exEn: "I teach English." },
-      { key: "v_oboeru", tier: 1, cat: "verb", kanji: "覚える", kana: "おぼえる", romaji: "oboeru", phonetic: "oh-boh-eh-roo", en: "To memorize / To remember", exJa: "単語を覚えます。", exKana: "たんご を おぼえます。", exRomaji: "tango o oboemasu", exPhonetic: "tahn-goh oh oh-boh-eh-mahss", exEn: "I memorize words." },
-      { key: "v_kaeru", tier: 1, cat: "verb", kanji: "帰る", kana: "かえる", romaji: "kaeru", phonetic: "kah-eh-roo", en: "To return home", exJa: "家に帰ります。", exKana: "いえ に かえります。", exRomaji: "ie ni kaerimasu", exPhonetic: "ee-eh nee kah-eh-ree-mahss", exEn: "I return home." },
-      { key: "v_au", tier: 1, cat: "verb", kanji: "会う", kana: "あう", romaji: "au", phonetic: "ah-oo", en: "To meet", exJa: "友達に会います。", exKana: "ともだち に あいます。", exRomaji: "tomodachi ni aimasu", exPhonetic: "toh-moh-dah-chee nee eye-mahss", exEn: "I will meet a friend." },
-      { key: "v_akeru", tier: 1, cat: "verb", kanji: "開ける", kana: "あける", romaji: "akeru", phonetic: "ah-keh-roo", en: "To open (something)", exJa: "ドアを開けます。", exKana: "ドア を あけます。", exRomaji: "doa o akemasu", exPhonetic: "doh-ah oh ah-keh-mahss", exEn: "I open the door." },
-      { key: "v_shimeru", tier: 1, cat: "verb", kanji: "閉める", kana: "しめる", romaji: "shimeru", phonetic: "shee-meh-roo", en: "To close (something)", exJa: "窓を閉めます。", exKana: "まど を しめます。", exRomaji: "mado o shimemasu", exPhonetic: "mah-doh oh shee-meh-mahss", exEn: "I close the window." },
-      { key: "v_hajimeru", tier: 1, cat: "verb", kanji: "始める", kana: "はじめる", romaji: "hajimeru", phonetic: "hah-jee-meh-roo", en: "To start / To begin", exJa: "授業を始めます。", exKana: "じゅぎょう を はじめます。", exRomaji: "jugyou o hajimemasu", exPhonetic: "joo-gyoh oh hah-jee-meh-mahss", exEn: "Let's begin the class." },
-      { key: "v_owaru", tier: 1, cat: "verb", kanji: "終わる", kana: "おわる", romaji: "owaru", phonetic: "oh-wah-roo", en: "To end / To finish", exJa: "仕事が終わりました。", exKana: "しごと が おわりました。", exRomaji: "shigoto ga owarimashita", exPhonetic: "shee-goh-toh gah oh-wah-ree-mah-shee-tah", exEn: "Work has finished." },
-      { key: "v_hairu", tier: 1, cat: "verb", kanji: "入る", kana: "はいる", romaji: "hairu", phonetic: "hye-roo", en: "To enter", exJa: "部屋に入ります。", exKana: "へや に はいります。", exRomaji: "heya ni hairimasu", exPhonetic: "heh-yah nee hye-ree-mahss", exEn: "I enter the room." },
-      { key: "v_deru", tier: 1, cat: "verb", kanji: "出る", kana: "でる", romaji: "deru", phonetic: "deh-roo", en: "To exit / To leave", exJa: "家を出ます。", exKana: "いえ を でます。", exRomaji: "ie o demasu", exPhonetic: "ee-eh oh deh-mahss", exEn: "I leave the house." },
-      { key: "v_tatsu", tier: 1, cat: "verb", kanji: "立つ", kana: "たつ", romaji: "tatsu", phonetic: "tah-tsoo", en: "To stand up", exJa: "席を立ちます。", exKana: "せき を たちます。", exRomaji: "seki o tachimasu", exPhonetic: "seh-kee oh tah-chee-mahss", exEn: "I stand up from my seat." },
-      { key: "v_suwaru", tier: 1, cat: "verb", kanji: "座る", kana: "すわる", romaji: "suwaru", phonetic: "soo-wah-roo", en: "To sit down", exJa: "椅子に座ります。", exKana: "いす に すわります。", exRomaji: "isu ni suwarimasu", exPhonetic: "ee-soo nee soo-wah-ree-mahss", exEn: "I sit on the chair." },
-      { key: "v_aruku", tier: 1, cat: "verb", kanji: "歩く", kana: "あるく", romaji: "aruku", phonetic: "ah-roo-koo", en: "To walk", exJa: "公園を歩きます。", exKana: "こうえん を あるきます。", exRomaji: "kouen o arukimasu", exPhonetic: "koh-en oh ah-roo-kee-mahss", exEn: "I walk through the park." },
-      { key: "v_hashiru", tier: 1, cat: "verb", kanji: "走る", kana: "はしる", romaji: "hashiru", phonetic: "hah-shee-roo", en: "To run", exJa: "朝走ります。", exKana: "あさ はしります。", exRomaji: "asa hashirimasu", exPhonetic: "ah-sah hah-shee-ree-mahss", exEn: "I run in the morning." },
-      { key: "v_tsukau", tier: 1, cat: "verb", kanji: "使う", kana: "つかう", romaji: "tsukau", phonetic: "tsoo-kah-oo", en: "To use", exJa: "パソコンを使います。", exKana: "パソコン を つかいます。", exRomaji: "pasokon o tsukaimasu", exPhonetic: "pah-soh-kon oh tsoo-kye-mahss", exEn: "I use a computer." },
-      { key: "v_tsukuru", tier: 1, cat: "verb", kanji: "作る", kana: "つくる", romaji: "tsukuru", phonetic: "tsoo-koo-roo", en: "To make / To build", exJa: "料理を作ります。", exKana: "りょうり を つくります。", exRomaji: "ryouri o tsukurimasu", exPhonetic: "ryoh-ree oh tsoo-koo-ree-mahss", exEn: "I make food." },
-      { key: "v_toru", tier: 1, cat: "verb", kanji: "取る", kana: "とる", romaji: "toru", phonetic: "toh-roo", en: "To take / To pass", exJa: "写真を撮ります。", exKana: "しゃしん を とります。", exRomaji: "shashin o torimasu", exPhonetic: "shah-sheen oh toh-ree-mahss", exEn: "I take a photograph." },
-      { key: "v_motsu", tier: 1, cat: "verb", kanji: "持つ", kana: "もつ", romaji: "motsu", phonetic: "moh-tsoo", en: "To hold / To possess", exJa: "傘を持っています。", exKana: "かさ を もっています。", exRomaji: "kasa o motte imasu", exPhonetic: "kah-sah oh mot-teh ee-mahss", exEn: "I have an umbrella." },
-      { key: "v_oku", tier: 1, cat: "verb", kanji: "置く", kana: "おく", romaji: "oku", phonetic: "oh-koo", en: "To place / To put down", exJa: "机の上に置きます。", exKana: "つくえ の うえ に おきます。", exRomaji: "tsukue no ue ni okimasu", exPhonetic: "tsoo-koo-eh noh oo-eh nee oh-kee-mahss", exEn: "I put it on the desk." },
-      { key: "v_iu", tier: 1, cat: "verb", kanji: "言う", kana: "いう", romaji: "iu", phonetic: "ee-oo", en: "To say / To tell", exJa: "本当のことを言います。", exKana: "ほんとう の こと を いいます。", exRomaji: "hontou no koto o iimasu", exPhonetic: "hon-toh noh koh-toh oh ee-mahss", exEn: "I tell the truth." },
-      { key: "v_hataraku", tier: 1, cat: "verb", kanji: "働く", kana: "はたらく", romaji: "hataraku", phonetic: "hah-tah-rah-koo", en: "To work", exJa: "病院で働いています。", exKana: "びょういん で はたらいて います。", exRomaji: "byouin de hataraite imasu", exPhonetic: "byoh-een deh hah-tah-rye-teh ee-mahss", exEn: "I work at a hospital." },
-      { key: "v_yasumu", tier: 1, cat: "verb", kanji: "休む", kana: "やすむ", romaji: "yasumu", phonetic: "yah-soo-moo", en: "To rest / To take off", exJa: "今日は仕事を休みます。", exKana: "きょう は しごと を やすみます。", exRomaji: "kyou wa shigoto o yasumimasu", exPhonetic: "kyoh wah shee-goh-toh oh yah-soo-mee-mahss", exEn: "I am taking today off from work." },
+      // TIER 1: DAILY VERBS
+      { key: "v_iku", rank: 20, tier: 1, cat: "verb", kanji: "行く", kana: "いく", romaji: "iku", phonetic: "ee-koo", en: "To go", exJa: "学校へ行きます。", exKana: "がっこう へ いきます。", exRomaji: "gakkou e ikimasu", exPhonetic: "gahk-koh eh ee-kee-mahss", exEn: "I go to school." },
+      { key: "v_kuru", rank: 21, tier: 1, cat: "verb", kanji: "来る", kana: "くる", romaji: "kuru", phonetic: "koo-roo", en: "To come", exJa: "友達が来ます。", exKana: "ともだち が きます。", exRomaji: "tomodachi ga kimasu", exPhonetic: "toh-moh-dah-chee gah kee-mahss", exEn: "A friend comes." },
+      { key: "v_suru", rank: 22, tier: 1, cat: "verb", kanji: "する", kana: "する", romaji: "suru", phonetic: "soo-roo", en: "To do", exJa: "宿題をします。", exKana: "しゅくだい を します。", exRomaji: "shukudai o shimasu", exPhonetic: "shoo-koo-dye oh shee-mahss", exEn: "I do homework." },
+      { key: "v_miru", rank: 23, tier: 1, cat: "verb", kanji: "見る", kana: "みる", romaji: "miru", phonetic: "mee-roo", en: "To see / To watch", exJa: "映画を見ます。", exKana: "えいが を みます。", exRomaji: "eiga o mimasu", exPhonetic: "ay-gah oh mee-mahss", exEn: "I watch a movie." },
+      { key: "v_taberu", rank: 24, tier: 1, cat: "verb", kanji: "食べる", kana: "たべる", romaji: "taberu", phonetic: "tah-beh-roo", en: "To eat", exJa: "朝食を食べます。", exKana: "ちょうしょく を たべます。", exRomaji: "choushoku o tabemasu", exPhonetic: "choh-shoh-koo oh tah-beh-mahss", exEn: "I eat breakfast." },
+      { key: "v_nomu", rank: 25, tier: 1, cat: "verb", kanji: "飲む", kana: "のむ", romaji: "nomu", phonetic: "noh-moo", en: "To drink", exJa: "お茶を飲みます。", exKana: "おちゃ を のみます。", exRomaji: "ocha o nomimasu", exPhonetic: "oh-chah oh noh-mee-mahss", exEn: "I drink tea." },
+      { key: "v_hanasu", rank: 26, tier: 1, cat: "verb", kanji: "話す", kana: "はなす", romaji: "hanasu", phonetic: "hah-nah-soo", en: "To speak / To talk", exJa: "日本語を話します。", exKana: "にほんご を はなします。", exRomaji: "nihongo o hanashimasu", exPhonetic: "nee-hon-goh oh hah-nah-shee-mahss", exEn: "I speak Japanese." },
+      { key: "v_kiku", rank: 27, tier: 1, cat: "verb", kanji: "聞く", kana: "きく", romaji: "kiku", phonetic: "kee-koo", en: "To listen / To hear", exJa: "音楽を聞きます。", exKana: "おんがく を ききます。", exRomaji: "ongaku o kikimasu", exPhonetic: "on-gah-koo oh kee-kee-mahss", exEn: "I listen to music." },
+      { key: "v_yomu", rank: 28, tier: 1, cat: "verb", kanji: "読む", kana: "よむ", romaji: "yomu", phonetic: "yoh-moo", en: "To read", exJa: "本を読みます。", exKana: "ほん を よみます。", exRomaji: "hon o yomimasu", exPhonetic: "hon oh yoh-mee-mahss", exEn: "I read a book." },
+      { key: "v_kaku", rank: 29, tier: 1, cat: "verb", kanji: "書く", kana: "かく", romaji: "kaku", phonetic: "kah-koo", en: "To write", exJa: "文字を書きます。", exKana: "もじ を かきます。", exRomaji: "moji o kakimasu", exPhonetic: "moh-jee oh kah-kee-mahss", exEn: "I write characters." },
+      { key: "v_kau", rank: 30, tier: 1, cat: "verb", kanji: "買う", kana: "かう", romaji: "kau", phonetic: "kah-oo", en: "To buy", exJa: "切符を買います。", exKana: "きっぷ を かいます。", exRomaji: "kippu o kaimasu", exPhonetic: "keep-poo oh kye-mahss", exEn: "I buy a ticket." },
+      { key: "v_matsu", rank: 31, tier: 1, cat: "verb", kanji: "待つ", kana: "まつ", romaji: "matsu", phonetic: "mah-tsoo", en: "To wait", exJa: "バスを待ちます。", exKana: "バス を まちます。", exRomaji: "basu o machimasu", exPhonetic: "bah-soo oh mah-chee-mahss", exEn: "I wait for the bus." },
+      { key: "v_benkyou", rank: 32, tier: 1, cat: "verb", kanji: "勉強する", kana: "べんきょうする", romaji: "benkyousuru", phonetic: "ben-kyoh-soo-roo", en: "To study", exJa: "毎日勉強します。", exKana: "まいにち べんきょう します。", exRomaji: "mainichi benkyou shimasu", exPhonetic: "mye-nee-chee ben-kyoh shee-mahss", exEn: "I study every day." },
+      { key: "v_oshieru", rank: 33, tier: 1, cat: "verb", kanji: "教える", kana: "おしえる", romaji: "oshieru", phonetic: "oh-shee-eh-roo", en: "To teach / To inform", exJa: "英語を教えます。", exKana: "えいご を おしえます。", exRomaji: "eigo o oshiemasu", exPhonetic: "ay-goh oh oh-shee-eh-mahss", exEn: "I teach English." },
+      { key: "v_oboeru", rank: 34, tier: 1, cat: "verb", kanji: "覚える", kana: "おぼえる", romaji: "oboeru", phonetic: "oh-boh-eh-roo", en: "To memorize / To remember", exJa: "単語を覚えます。", exKana: "たんご を おぼえます。", exRomaji: "tango o oboemasu", exPhonetic: "tahn-goh oh oh-boh-eh-mahss", exEn: "I memorize words." },
+      { key: "v_kaeru", rank: 35, tier: 1, cat: "verb", kanji: "帰る", kana: "かえる", romaji: "kaeru", phonetic: "kah-eh-roo", en: "To return home", exJa: "家に帰ります。", exKana: "いえ に かえります。", exRomaji: "ie ni kaerimasu", exPhonetic: "ee-eh nee kah-eh-ree-mahss", exEn: "I return home." },
+      { key: "v_au", rank: 36, tier: 1, cat: "verb", kanji: "会う", kana: "あう", romaji: "au", phonetic: "ah-oo", en: "To meet", exJa: "友達に会います。", exKana: "ともだち に あいます。", exRomaji: "tomodachi ni aimasu", exPhonetic: "toh-moh-dah-chee nee eye-mahss", exEn: "I will meet a friend." },
+      { key: "v_akeru", rank: 37, tier: 1, cat: "verb", kanji: "開ける", kana: "あける", romaji: "akeru", phonetic: "ah-keh-roo", en: "To open (something)", exJa: "ドアを開けます。", exKana: "ドア を あけます。", exRomaji: "doa o akemasu", exPhonetic: "doh-ah oh ah-keh-mahss", exEn: "I open the door." },
+      { key: "v_shimeru", rank: 38, tier: 1, cat: "verb", kanji: "閉める", kana: "しめる", romaji: "shimeru", phonetic: "shee-meh-roo", en: "To close (something)", exJa: "窓を閉めます。", exKana: "まど を しめます。", exRomaji: "mado o shimemasu", exPhonetic: "mah-doh oh shee-meh-mahss", exEn: "I close the window." },
+      { key: "v_hajimeru", rank: 39, tier: 1, cat: "verb", kanji: "始める", kana: "はじめる", romaji: "hajimeru", phonetic: "hah-jee-meh-roo", en: "To start / To begin", exJa: "授業を始めます。", exKana: "じゅぎょう を はじめます。", exRomaji: "jugyou o hajimemasu", exPhonetic: "joo-gyoh oh hah-jee-meh-mahss", exEn: "Let's begin the class." },
+      { key: "v_owaru", rank: 40, tier: 1, cat: "verb", kanji: "終わる", kana: "おわる", romaji: "owaru", phonetic: "oh-wah-roo", en: "To end / To finish", exJa: "仕事が終わりました。", exKana: "しごと が おわりました。", exRomaji: "shigoto ga owarimashita", exPhonetic: "shee-goh-toh gah oh-wah-ree-mah-shee-tah", exEn: "Work has finished." },
+      { key: "v_hairu", rank: 41, tier: 1, cat: "verb", kanji: "入る", kana: "はいる", romaji: "hairu", phonetic: "hye-roo", en: "To enter", exJa: "部屋に入ります。", exKana: "へや に はいります。", exRomaji: "heya ni hairimasu", exPhonetic: "heh-yah nee hye-ree-mahss", exEn: "I enter the room." },
+      { key: "v_deru", rank: 42, tier: 1, cat: "verb", kanji: "出る", kana: "でる", romaji: "deru", phonetic: "deh-roo", en: "To exit / To leave", exJa: "家を出ます。", exKana: "いえ を でます。", exRomaji: "ie o demasu", exPhonetic: "ee-eh oh deh-mahss", exEn: "I leave the house." },
+      { key: "v_tatsu", rank: 43, tier: 1, cat: "verb", kanji: "立つ", kana: "たつ", romaji: "tatsu", phonetic: "tah-tsoo", en: "To stand up", exJa: "席を立ちます。", exKana: "せき を たちます。", exRomaji: "seki o tachimasu", exPhonetic: "seh-kee oh tah-chee-mahss", exEn: "I stand up from my seat." },
+      { key: "v_suwaru", rank: 44, tier: 1, cat: "verb", kanji: "座る", kana: "すわる", romaji: "suwaru", phonetic: "soo-wah-roo", en: "To sit down", exJa: "椅子に座ります。", exKana: "いす に すわります。", exRomaji: "isu ni suwarimasu", exPhonetic: "ee-soo nee soo-wah-ree-mahss", exEn: "I sit on the chair." },
+      { key: "v_aruku", rank: 45, tier: 1, cat: "verb", kanji: "歩く", kana: "あるく", romaji: "aruku", phonetic: "ah-roo-koo", en: "To walk", exJa: "公園を歩きます。", exKana: "こうえん を あるきます。", exRomaji: "kouen o arukimasu", exPhonetic: "koh-en oh ah-roo-kee-mahss", exEn: "I walk through the park." },
+      { key: "v_hashiru", rank: 46, tier: 1, cat: "verb", kanji: "走る", kana: "はしる", romaji: "hashiru", phonetic: "hah-shee-roo", en: "To run", exJa: "朝走ります。", exKana: "あさ はしります。", exRomaji: "asa hashirimasu", exPhonetic: "ah-sah hah-shee-ree-mahss", exEn: "I run in the morning." },
+      { key: "v_tsukau", rank: 47, tier: 1, cat: "verb", kanji: "使う", kana: "つかう", romaji: "tsukau", phonetic: "tsoo-kah-oo", en: "To use", exJa: "パソコンを使います。", exKana: "パソコン を つかいます。", exRomaji: "pasokon o tsukaimasu", exPhonetic: "pah-soh-kon oh tsoo-kye-mahss", exEn: "I use a computer." },
+      { key: "v_tsukuru", rank: 48, tier: 1, cat: "verb", kanji: "作る", kana: "つくる", romaji: "tsukuru", phonetic: "tsoo-koo-roo", en: "To make / To build", exJa: "料理を作ります。", exKana: "りょうり を つくります。", exRomaji: "ryouri o tsukurimasu", exPhonetic: "ryoh-ree oh tsoo-koo-ree-mahss", exEn: "I make food." },
+      { key: "v_toru", rank: 49, tier: 1, cat: "verb", kanji: "取る", kana: "とる", romaji: "toru", phonetic: "toh-roo", en: "To take / To pass", exJa: "写真を撮ります。", exKana: "しゃしん を とります。", exRomaji: "shashin o torimasu", exPhonetic: "shah-sheen oh toh-ree-mahss", exEn: "I take a photograph." },
+      { key: "v_motsu", rank: 50, tier: 1, cat: "verb", kanji: "持つ", kana: "もつ", romaji: "motsu", phonetic: "moh-tsoo", en: "To hold / To possess", exJa: "傘を持っています。", exKana: "かさ を もっています。", exRomaji: "kasa o motte imasu", exPhonetic: "kah-sah oh mot-teh ee-mahss", exEn: "I have an umbrella." },
+      { key: "v_oku", rank: 51, tier: 1, cat: "verb", kanji: "置く", kana: "おく", romaji: "oku", phonetic: "oh-koo", en: "To place / To put down", exJa: "机の上に置きます。", exKana: "つくえ の うえ に おきます。", exRomaji: "tsukue no ue ni okimasu", exPhonetic: "tsoo-koo-eh noh oo-eh nee oh-kee-mahss", exEn: "I put it on the desk." },
+      { key: "v_iu", rank: 52, tier: 1, cat: "verb", kanji: "言う", kana: "いう", romaji: "iu", phonetic: "ee-oo", en: "To say / To tell", exJa: "本当のことを言います。", exKana: "ほんとう の こと を いいます。", exRomaji: "hontou no koto o iimasu", exPhonetic: "hon-toh noh koh-toh oh ee-mahss", exEn: "I tell the truth." },
+      { key: "v_hataraku", rank: 53, tier: 1, cat: "verb", kanji: "働く", kana: "はたらく", romaji: "hataraku", phonetic: "hah-tah-rah-koo", en: "To work", exJa: "病院で働いています。", exKana: "びょういん で はたらいて います。", exRomaji: "byouin de hataraite imasu", exPhonetic: "byoh-een deh hah-tah-rye-teh ee-mahss", exEn: "I work at a hospital." },
+      { key: "v_yasumu", rank: 54, tier: 1, cat: "verb", kanji: "休む", kana: "やすむ", romaji: "yasumu", phonetic: "yah-soo-moo", en: "To rest / To take off", exJa: "今日は仕事を休みます。", exKana: "きょう は しごと を やすみます。", exRomaji: "kyou wa shigoto o yasumimasu", exPhonetic: "kyoh wah shee-goh-toh oh yah-soo-mee-mahss", exEn: "I am taking today off from work." },
 
-      // -------------------------------------------------------------
-      // TIER 1: ESSENTIAL ADJECTIVES
-      // -------------------------------------------------------------
-      { key: "adj_ookii", tier: 1, cat: "adj", kanji: "大きい", kana: "おおきい", romaji: "ookii", phonetic: "oh-kee", en: "Big / Large", exJa: "大きい家です。", exKana: "おおきい いえ です。", exRomaji: "ookii ie desu", exPhonetic: "oh-kee ee-eh dess", exEn: "It is a big house." },
-      { key: "adj_chiisai", tier: 1, cat: "adj", kanji: "小さい", kana: "ちいさい", romaji: "chiisai", phonetic: "chee-sye", en: "Small / Little", exJa: "小さい花です。", exKana: "ちいさい はな です。", exRomaji: "chiisai hana desu", exPhonetic: "chee-sye hah-nah dess", exEn: "It is a small flower." },
-      { key: "adj_takai", tier: 1, cat: "adj", kanji: "高い", kana: "たかい", romaji: "takai", phonetic: "tah-kye", en: "Expensive / High", exJa: "値段が高いです。", exKana: "ねだん が たかい です。", exRomaji: "nedan ga takai desu", exPhonetic: "neh-dahn gah tah-kye dess", exEn: "The price is high." },
-      { key: "adj_yasui", tier: 1, cat: "adj", kanji: "安い", kana: "やすい", romaji: "yasui", phonetic: "yah-soo-ee", en: "Cheap / Inexpensive", exJa: "この靴は安いです。", exKana: "この くつ は やすい です。", exRomaji: "kono kutsu wa yasui desu", exPhonetic: "koh-noh koo-tsoo wah yah-soo-ee dess", exEn: "These shoes are cheap." },
-      { key: "adj_atarashii", tier: 1, cat: "adj", kanji: "新しい", kana: "あたらしい", romaji: "atarashii", phonetic: "ah-tah-rah-shee", en: "New / Fresh", exJa: "新しい車です。", exKana: "あたらしい くるま です。", exRomaji: "atarashii kuruma desu", exPhonetic: "ah-tah-rah-shee koo-roo-mah dess", exEn: "It is a new car." },
-      { key: "adj_furui", tier: 1, cat: "adj", kanji: "古い", kana: "ふるい", romaji: "furui", phonetic: "foo-roo-ee", en: "Old", exJa: "古い建物です。", exKana: "ふるい たてもの です。", exRomaji: "furui tatemono desu", exPhonetic: "foo-roo-ee tah-teh-moh-noh dess", exEn: "It is an old building." },
-      { key: "adj_ii", tier: 1, cat: "adj", kanji: "良い", kana: "いい", romaji: "ii", phonetic: "ee", en: "Good", exJa: "いい天気ですね。", exKana: "いい てんき です ね。", exRomaji: "ii tenki desu ne", exPhonetic: "ee ten-kee dess neh", exEn: "Nice weather." },
-      { key: "adj_warui", tier: 1, cat: "adj", kanji: "悪い", kana: "わるい", romaji: "warui", phonetic: "wah-roo-ee", en: "Bad", exJa: "気分が悪いです。", exKana: "きぶん が わるい です。", exRomaji: "kibun ga warui desu", exPhonetic: "kee-boon gah wah-roo-ee dess", exEn: "I feel sick / bad." },
-      { key: "adj_oishii", tier: 1, cat: "adj", kanji: "美味しい", kana: "おいしい", romaji: "oishii", phonetic: "oy-shee", en: "Delicious", exJa: "とても美味しいです。", exKana: "とても おいしい です。", exRomaji: "totemo oishii desu", exPhonetic: "toh-teh-moh oy-shee dess", exEn: "It is very delicious." },
-      { key: "adj_suki", tier: 1, cat: "adj", kanji: "好き", kana: "すき", romaji: "suki", phonetic: "soo-kee", en: "Liked / Favorite", exJa: "りんごが好きです。", exKana: "りんご が すき です。", exRomaji: "ringo ga suki desu", exPhonetic: "reen-goh gah soo-kee dess", exEn: "I like apples." },
-      { key: "adj_kirai", tier: 1, cat: "adj", kanji: "嫌い", kana: "きらい", romaji: "kirai", phonetic: "kee-rye", en: "Disliked / Hated", exJa: "辛い物が嫌いです。", exKana: "からい もの が きらい です。", exRomaji: "karai mono ga kirai desu", exPhonetic: "kah-rye moh-noh gah kee-rye dess", exEn: "I dislike spicy food." },
-      { key: "adj_shizuka", tier: 1, cat: "adj", kanji: "静か", kana: "しずか", romaji: "shizuka", phonetic: "shee-zoo-kah", en: "Quiet / Peaceful", exJa: "静かな部屋です。", exKana: "しずか な へや です。", exRomaji: "shizuka na heya desu", exPhonetic: "shee-zoo-kah nah heh-yah dess", exEn: "It is a quiet room." },
-      { key: "adj_benri", tier: 1, cat: "adj", kanji: "便利", kana: "べんり", romaji: "benri", phonetic: "ben-ree", en: "Convenient", exJa: "とても便利です。", exKana: "とても べんり です。", exRomaji: "totemo benri desu", exPhonetic: "toh-teh-moh ben-ree dess", exEn: "It is very convenient." },
-      { key: "adj_hayai_time", tier: 1, cat: "adj", kanji: "早い", kana: "はやい", romaji: "hayai", phonetic: "hah-yye", en: "Early", exJa: "朝早く起きます。", exKana: "あさ はやく おきます。", exRomaji: "asa hayaku okimasu", exPhonetic: "ah-sah hah-yah-koo oh-kee-mahss", exEn: "I wake up early in the morning." },
-      { key: "adj_hayai_speed", tier: 1, cat: "adj", kanji: "速い", kana: "はやい", romaji: "hayai", phonetic: "hah-yye", en: "Fast / Quick", exJa: "足が速いです。", exKana: "あし が はやい です。", exRomaji: "ashi ga hayai desu", exPhonetic: "ah-shee gah hah-yye dess", exEn: "He runs fast." },
-      { key: "adj_osoi", tier: 1, cat: "adj", kanji: "遅い", kana: "おそい", romaji: "osoi", phonetic: "oh-soy", en: "Slow / Late", exJa: "帰りが遅いです。", exKana: "かえり が おそい です。", exRomaji: "kaeri ga osoi desu", exPhonetic: "kah-eh-ree gah oh-soy dess", exEn: "Returning home late." },
-      { key: "adj_atsui", tier: 1, cat: "adj", kanji: "暑い", kana: "あつい", romaji: "atsui", phonetic: "ah-tsoo-ee", en: "Hot (weather)", exJa: "今日はとても暑いです。", exKana: "きょう は とても あつい です。", exRomaji: "kyou wa totemo atsui desu", exPhonetic: "kyoh wah toh-teh-moh ah-tsoo-ee dess", exEn: "Today is very hot." },
-      { key: "adj_samui", tier: 1, cat: "adj", kanji: "寒い", kana: "さむい", romaji: "samui", phonetic: "sah-moo-ee", en: "Cold (weather)", exJa: "冬は寒いです。", exKana: "ふゆ は さむい です。", exRomaji: "fuyu wa samui desu", exPhonetic: "foo-yoo wah sah-moo-ee dess", exEn: "Winter is cold." },
-      { key: "adj_muzukashii", tier: 1, cat: "adj", kanji: "難しい", kana: "むずかしい", romaji: "muzukashii", phonetic: "moo-zoo-kah-shee", en: "Difficult / Hard", exJa: "漢字は難しいです。", exKana: "かんじ は むずかしい です。", exRomaji: "kanji wa muzukashii desu", exPhonetic: "kahn-jee wah moo-zoo-kah-shee dess", exEn: "Kanji is difficult." },
-      { key: "adj_yasashii", tier: 1, cat: "adj", kanji: "易しい", kana: "やさしい", romaji: "yasashii", phonetic: "yah-sah-shee", en: "Easy / Simple", exJa: "易しい質問です。", exKana: "やさしい しつもん です。", exRomaji: "yasashii shitsumon desu", exPhonetic: "yah-sah-shee sheet-soo-mon dess", exEn: "It is an easy question." },
+      // TIER 1: ADJECTIVES
+      { key: "adj_ookii", rank: 55, tier: 1, cat: "adj", kanji: "大きい", kana: "おおきい", romaji: "ookii", phonetic: "oh-kee", en: "Big / Large", exJa: "大きい家です。", exKana: "おおきい いえ です。", exRomaji: "ookii ie desu", exPhonetic: "oh-kee ee-eh dess", exEn: "It is a big house." },
+      { key: "adj_chiisai", rank: 56, tier: 1, cat: "adj", kanji: "小さい", kana: "ちいさい", romaji: "chiisai", phonetic: "chee-sye", en: "Small / Little", exJa: "小さい花です。", exKana: "ちいさい はな です。", exRomaji: "chiisai hana desu", exPhonetic: "chee-sye hah-nah dess", exEn: "It is a small flower." },
+      { key: "adj_takai", rank: 57, tier: 1, cat: "adj", kanji: "高い", kana: "たかい", romaji: "takai", phonetic: "tah-kye", en: "Expensive / High", exJa: "値段が高いです。", exKana: "ねだん が たかい です。", exRomaji: "nedan ga takai desu", exPhonetic: "neh-dahn gah tah-kye dess", exEn: "The price is high." },
+      { key: "adj_yasui", rank: 58, tier: 1, cat: "adj", kanji: "安い", kana: "やすい", romaji: "yasui", phonetic: "yah-soo-ee", en: "Cheap / Inexpensive", exJa: "この靴は安いです。", exKana: "この くつ は やすい です。", exRomaji: "kono kutsu wa yasui desu", exPhonetic: "koh-noh koo-tsoo wah yah-soo-ee dess", exEn: "These shoes are cheap." },
+      { key: "adj_atarashii", rank: 59, tier: 1, cat: "adj", kanji: "新しい", kana: "あたらしい", romaji: "atarashii", phonetic: "ah-tah-rah-shee", en: "New / Fresh", exJa: "新しい車です。", exKana: "あたらしい くるま です。", exRomaji: "atarashii kuruma desu", exPhonetic: "ah-tah-rah-shee koo-roo-mah dess", exEn: "It is a new car." },
+      { key: "adj_furui", rank: 60, tier: 1, cat: "adj", kanji: "古い", kana: "ふるい", romaji: "furui", phonetic: "foo-roo-ee", en: "Old", exJa: "古い建物です。", exKana: "ふるい たてもの です。", exRomaji: "furui tatemono desu", exPhonetic: "foo-roo-ee tah-teh-moh-noh dess", exEn: "It is an old building." },
+      { key: "adj_ii", rank: 61, tier: 1, cat: "adj", kanji: "良い", kana: "いい", romaji: "ii", phonetic: "ee", en: "Good", exJa: "いい天気ですね。", exKana: "いい てんき です ね。", exRomaji: "ii tenki desu ne", exPhonetic: "ee ten-kee dess neh", exEn: "Nice weather." },
+      { key: "adj_warui", rank: 62, tier: 1, cat: "adj", kanji: "悪い", kana: "わるい", romaji: "warui", phonetic: "wah-roo-ee", en: "Bad", exJa: "気分が悪いです。", exKana: "きぶん が わるい です。", exRomaji: "kibun ga warui desu", exPhonetic: "kee-boon gah wah-roo-ee dess", exEn: "I feel sick / bad." },
+      { key: "adj_oishii", rank: 63, tier: 1, cat: "adj", kanji: "美味しい", kana: "おいしい", romaji: "oishii", phonetic: "oy-shee", en: "Delicious", exJa: "とても美味しいです。", exKana: "とても おいしい です。", exRomaji: "totemo oishii desu", exPhonetic: "toh-teh-moh oy-shee dess", exEn: "It is very delicious." },
+      { key: "adj_suki", rank: 64, tier: 1, cat: "adj", kanji: "好き", kana: "すき", romaji: "suki", phonetic: "soo-kee", en: "Liked / Favorite", exJa: "りんごが好きです。", exKana: "りんご が すき です。", exRomaji: "ringo ga suki desu", exPhonetic: "reen-goh gah soo-kee dess", exEn: "I like apples." },
+      { key: "adj_kirai", rank: 65, tier: 1, cat: "adj", kanji: "嫌い", kana: "きらい", romaji: "kirai", phonetic: "kee-rye", en: "Disliked / Hated", exJa: "辛い物が嫌いです。", exKana: "からい もの が きらい です。", exRomaji: "karai mono ga kirai desu", exPhonetic: "kah-rye moh-noh gah kee-rye dess", exEn: "I dislike spicy food." },
+      { key: "adj_shizuka", rank: 66, tier: 1, cat: "adj", kanji: "静か", kana: "しずか", romaji: "shizuka", phonetic: "shee-zoo-kah", en: "Quiet / Peaceful", exJa: "静かな部屋です。", exKana: "しずか な へや です。", exRomaji: "shizuka na heya desu", exPhonetic: "shee-zoo-kah nah heh-yah dess", exEn: "It is a quiet room." },
+      { key: "adj_benri", rank: 67, tier: 1, cat: "adj", kanji: "便利", kana: "べんり", romaji: "benri", phonetic: "ben-ree", en: "Convenient", exJa: "とても便利です。", exKana: "とても べんり です。", exRomaji: "totemo benri desu", exPhonetic: "toh-teh-moh ben-ree dess", exEn: "It is very convenient." },
+      { key: "adj_hayai_time", rank: 68, tier: 1, cat: "adj", kanji: "早い", kana: "はやい", romaji: "hayai", phonetic: "hah-yye", en: "Early", exJa: "朝早く起きます。", exKana: "あさ はやく おきます。", exRomaji: "asa hayaku okimasu", exPhonetic: "ah-sah hah-yah-koo oh-kee-mahss", exEn: "I wake up early in the morning." },
+      { key: "adj_hayai_speed", rank: 69, tier: 1, cat: "adj", kanji: "速い", kana: "はやい", romaji: "hayai", phonetic: "hah-yye", en: "Fast / Quick", exJa: "足が速いです。", exKana: "あし が はやい です。", exRomaji: "ashi ga hayai desu", exPhonetic: "ah-shee gah hah-yye dess", exEn: "He runs fast." },
+      { key: "adj_osoi", rank: 70, tier: 1, cat: "adj", kanji: "遅い", kana: "おそい", romaji: "osoi", phonetic: "oh-soy", en: "Slow / Late", exJa: "帰りが遅いです。", exKana: "かえり が おそい です。", exRomaji: "kaeri ga osoi desu", exPhonetic: "kah-eh-ree gah oh-soy dess", exEn: "Returning home late." },
+      { key: "adj_atsui", rank: 71, tier: 1, cat: "adj", kanji: "暑い", kana: "あつい", romaji: "atsui", phonetic: "ah-tsoo-ee", en: "Hot (weather)", exJa: "今日はとても暑いです。", exKana: "きょう は とても あつい です。", exRomaji: "kyou wa totemo atsui desu", exPhonetic: "kyoh wah toh-teh-moh ah-tsoo-ee dess", exEn: "Today is very hot." },
+      { key: "adj_samui", rank: 72, tier: 1, cat: "adj", kanji: "寒い", kana: "さむい", romaji: "samui", phonetic: "sah-moo-ee", en: "Cold (weather)", exJa: "冬は寒いです。", exKana: "ふゆ は さむい です。", exRomaji: "fuyu wa samui desu", exPhonetic: "foo-yoo wah sah-moo-ee dess", exEn: "Winter is cold." },
+      { key: "adj_muzukashii", rank: 73, tier: 1, cat: "adj", kanji: "難しい", kana: "むずかしい", romaji: "muzukashii", phonetic: "moo-zoo-kah-shee", en: "Difficult / Hard", exJa: "漢字は難しいです。", exKana: "かんじ は むずかしい です。", exRomaji: "kanji wa muzukashii desu", exPhonetic: "kahn-jee wah moo-zoo-kah-shee dess", exEn: "Kanji is difficult." },
+      { key: "adj_yasashii", rank: 74, tier: 1, cat: "adj", kanji: "易しい", kana: "やさしい", romaji: "yasashii", phonetic: "yah-sah-shee", en: "Easy / Simple", exJa: "易しい質問です。", exKana: "やさしい しつもん です。", exRomaji: "yasashii shitsumon desu", exPhonetic: "yah-sah-shee sheet-soo-mon dess", exEn: "It is an easy question." },
 
-      // -------------------------------------------------------------
-      // TIER 1: HIGH-FREQUENCY ADVERBS & TIME
-      // -------------------------------------------------------------
-      { key: "adv_kyou", tier: 1, cat: "adverb", kanji: "今日", kana: "きょう", romaji: "kyou", phonetic: "kyoh", en: "Today", exJa: "今日行きます。", exKana: "きょう いきます。", exRomaji: "kyou ikimasu", exPhonetic: "kyoh ee-kee-mahss", exEn: "I will go today." },
-      { key: "adv_ashita", tier: 1, cat: "adverb", kanji: "明日", kana: "あした", romaji: "ashita", phonetic: "ah-shee-tah", en: "Tomorrow", exJa: "明日会いましょう。", exKana: "あした あいましょう。", exRomaji: "ashita aimashou", exPhonetic: "ah-shee-tah eye-mah-shoh", exEn: "Let's meet tomorrow." },
-      { key: "adv_kinou", tier: 1, cat: "adverb", kanji: "昨日", kana: "きのう", romaji: "kinou", phonetic: "kee-noh", en: "Yesterday", exJa: "昨日は雨でした。", exKana: "きのう は あめ でした。", exRomaji: "kinou wa ame deshita", exPhonetic: "kee-noh wah ah-meh deh-shee-tah", exEn: "It was rainy yesterday." },
-      { key: "adv_ima", tier: 1, cat: "adverb", kanji: "今", kana: "いま", romaji: "ima", phonetic: "ee-mah", en: "Now", exJa: "今忙しいです。", exKana: "いま いそがしい です。", exRomaji: "ima isogashii desu", exPhonetic: "ee-mah ee-soh-gah-shee dess", exEn: "I am busy now." },
-      { key: "adv_itsumo", tier: 1, cat: "adverb", kanji: "いつも", kana: "いつも", romaji: "itsumo", phonetic: "eet-soo-moh", en: "Always", exJa: "いつも元気です。", exKana: "いつも げんき です。", exRomaji: "itsumo genki desu", exPhonetic: "eet-soo-moh gen-kee dess", exEn: "I am always well." },
-      { key: "adv_totemo", tier: 1, cat: "adverb", kanji: "とても", kana: "とても", romaji: "totemo", phonetic: "toh-teh-moh", en: "Very / Extremely", exJa: "とても楽しいです。", exKana: "とても たのしい です。", exRomaji: "totemo tanoshii desu", exPhonetic: "toh-teh-moh tah-noh-shee dess", exEn: "It is very fun." },
-      { key: "adv_sukoshi", tier: 1, cat: "adverb", kanji: "少し", kana: "すこし", romaji: "sukoshi", phonetic: "soo-koh-shee", en: "A little / Slightly", exJa: "少し疲れています。", exKana: "すこし つかれて います。", exRomaji: "sukoshi tsukarete imasu", exPhonetic: "soo-koh-shee tsoo-kah-reh-teh ee-mahss", exEn: "I am a little tired." },
-      { key: "adv_takusan", tier: 1, cat: "adverb", kanji: "たくさん", kana: "たくさん", romaji: "takusan", phonetic: "tah-koo-sahn", en: "A lot / Many", exJa: "たくさん食べました。", exKana: "たくさん たべました。", exRomaji: "takusan tabemashita", exPhonetic: "tah-koo-sahn tah-beh-mah-shee-tah", exEn: "I ate a lot." },
-      { key: "adv_mou", tier: 1, cat: "adverb", kanji: "もう", kana: "もう", romaji: "mou", phonetic: "moh", en: "Already / Anymore", exJa: "もう終わりました。", exKana: "もう おわりました。", exRomaji: "mou owarimashita", exPhonetic: "moh oh-wah-ree-mah-shee-tah", exEn: "It has already ended." },
-      { key: "adv_mada", tier: 1, cat: "adverb", kanji: "まだ", kana: "まだ", romaji: "mada", phonetic: "mah-dah", en: "Still / Not yet", exJa: "まだ分かりません。", exKana: "まだ わかりません。", exRomaji: "mada wakarimasen", exPhonetic: "mah-dah wah-kah-ree-mah-sen", exEn: "I do not understand yet." },
+      // TIER 1: ADVERBS & TIME
+      { key: "adv_kyou", rank: 75, tier: 1, cat: "adverb", kanji: "今日", kana: "きょう", romaji: "kyou", phonetic: "kyoh", en: "Today", exJa: "今日行きます。", exKana: "きょう いきます。", exRomaji: "kyou ikimasu", exPhonetic: "kyoh ee-kee-mahss", exEn: "I will go today." },
+      { key: "adv_ashita", rank: 76, tier: 1, cat: "adverb", kanji: "明日", kana: "あした", romaji: "ashita", phonetic: "ah-shee-tah", en: "Tomorrow", exJa: "明日会いましょう。", exKana: "あした あいましょう。", exRomaji: "ashita aimashou", exPhonetic: "ah-shee-tah eye-mah-shoh", exEn: "Let's meet tomorrow." },
+      { key: "adv_kinou", rank: 77, tier: 1, cat: "adverb", kanji: "昨日", kana: "きのう", romaji: "kinou", phonetic: "kee-noh", en: "Yesterday", exJa: "昨日は雨でした。", exKana: "きのう は あめ でした。", exRomaji: "kinou wa ame deshita", exPhonetic: "kee-noh wah ah-meh deh-shee-tah", exEn: "It was rainy yesterday." },
+      { key: "adv_ima", rank: 78, tier: 1, cat: "adverb", kanji: "今", kana: "いま", romaji: "ima", phonetic: "ee-mah", en: "Now", exJa: "今忙しいです。", exKana: "いま いそがしい です。", exRomaji: "ima isogashii desu", exPhonetic: "ee-mah ee-soh-gah-shee dess", exEn: "I am busy now." },
+      { key: "adv_itsumo", rank: 79, tier: 1, cat: "adverb", kanji: "いつも", kana: "いつも", romaji: "itsumo", phonetic: "eet-soo-moh", en: "Always", exJa: "いつも元気です。", exKana: "いつも げんき です。", exRomaji: "itsumo genki desu", exPhonetic: "eet-soo-moh gen-kee dess", exEn: "I am always well." },
+      { key: "adv_totemo", rank: 80, tier: 1, cat: "adverb", kanji: "とても", kana: "とても", romaji: "totemo", phonetic: "toh-teh-moh", en: "Very / Extremely", exJa: "とても楽しいです。", exKana: "とても たのしい です。", exRomaji: "totemo tanoshii desu", exPhonetic: "toh-teh-moh tah-noh-shee dess", exEn: "It is very fun." },
+      { key: "adv_sukoshi", rank: 81, tier: 1, cat: "adverb", kanji: "少し", kana: "すこし", romaji: "sukoshi", phonetic: "soo-koh-shee", en: "A little / Slightly", exJa: "少し疲れています。", exKana: "すこし つかれて います。", exRomaji: "sukoshi tsukarete imasu", exPhonetic: "soo-koh-shee tsoo-kah-reh-teh ee-mahss", exEn: "I am a little tired." },
+      { key: "adv_takusan", rank: 82, tier: 1, cat: "adverb", kanji: "たくさん", kana: "たくさん", romaji: "takusan", phonetic: "tah-koo-sahn", en: "A lot / Many", exJa: "たくさん食べました。", exKana: "たくさん たべました。", exRomaji: "takusan tabemashita", exPhonetic: "tah-koo-sahn tah-beh-mah-shee-tah", exEn: "I ate a lot." },
+      { key: "adv_mou", rank: 83, tier: 1, cat: "adverb", kanji: "もう", kana: "もう", romaji: "mou", phonetic: "moh", en: "Already / Anymore", exJa: "もう終わりました。", exKana: "もう おわりました。", exRomaji: "mou owarimashita", exPhonetic: "moh oh-wah-ree-mah-shee-tah", exEn: "It has already ended." },
+      { key: "adv_mada", rank: 84, tier: 1, cat: "adverb", kanji: "まだ", kana: "まだ", romaji: "mada", phonetic: "mah-dah", en: "Still / Not yet", exJa: "まだ分かりません。", exKana: "まだ わかりません。", exRomaji: "mada wakarimasen", exPhonetic: "mah-dah wah-kah-ree-mah-sen", exEn: "I do not understand yet." },
 
-      // -------------------------------------------------------------
       // TIER 1: CORE NOUNS
-      // -------------------------------------------------------------
-      { key: "n_watashi", tier: 1, cat: "noun", kanji: "私", kana: "わたし", romaji: "watashi", phonetic: "wah-tah-shee", en: "I / Myself", exJa: "私は学生です。", exKana: "わたし は がくせい です。", exRomaji: "watashi wa gakusei desu", exPhonetic: "wah-tah-shee wah gahk-say dess", exEn: "I am a student." },
-      { key: "n_hito", tier: 1, cat: "noun", kanji: "人", kana: "ひと", romaji: "hito", phonetic: "hee-toh", en: "Person / People", exJa: "優しい人です。", exKana: "やさしい ひと です。", exRomaji: "yasashii hito desu", exPhonetic: "yah-sah-shee hee-toh dess", exEn: "That is a kind person." },
-      { key: "n_mizu", tier: 1, cat: "noun", kanji: "水", kana: "みず", romaji: "mizu", phonetic: "mee-zoo", en: "Water", exJa: "水を飲みます。", exKana: "みず を のみます。", exRomaji: "mizu o nomimasu", exPhonetic: "mee-zoo oh noh-mee-mahss", exEn: "I drink water." },
-      { key: "n_hon", tier: 1, cat: "noun", kanji: "本", kana: "ほん", romaji: "hon", phonetic: "hon", en: "Book", exJa: "日本語の本です。", exKana: "にほんご の ほん です。", exRomaji: "nihongo no hon desu", exPhonetic: "nee-hon-goh noh hon dess", exEn: "It is a Japanese book." },
-      { key: "n_densha", tier: 1, cat: "noun", kanji: "電車", kana: "でんしゃ", romaji: "densha", phonetic: "den-shah", en: "Train", exJa: "電車に乗ります。", exKana: "でんしゃ に のります。", exRomaji: "densha ni norimasu", exPhonetic: "den-shah nee noh-ree-mahss", exEn: "I get on the train." },
-      { key: "n_eki", tier: 1, cat: "noun", kanji: "駅", kana: "えき", romaji: "eki", phonetic: "eh-kee", en: "Station", exJa: "駅で待ちます。", exKana: "えき で まちます。", exRomaji: "eki de machimasu", exPhonetic: "eh-kee deh mah-chee-mahss", exEn: "I will wait at the station." },
-      { key: "n_jikan", tier: 1, cat: "noun", kanji: "時間", kana: "じかん", romaji: "jikan", phonetic: "jee-kahn", en: "Time", exJa: "時間があります。", exKana: "じかん が あります。", exRomaji: "jikan ga arimasu", exPhonetic: "jee-kahn gah ah-ree-mahss", exEn: "I have time." },
-      { key: "n_tomodachi", tier: 1, cat: "noun", kanji: "友達", kana: "ともだち", romaji: "tomodachi", phonetic: "toh-moh-dah-chee", en: "Friend", exJa: "友達と遊びます。", exKana: "ともだち と あそびます。", exRomaji: "tomodachi to asobimasu", exPhonetic: "toh-moh-dah-chee toh ah-soh-bee-mahss", exEn: "I hang out with friends." },
-      { key: "n_ie", tier: 1, cat: "noun", kanji: "家", kana: "いえ", romaji: "ie", phonetic: "ee-eh", en: "House / Home", exJa: "家に帰りましょう。", exKana: "いえ に かえりましょう。", exRomaji: "ie ni kaerimashou", exPhonetic: "ee-eh nee kah-eh-ree-mah-shoh", exEn: "Let's head home." },
-      { key: "n_okane", tier: 1, cat: "noun", kanji: "お金", kana: "おかね", romaji: "okane", phonetic: "oh-kah-neh", en: "Money", exJa: "お金を払います。", exKana: "おかね を はらいます。", exRomaji: "okane o haraimasu", exPhonetic: "oh-kah-neh oh hah-rye-mahss", exEn: "I will pay money." },
-      { key: "n_kuruma", tier: 1, cat: "noun", kanji: "車", kana: "くるま", romaji: "kuruma", phonetic: "koo-roo-mah", en: "Car / Vehicle", exJa: "新しい車を買いました。", exKana: "あたらしい くるま を かいました。", exRomaji: "atarashii kuruma o kaimashita", exPhonetic: "ah-tah-rah-shee koo-roo-mah oh kye-mah-shee-tah", exEn: "I bought a new car." },
-      { key: "n_kazoku", tier: 1, cat: "noun", kanji: "家族", kana: "かぞく", romaji: "kazoku", phonetic: "kah-zoh-koo", en: "Family", exJa: "家族と一緒に暮らしています。", exKana: "かぞく と いっしょ に くらして います。", exRomaji: "kazoku to issho ni kurashite imasu", exPhonetic: "kah-zoh-koo toh eesh-shoh nee koo-rah-shee-teh ee-mahss", exEn: "I live together with my family." },
-      { key: "n_gakkou", tier: 1, cat: "noun", kanji: "学校", kana: "がっこう", romaji: "gakkou", phonetic: "gahk-koh", en: "School", exJa: "学校は駅から近いです。", exKana: "がっこう は えき から ちかい です。", exRomaji: "gakkou wa eki kara chikai desu", exPhonetic: "gahk-koh wah eh-kee kah-rah chee-kye dess", exEn: "The school is close to the station." },
-      { key: "n_shigoto", tier: 1, cat: "noun", kanji: "仕事", kana: "しごと", romaji: "shigoto", phonetic: "shee-goh-toh", en: "Work / Job", exJa: "仕事に集中します。", exKana: "しごと に しゅうちゅう します。", exRomaji: "shigoto ni shuuchuu shimasu", exPhonetic: "shee-goh-toh nee shoo-choo shee-mahss", exEn: "I concentrate on my work." },
-      { key: "n_heya", tier: 1, cat: "noun", kanji: "部屋", kana: "へや", romaji: "heya", phonetic: "heh-yah", en: "Room", exJa: "部屋を掃除しました。", exKana: "へや を そうじ しました。", exRomaji: "heya o souji shimashita", exPhonetic: "heh-yah oh soh-jee shee-mah-shee-tah", exEn: "I cleaned my room." },
+      { key: "n_watashi", rank: 85, tier: 1, cat: "noun", kanji: "私", kana: "わたし", romaji: "watashi", phonetic: "wah-tah-shee", en: "I / Myself", exJa: "私は学生です。", exKana: "わたし は がくせい です。", exRomaji: "watashi wa gakusei desu", exPhonetic: "wah-tah-shee wah gahk-say dess", exEn: "I am a student." },
+      { key: "n_hito", rank: 86, tier: 1, cat: "noun", kanji: "人", kana: "ひと", romaji: "hito", phonetic: "hee-toh", en: "Person / People", exJa: "優しい人です。", exKana: "やさしい ひと です。", exRomaji: "yasashii hito desu", exPhonetic: "yah-sah-shee hee-toh dess", exEn: "That is a kind person." },
+      { key: "n_mizu", rank: 87, tier: 1, cat: "noun", kanji: "水", kana: "みず", romaji: "mizu", phonetic: "mee-zoo", en: "Water", exJa: "水を飲みます。", exKana: "みず を のみます。", exRomaji: "mizu o nomimasu", exPhonetic: "mee-zoo oh noh-mee-mahss", exEn: "I drink water." },
+      { key: "n_hon", rank: 88, tier: 1, cat: "noun", kanji: "本", kana: "ほん", romaji: "hon", phonetic: "hon", en: "Book", exJa: "日本語の本です。", exKana: "にほんご の ほん です。", exRomaji: "nihongo no hon desu", exPhonetic: "nee-hon-goh noh hon dess", exEn: "It is a Japanese book." },
+      { key: "n_densha", rank: 89, tier: 1, cat: "noun", kanji: "電車", kana: "でんしゃ", romaji: "densha", phonetic: "den-shah", en: "Train", exJa: "電車に乗ります。", exKana: "でんしゃ に のります。", exRomaji: "densha ni norimasu", exPhonetic: "den-shah nee noh-ree-mahss", exEn: "I get on the train." },
+      { key: "n_eki", rank: 90, tier: 1, cat: "noun", kanji: "駅", kana: "えき", romaji: "eki", phonetic: "eh-kee", en: "Station", exJa: "駅で待ちます。", exKana: "えき で まちます。", exRomaji: "eki de machimasu", exPhonetic: "eh-kee deh mah-chee-mahss", exEn: "I will wait at the station." },
+      { key: "n_jikan", rank: 91, tier: 1, cat: "noun", kanji: "時間", kana: "じかん", romaji: "jikan", phonetic: "jee-kahn", en: "Time", exJa: "時間があります。", exKana: "じかん が あります。", exRomaji: "jikan ga arimasu", exPhonetic: "jee-kahn gah ah-ree-mahss", exEn: "I have time." },
+      { key: "n_tomodachi", rank: 92, tier: 1, cat: "noun", kanji: "友達", kana: "ともだち", romaji: "tomodachi", phonetic: "toh-moh-dah-chee", en: "Friend", exJa: "友達と遊びます。", exKana: "ともだち と あそびます。", exRomaji: "tomodachi to asobimasu", exPhonetic: "toh-moh-dah-chee toh ah-soh-bee-mahss", exEn: "I hang out with friends." },
+      { key: "n_ie", rank: 93, tier: 1, cat: "noun", kanji: "家", kana: "いえ", romaji: "ie", phonetic: "ee-eh", en: "House / Home", exJa: "家に帰りましょう。", exKana: "いえ に かえりましょう。", exRomaji: "ie ni kaerimashou", exPhonetic: "ee-eh nee kah-eh-ree-mah-shoh", exEn: "Let's head home." },
+      { key: "n_okane", rank: 94, tier: 1, cat: "noun", kanji: "お金", kana: "おかね", romaji: "okane", phonetic: "oh-kah-neh", en: "Money", exJa: "お金を払います。", exKana: "おかね を はらいます。", exRomaji: "okane o haraimasu", exPhonetic: "oh-kah-neh oh hah-rye-mahss", exEn: "I will pay money." },
+      { key: "n_kuruma", rank: 95, tier: 1, cat: "noun", kanji: "車", kana: "くるま", romaji: "kuruma", phonetic: "koo-roo-mah", en: "Car / Vehicle", exJa: "新しい車を買いました。", exKana: "あたらしい くるま を かいました。", exRomaji: "atarashii kuruma o kaimashita", exPhonetic: "ah-tah-rah-shee koo-roo-mah oh kye-mah-shee-tah", exEn: "I bought a new car." },
+      { key: "n_kazoku", rank: 96, tier: 1, cat: "noun", kanji: "家族", kana: "かぞく", romaji: "kazoku", phonetic: "kah-zoh-koo", en: "Family", exJa: "家族と一緒に暮らしています。", exKana: "かぞく と いっしょ に くらして います。", exRomaji: "kazoku to issho ni kurashite imasu", exPhonetic: "kah-zoh-koo toh eesh-shoh nee koo-rah-shee-teh ee-mahss", exEn: "I live together with my family." },
+      { key: "n_gakkou", rank: 97, tier: 1, cat: "noun", kanji: "学校", kana: "がっこう", romaji: "gakkou", phonetic: "gahk-koh", en: "School", exJa: "学校は駅から近いです。", exKana: "がっこう は えき から ちかい です。", exRomaji: "gakkou wa eki kara chikai desu", exPhonetic: "gahk-koh wah eh-kee kah-rah chee-kye dess", exEn: "The school is close to the station." },
+      { key: "n_shigoto", rank: 98, tier: 1, cat: "noun", kanji: "仕事", kana: "しごと", romaji: "shigoto", phonetic: "shee-goh-toh", en: "Work / Job", exJa: "仕事に集中します。", exKana: "しごと に しゅうちゅう します。", exRomaji: "shigoto ni shuuchuu shimasu", exPhonetic: "shee-goh-toh nee shoo-choo shee-mahss", exEn: "I concentrate on my work." },
+      { key: "n_heya", rank: 99, tier: 1, cat: "noun", kanji: "部屋", kana: "へや", romaji: "heya", phonetic: "heh-yah", en: "Room", exJa: "部屋を掃除しました。", exKana: "へや を そうじ しました。", exRomaji: "heya o souji shimashita", exPhonetic: "heh-yah oh soh-jee shee-mah-shee-tah", exEn: "I cleaned my room." },
 
-      // -------------------------------------------------------------
-      // TIER 2: INTERMEDIATE FLUENCY (JLPT N3)
-      // -------------------------------------------------------------
-      { key: "t2_junbi", tier: 2, cat: "noun", kanji: "準備", kana: "じゅんび", romaji: "junbi", phonetic: "joon-bee", en: "Preparation", exJa: "準備ができました。", exKana: "じゅんび が できました。", exRomaji: "junbi ga dekimashita", exPhonetic: "joon-bee gah deh-kee-mah-shee-tah", exEn: "Preparations are complete." },
-      { key: "t2_renraku", tier: 2, cat: "noun", kanji: "連絡", kana: "れんらく", romaji: "renraku", phonetic: "ren-rah-koo", en: "Contact / Message", exJa: "後で連絡します。", exKana: "あと で れんらく します。", exRomaji: "ato de renraku shimasu", exPhonetic: "ah-toh deh ren-rah-koo shee-mahss", exEn: "I will contact you later." },
-      { key: "t2_yakusoku", tier: 2, cat: "noun", kanji: "約束", kana: "やくそく", romaji: "yakusoku", phonetic: "yah-koo-soh-koo", en: "Promise / Appointment", exJa: "約束を守ります。", exKana: "やくそく を まもります。", exRomaji: "yakusoku o mamorimasu", exPhonetic: "yah-koo-soh-koo oh mah-moh-ree-mahss", exEn: "I keep promises." },
-      { key: "t2_soudan", tier: 2, cat: "noun", kanji: "相談", kana: "そうだん", romaji: "soudan", phonetic: "soh-dahn", en: "Consultation / Discussion", exJa: "相談に乗ります。", exKana: "そうだん に のります。", exRomaji: "soudan ni norimasu", exPhonetic: "soh-dahn nee noh-ree-mahss", exEn: "I am open to consultation." },
-      { key: "t2_fukuzatsu", tier: 2, cat: "adj", kanji: "複雑", kana: "ふくざつ", romaji: "fukuzatsu", phonetic: "foo-koo-zah-tsoo", en: "Complicated / Complex", exJa: "複雑な問題です。", exKana: "ふくざつ な もんだい です。", exRomaji: "fukuzatsu na mondai desu", exPhonetic: "foo-koo-zah-tsoo nah mon-dye dess", exEn: "It is a complicated issue." },
-      { key: "t2_keiken", tier: 2, cat: "noun", kanji: "経験", kana: "けいけん", romaji: "keiken", phonetic: "kay-ken", en: "Experience", exJa: "いい経験になりました。", exKana: "いい けいけん に なりました。", exRomaji: "ii keiken ni narimashita", exPhonetic: "ee kay-ken nee nah-ree-mah-shee-tah", exEn: "It was a good experience." },
-      { key: "t2_annai", tier: 2, cat: "noun", kanji: "案内", kana: "あんない", romaji: "annai", phonetic: "ahn-nye", en: "Guidance / Tour", exJa: "町を案内します。", exKana: "まち を あんない します。", exRomaji: "machi o annai shimasu", exPhonetic: "mah-chee oh ahn-nye shee-mahss", exEn: "I will guide you through town." },
-      { key: "t2_setsumei", tier: 2, cat: "noun", kanji: "説明", kana: "せつめい", romaji: "setsumei", phonetic: "seh-tsoo-may", en: "Explanation", exJa: "詳しく説明します。", exKana: "くわしく せつめい します。", exRomaji: "kuwashiku setsumei shimasu", exPhonetic: "koo-wah-shee-koo seh-tsoo-may shee-mahss", exEn: "I will explain in detail." },
-      { key: "t2_yotei", tier: 2, cat: "noun", kanji: "予定", kana: "よてい", romaji: "yotei", phonetic: "yoh-tay", en: "Schedule / Plan", exJa: "明日の予定を確認します。", exKana: "あした の よてい を かくにん します。", exRomaji: "ashita no yotei o kakunin shimasu", exPhonetic: "ah-shee-tah noh yoh-tay oh kah-koo-neen shee-mahss", exEn: "I check tomorrow's schedule." },
-      { key: "t2_kekka", tier: 2, cat: "noun", kanji: "結果", kana: "けっか", romaji: "kekka", phonetic: "kek-kah", en: "Result / Outcome", exJa: "試験の結果が出ました。", exKana: "しけん の けっか が でました。", exRomaji: "shiken no kekka ga demashita", exPhonetic: "shee-ken noh kek-kah gah deh-mah-shee-tah", exEn: "Exam results are out." },
-      { key: "t2_riyuu", tier: 2, cat: "noun", kanji: "理由", kana: "りゆう", romaji: "riyuu", phonetic: "ree-yoo", en: "Reason", exJa: "遅れた理由を話します。", exKana: "おくれた りゆう を はなします。", exRomaji: "okureta riyuu o hanashimasu", exPhonetic: "oh-koo-reh-tah ree-yoo oh hah-nah-shee-mahss", exEn: "I will explain the reason I was late." },
-      { key: "t2_mokuteki", tier: 2, cat: "noun", kanji: "目的", kana: "もくてき", romaji: "mokuteki", phonetic: "mohk-teh-kee", en: "Purpose / Goal", exJa: "旅行の目的は何ですか。", exKana: "りょこう の もくてき は なん です か。", exRomaji: "ryokou no mokuteki wa nan desu ka", exPhonetic: "ryoh-koh noh mohk-teh-kee wah nahn dess kah", exEn: "What is the purpose of your trip?" },
-      { key: "t2_shiraberu", tier: 2, cat: "verb", kanji: "調べる", kana: "しらべる", romaji: "shiraberu", phonetic: "shee-rah-beh-roo", en: "To investigate / To look up", exJa: "辞書で意味を調べます。", exKana: "じしょ で いみ を しらべます。", exRomaji: "jisho de imi o shirabemasu", exPhonetic: "jee-shoh deh ee-mee oh shee-rah-beh-mahss", exEn: "I look up the meaning in a dictionary." },
-      { key: "t2_tsutaeru", tier: 2, cat: "verb", kanji: "伝える", kana: "つたえる", romaji: "tsutaeru", phonetic: "tsoo-tah-eh-roo", en: "To convey / To transmit", exJa: "気持ちを伝えます。", exKana: "きもち を つたえます。", exRomaji: "kimochi o tsutaemasu", exPhonetic: "kee-moh-chee oh tsoo-tah-eh-mahss", exEn: "I convey my feelings." },
-      { key: "t2_teinei", tier: 2, cat: "adj", kanji: "丁寧", kana: "ていねい", romaji: "teinei", phonetic: "tay-nay", en: "Polite / Courteous", exJa: "丁寧な言葉遣いです。", exKana: "ていねい な ことばづかい です。", exRomaji: "teinei na kotobazukai desu", exPhonetic: "tay-nay nah koh-toh-bah-zoo-kye dess", exEn: "It is polite language phrasing." },
+      // TIER 2 (2k Band Baseline)
+      { key: "t2_junbi", rank: 1001, tier: 2, cat: "noun", kanji: "準備", kana: "じゅんび", romaji: "junbi", phonetic: "joon-bee", en: "Preparation", exJa: "準備ができました。", exKana: "じゅんび が できました。", exRomaji: "junbi ga dekimashita", exPhonetic: "joon-bee gah deh-kee-mah-shee-tah", exEn: "Preparations are complete." },
+      { key: "t2_renraku", rank: 1002, tier: 2, cat: "noun", kanji: "連絡", kana: "れんらく", romaji: "renraku", phonetic: "ren-rah-koo", en: "Contact / Message", exJa: "後で連絡します。", exKana: "あと で れんらく します。", exRomaji: "ato de renraku shimasu", exPhonetic: "ah-toh deh ren-rah-koo shee-mahss", exEn: "I will contact you later." },
+      { key: "t2_yakusoku", rank: 1003, tier: 2, cat: "noun", kanji: "約束", kana: "やくそく", romaji: "yakusoku", phonetic: "yah-koo-soh-koo", en: "Promise / Appointment", exJa: "約束を守ります。", exKana: "やくそく を まもります。", exRomaji: "yakusoku o mamorimasu", exPhonetic: "yah-koo-soh-koo oh mah-moh-ree-mahss", exEn: "I keep promises." },
+      { key: "t2_soudan", rank: 1004, tier: 2, cat: "noun", kanji: "相談", kana: "そうだん", romaji: "soudan", phonetic: "soh-dahn", en: "Consultation / Discussion", exJa: "相談に乗ります。", exKana: "そうだん に のります。", exRomaji: "soudan ni norimasu", exPhonetic: "soh-dahn nee noh-ree-mahss", exEn: "I am open to consultation." },
+      { key: "t2_fukuzatsu", rank: 1005, tier: 2, cat: "adj", kanji: "複雑", kana: "ふくざつ", romaji: "fukuzatsu", phonetic: "foo-koo-zah-tsoo", en: "Complicated / Complex", exJa: "複雑な問題です。", exKana: "ふくざつ な もんだい です。", exRomaji: "fukuzatsu na mondai desu", exPhonetic: "foo-koo-zah-tsoo nah mon-dye dess", exEn: "It is a complicated issue." },
+      { key: "t2_keiken", rank: 1006, tier: 2, cat: "noun", kanji: "経験", kana: "けいけん", romaji: "keiken", phonetic: "kay-ken", en: "Experience", exJa: "いい経験になりました。", exKana: "いい けいけん に なりました。", exRomaji: "ii keiken ni narimashita", exPhonetic: "ee kay-ken nee nah-ree-mah-shee-tah", exEn: "It was a good experience." },
+      { key: "t2_annai", rank: 1007, tier: 2, cat: "noun", kanji: "案内", kana: "あんない", romaji: "annai", phonetic: "ahn-nye", en: "Guidance / Tour", exJa: "町を案内します。", exKana: "まち を あんない します。", exRomaji: "machi o annai shimasu", exPhonetic: "mah-chee oh ahn-nye shee-mahss", exEn: "I will guide you through town." },
+      { key: "t2_setsumei", rank: 1008, tier: 2, cat: "noun", kanji: "説明", kana: "せつめい", romaji: "setsumei", phonetic: "seh-tsoo-may", en: "Explanation", exJa: "詳しく説明します。", exKana: "くわしく せつめい します。", exRomaji: "kuwashiku setsumei shimasu", exPhonetic: "koo-wah-shee-koo seh-tsoo-may shee-mahss", exEn: "I will explain in detail." },
+      { key: "t2_yotei", rank: 1009, tier: 2, cat: "noun", kanji: "予定", kana: "よてい", romaji: "yotei", phonetic: "yoh-tay", en: "Schedule / Plan", exJa: "明日の予定を確認します。", exKana: "あした の よてい を かくにん します。", exRomaji: "ashita no yotei o kakunin shimasu", exPhonetic: "ah-shee-tah noh yoh-tay oh kah-koo-neen shee-mahss", exEn: "I check tomorrow's schedule." },
+      { key: "t2_kekka", rank: 1010, tier: 2, cat: "noun", kanji: "結果", kana: "けっか", romaji: "kekka", phonetic: "kek-kah", en: "Result / Outcome", exJa: "試験の結果が出ました。", exKana: "しけん の けっか が でました。", exRomaji: "shiken no kekka ga demashita", exPhonetic: "shee-ken noh kek-kah gah deh-mah-shee-tah", exEn: "Exam results are out." },
+      { key: "t2_riyuu", rank: 1011, tier: 2, cat: "noun", kanji: "理由", kana: "りゆう", romaji: "riyuu", phonetic: "ree-yoo", en: "Reason", exJa: "遅れた理由を話します。", exKana: "おくれた りゆう を はなします。", exRomaji: "okureta riyuu o hanashimasu", exPhonetic: "oh-koo-reh-tah ree-yoo oh hah-nah-shee-mahss", exEn: "I will explain the reason I was late." },
+      { key: "t2_mokuteki", rank: 1012, tier: 2, cat: "noun", kanji: "目的", kana: "もくてき", romaji: "mokuteki", phonetic: "mohk-teh-kee", en: "Purpose / Goal", exJa: "旅行の目的は何ですか。", exKana: "りょこう の もくてき は なん です か。", exRomaji: "ryokou no mokuteki wa nan desu ka", exPhonetic: "ryoh-koh noh mohk-teh-kee wah nahn dess kah", exEn: "What is the purpose of your trip?" },
+      { key: "t2_shiraberu", rank: 1013, tier: 2, cat: "verb", kanji: "調べる", kana: "しらべる", romaji: "shiraberu", phonetic: "shee-rah-beh-roo", en: "To investigate / To look up", exJa: "辞書で意味を調べます。", exKana: "じしょ で いみ を しらべます。", exRomaji: "jisho de imi o shirabemasu", exPhonetic: "jee-shoh deh ee-mee oh shee-rah-beh-mahss", exEn: "I look up the meaning in a dictionary." },
+      { key: "t2_tsutaeru", rank: 1014, tier: 2, cat: "verb", kanji: "伝える", kana: "つたえる", romaji: "tsutaeru", phonetic: "tsoo-tah-eh-roo", en: "To convey / To transmit", exJa: "気持ちを伝えます。", exKana: "きもち を つたえます。", exRomaji: "kimochi o tsutaemasu", exPhonetic: "kee-moh-chee oh tsoo-tah-eh-mahss", exEn: "I convey my feelings." },
+      { key: "t2_teinei", rank: 1015, tier: 2, cat: "adj", kanji: "丁寧", kana: "ていねい", romaji: "teinei", phonetic: "tay-nay", en: "Polite / Courteous", exJa: "丁寧な言葉遣いです。", exKana: "ていねい な ことばづかい です。", exRomaji: "teinei na kotobazukai desu", exPhonetic: "tay-nay nah koh-toh-bah-zoo-kye dess", exEn: "It is polite language phrasing." },
 
-      // -------------------------------------------------------------
-      // TIER 3: ADVANCED PROFESSIONAL (JLPT N2–N1)
-      // -------------------------------------------------------------
-      { key: "t3_gainen", tier: 3, cat: "noun", kanji: "概念", kana: "がいねん", romaji: "gainen", phonetic: "gye-nen", en: "Concept / Idea", exJa: "基本概念を理解する。", exKana: "きほん がいねん を りかい する。", exRomaji: "kihon gainen o rikai suru", exPhonetic: "kee-hon gye-nen oh ree-kye soo-roo", exEn: "Understand fundamental concepts." },
-      { key: "t3_haaku", tier: 3, cat: "noun", kanji: "把握", kana: "はあく", romaji: "haaku", phonetic: "hah-ah-koo", en: "Grasp / Comprehension", exJa: "状況を把握します。", exKana: "じょうきょう を はあく します。", exRomaji: "joukyou o haaku shimasu", exPhonetic: "joh-kyoh oh hah-ah-koo shee-mahss", exEn: "I grasp the situation." },
-      { key: "t3_keikou", tier: 3, cat: "noun", kanji: "傾向", kana: "けいこう", romaji: "keikou", phonetic: "kay-koh", en: "Tendency / Trend", exJa: "増加の傾向があります。", exKana: "ぞうか の けいこう が あります。", exRomaji: "zouka no keikou ga arimasu", exPhonetic: "zoh-kah noh kay-koh gah ah-ree-mahss", exEn: "There is an upward trend." },
-      { key: "t3_kouzou", tier: 3, cat: "noun", kanji: "構造", kana: "こうぞう", romaji: "kouzou", phonetic: "koh-zoh", en: "Structure / Framework", exJa: "社会の構造を学ぶ。", exKana: "しゃかい の こうぞう を まなぶ。", exRomaji: "shakai no kouzou o manabu", exPhonetic: "shah-kye noh koh-zoh oh mah-nah-boo", exEn: "Learn the structure of society." },
-      { key: "t3_ronri", tier: 3, cat: "noun", kanji: "論理", kana: "ろんり", romaji: "ronri", phonetic: "ron-ree", en: "Logic / Reasoning", exJa: "論理的に考える。", exKana: "ろんりてき に かんがえる。", exRomaji: "ronriteki ni kangaeru", exPhonetic: "ron-ree-teh-kee nee kahn-gah-eh-roo", exEn: "Think logically." },
-      { key: "t3_mujun", tier: 3, cat: "noun", kanji: "矛盾", kana: "むじゅん", romaji: "mujun", phonetic: "moo-joon", en: "Contradiction", exJa: "矛盾が生じています。", exKana: "むじゅん が しょうじて います。", exRomaji: "mujun ga shoujite imasu", exPhonetic: "moo-joon gah shoh-jee-teh ee-mahss", exEn: "A contradiction has arisen." },
-      { key: "t3_ninshiki", tier: 3, cat: "noun", kanji: "認識", kana: "にんしき", romaji: "ninshiki", phonetic: "neen-shee-kee", en: "Recognition / Awareness", exJa: "共通の認識を持つ。", exKana: "きょうつう の にんしき を もつ。", exRomaji: "kyoutsuu no ninshiki o motsu", exPhonetic: "kyoh-tsoo noh neen-shee-kee oh moh-tsoo", exEn: "Hold a mutual awareness." },
-      { key: "t3_kokufuku", tier: 3, cat: "verb", kanji: "克服する", kana: "こくふくする", romaji: "kokufukusuru", phonetic: "koh-koo-foo-koo-soo-roo", en: "To overcome", exJa: "困難を克服しました。", exKana: "こんなん を こくふく しました。", exRomaji: "konnan o kokufuku shimashita", exPhonetic: "kon-nahn oh koh-koo-foo-koo shee-mah-shee-tah", exEn: "Overcame hardships." },
-      { key: "t3_yuusen", tier: 3, cat: "noun", kanji: "優先", kana: "ゆうせん", romaji: "yuusen", phonetic: "yoo-sen", en: "Priority / Precedence", exJa: "安全を最優先にします。", exKana: "あんぜん を さいゆうせん に します。", exRomaji: "anzen o saiyuusen ni shimasu", exPhonetic: "ahn-zen oh sye-yoo-sen nee shee-mahss", exEn: "Safety is top priority." },
-      { key: "t3_suishin", tier: 3, cat: "verb", kanji: "推進する", kana: "すいしんする", romaji: "suishinsuru", phonetic: "soo-ee-sheen-soo-roo", en: "To promote / To propel forward", exJa: "改革を推進します。", exKana: "かいかく を すいしん します。", exRomaji: "kaikaku o suishin shimasu", exPhonetic: "kye-kah-koo oh soo-ee-sheen shee-mahss", exEn: "Promote structural reform." },
-      { key: "t3_shinchou", tier: 3, cat: "adj", kanji: "慎重", kana: "しんちょう", romaji: "shinchou", phonetic: "sheen-choh", en: "Careful / Cautious", exJa: "慎重に対応します。", exKana: "しんちょう に たいおう します。", exRomaji: "shinchou ni taiou shimasu", exPhonetic: "sheen-choh nee tye-oh shee-mahss", exEn: "Respond with caution." },
-      { key: "t3_jinsoku", tier: 3, cat: "adj", kanji: "迅速", kana: "じんそく", romaji: "jinsoku", phonetic: "jeen-soh-koo", en: "Prompt / Rapid", exJa: "迅速な対応が求められます。", exKana: "じんそく な たいおう が もとめられます。", exRomaji: "jinsoku na taiou ga motomeraremasu", exPhonetic: "jeen-soh-koo nah tye-oh gah moh-toh-meh-rah-reh-mahss", exEn: "Prompt action is required." },
-      { key: "t3_fukaketsu", tier: 3, cat: "adj", kanji: "不可欠", kana: "ふかけつ", romaji: "fukaketsu", phonetic: "foo-kah-keh-tsoo", en: "Indispensable / Essential", exJa: "睡眠は健康に不可欠です。", exKana: "すいみん は けんこう に ふかけつ です。", exRomaji: "suimin wa kenkou ni fukaketsu desu", exPhonetic: "soo-ee-meen wah ken-koh nee foo-kah-keh-tsoo dess", exEn: "Sleep is indispensable to health." }
+      // TIER 3 (4k+ Band Baseline)
+      { key: "t3_gainen", rank: 4001, tier: 3, cat: "noun", kanji: "概念", kana: "がいねん", romaji: "gainen", phonetic: "gye-nen", en: "Concept / Idea", exJa: "基本概念を理解する。", exKana: "きほん がいねん を りかい する。", exRomaji: "kihon gainen o rikai suru", exPhonetic: "kee-hon gye-nen oh ree-kye soo-roo", exEn: "Understand fundamental concepts." },
+      { key: "t3_haaku", rank: 4002, tier: 3, cat: "noun", kanji: "把握", kana: "はあく", romaji: "haaku", phonetic: "hah-ah-koo", en: "Grasp / Comprehension", exJa: "状況を把握します。", exKana: "じょうきょう を はあく します。", exRomaji: "joukyou o haaku shimasu", exPhonetic: "joh-kyoh oh hah-ah-koo shee-mahss", exEn: "I grasp the situation." },
+      { key: "t3_keikou", rank: 4003, tier: 3, cat: "noun", kanji: "傾向", kana: "けいこう", romaji: "keikou", phonetic: "kay-koh", en: "Tendency / Trend", exJa: "増加の傾向があります。", exKana: "ぞうか の けいこう が あります。", exRomaji: "zouka no keikou ga arimasu", exPhonetic: "zoh-kah noh kay-koh gah ah-ree-mahss", exEn: "There is an upward trend." },
+      { key: "t3_kouzou", rank: 4004, tier: 3, cat: "noun", kanji: "構造", kana: "こうぞう", romaji: "kouzou", phonetic: "koh-zoh", en: "Structure / Framework", exJa: "社会の構造を学ぶ。", exKana: "しゃかい の こうぞう を まなぶ。", exRomaji: "shakai no kouzou o manabu", exPhonetic: "shah-kye noh koh-zoh oh mah-nah-boo", exEn: "Learn the structure of society." },
+      { key: "t3_ronri", rank: 4005, tier: 3, cat: "noun", kanji: "論理", kana: "ろんり", romaji: "ronri", phonetic: "ron-ree", en: "Logic / Reasoning", exJa: "論理的に考える。", exKana: "ろんりてき に かんがえる。", exRomaji: "ronriteki ni kangaeru", exPhonetic: "ron-ree-teh-kee nee kahn-gah-eh-roo", exEn: "Think logically." },
+      { key: "t3_mujun", rank: 4006, tier: 3, cat: "noun", kanji: "矛盾", kana: "むじゅん", romaji: "mujun", phonetic: "moo-joon", en: "Contradiction", exJa: "矛盾が生じています。", exKana: "むじゅん が しょうじて います。", exRomaji: "mujun ga shoujite imasu", exPhonetic: "moo-joon gah shoh-jee-teh ee-mahss", exEn: "A contradiction has arisen." },
+      { key: "t3_ninshiki", rank: 4007, tier: 3, cat: "noun", kanji: "認識", kana: "にんしき", romaji: "ninshiki", phonetic: "neen-shee-kee", en: "Recognition / Awareness", exJa: "共通の認識を持つ。", exKana: "きょうつう の にんしき を もつ。", exRomaji: "kyoutsuu no ninshiki o motsu", exPhonetic: "kyoh-tsoo noh neen-shee-kee oh moh-tsoo", exEn: "Hold a mutual awareness." },
+      { key: "t3_kokufuku", rank: 4008, tier: 3, cat: "verb", kanji: "克服する", kana: "こくふくする", romaji: "kokufukusuru", phonetic: "koh-koo-foo-koo-soo-roo", en: "To overcome", exJa: "困難を克服しました。", exKana: "こんなん を こくふく しました。", exRomaji: "konnan o kokufuku shimashita", exPhonetic: "kon-nahn oh koh-koo-foo-koo shee-mah-shee-tah", exEn: "Overcame hardships." },
+      { key: "t3_yuusen", rank: 4009, tier: 3, cat: "noun", kanji: "優先", kana: "ゆうせん", romaji: "yuusen", phonetic: "yoo-sen", en: "Priority / Precedence", exJa: "安全を最優先にします。", exKana: "あんぜん を さいゆうせん に します。", exRomaji: "anzen o saiyuusen ni shimasu", exPhonetic: "ahn-zen oh sye-yoo-sen nee shee-mahss", exEn: "Safety is top priority." },
+      { key: "t3_suishin", rank: 4010, tier: 3, cat: "verb", kanji: "推進する", kana: "すいしんする", romaji: "suishinsuru", phonetic: "soo-ee-sheen-soo-roo", en: "To promote / To propel forward", exJa: "改革を推進します。", exKana: "かいかく を すいしん します。", exRomaji: "kaikaku o suishin shimasu", exPhonetic: "kye-kah-koo oh soo-ee-sheen shee-mahss", exEn: "Promote structural reform." },
+      { key: "t3_shinchou", rank: 4011, tier: 3, cat: "adj", kanji: "慎重", kana: "しんちょう", romaji: "shinchou", phonetic: "sheen-choh", en: "Careful / Cautious", exJa: "慎重に対応します。", exKana: "しんちょう に たいおう します。", exRomaji: "shinchou ni taiou shimasu", exPhonetic: "sheen-choh nee tye-oh shee-mahss", exEn: "Respond with caution." },
+      { key: "t3_jinsoku", rank: 4012, tier: 3, cat: "adj", kanji: "迅速", kana: "じんそく", romaji: "jinsoku", phonetic: "jeen-soh-koo", en: "Prompt / Rapid", exJa: "迅速な対応が求められます。", exKana: "じんそく な たいおう が もとめられます。", exRomaji: "jinsoku na taiou ga motomeraremasu", exPhonetic: "jeen-soh-koo nah tye-oh gah moh-toh-meh-rah-reh-mahss", exEn: "Prompt action is required." },
+      { key: "t3_fukaketsu", rank: 4013, tier: 3, cat: "adj", kanji: "不可欠", kana: "ふかけつ", romaji: "fukaketsu", phonetic: "foo-kah-keh-tsoo", en: "Indispensable / Essential", exJa: "睡眠は健康に不可欠です。", exKana: "すいみん は けんこう に ふかけつ です。", exRomaji: "suimin wa kenkou ni fukaketsu desu", exPhonetic: "soo-ee-meen wah ken-koh nee foo-kah-keh-tsoo dess", exEn: "Sleep is indispensable to health." }
     ];
 
+    // =========================================================================
+    // INDEXEDDB CORPUS STORE + AUTOMATIC CDN PACK SYNC (1k / 2k / 4k / 6k+)
+    // =========================================================================
+    const CorpusEngine = {
+      DB_NAME: 'lexicon_corpus_db',
+      STORE_NAME: 'packs',
+      loadedWords: [...BUILTIN_VOCAB_DB],
+      syncing: false,
+
+      openDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB unavailable'));
+          const req = indexedDB.open(this.DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(this.STORE_NAME)) {
+              db.createObjectStore(this.STORE_NAME, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      async readCache(id) {
+        try {
+          const db = await this.openDB();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(this.STORE_NAME, 'readonly');
+            const req = tx.objectStore(this.STORE_NAME).get(id);
+            req.onsuccess = () => resolve(req.result ? req.result.data : null);
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      },
+
+      async writeCache(id, data) {
+        try {
+          const db = await this.openDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(this.STORE_NAME, 'readwrite');
+            tx.objectStore(this.STORE_NAME).put({ id, updatedAt: Date.now(), data });
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          });
+        } catch (e) {}
+      },
+
+      inferCategory(posList, kanji, en) {
+        const joined = (Array.isArray(posList) ? posList.join(' ') : String(posList || '')).toLowerCase();
+        if (joined.includes('prt') || joined.includes('particle')) return 'particle';
+        if (joined.includes('adv')) return 'adverb';
+        if (joined.includes('adj')) return 'adj';
+        if (/(^|\b)(v1|v5|vs|vk|vz|verb)/.test(joined)) return 'verb';
+        if (/(^|\b)to\s+[a-z]/i.test(en) && /[るうくぐすつぬぶむ]$/.test(kanji)) return 'verb';
+        return 'noun';
+      },
+
+      normalizeWord(raw, fallbackRank, fallbackTier) {
+        const kanji = (raw.kanji || raw.word || raw.expression || raw.kanji_reading || '').trim();
+        const kana = (raw.kana || raw.reading || kanji).trim();
+        if (!kanji && !kana) return null;
+
+        let en = '';
+        if (typeof raw.en === 'string') en = raw.en;
+        else if (raw.meanings && typeof raw.meanings.en === 'string') en = raw.meanings.en;
+        else if (Array.isArray(raw.meanings)) en = raw.meanings.slice(0, 3).join(' / ');
+        else if (Array.isArray(raw.meaning)) en = raw.meaning.slice(0, 3).join(' / ');
+        else if (typeof raw.meaning === 'string') en = raw.meaning;
+        en = (en || '').trim();
+        if (!en) return null;
+
+        const gen = KanaUtil.toRomaji(kana || kanji);
+        const romaji = (raw.romaji || gen.romaji).trim();
+        const phonetic = (raw.phonetic || gen.phonetic).trim();
+        const rank = Number(raw.rank) || fallbackRank;
+        const tier = raw.tier || fallbackTier || (rank <= 1000 ? 1 : rank <= 2000 ? 2 : 3);
+        const cat = raw.cat || this.inferCategory(raw.pos, kanji, en);
+
+        let exJa = raw.exJa || '';
+        let exEn = raw.exEn || '';
+        if (!exJa && Array.isArray(raw.examples) && raw.examples.length > 0) {
+          exJa = raw.examples[0].ja || raw.examples[0].sentence || '';
+          exEn = raw.examples[0].en || raw.examples[0].translation || '';
+        }
+        if (!exJa) {
+          exJa = `${kanji} (${kana})`;
+          exEn = en;
+        }
+
+        const safeKey = raw.key || `ext_${kanji}_${kana}`;
+        return {
+          key: safeKey,
+          rank,
+          tier,
+          cat,
+          kanji: kanji || kana,
+          kana: kana || kanji,
+          romaji,
+          phonetic,
+          en,
+          exJa,
+          exKana: raw.exKana || kana,
+          exRomaji: raw.exRomaji || romaji,
+          exPhonetic: raw.exPhonetic || phonetic,
+          exEn
+        };
+      },
+
+      mergeCorpus(externalList) {
+        const merged = [...BUILTIN_VOCAB_DB];
+        const seenWordReading = new Set(BUILTIN_VOCAB_DB.map(w => `${w.kanji}|${w.kana}`));
+        const seenKeys = new Set(BUILTIN_VOCAB_DB.map(w => w.key));
+
+        externalList.forEach(item => {
+          if (!item) return;
+          const sig = `${item.kanji}|${item.kana}`;
+          if (seenWordReading.has(sig) || seenKeys.has(item.key)) return;
+          seenWordReading.add(sig);
+          seenKeys.add(item.key);
+          merged.push(item);
+        });
+
+        merged.sort((a, b) => (a.rank || 99999) - (b.rank || 99999));
+        this.loadedWords = merged;
+      },
+
+      setStatus(text, isBusy = false) {
+        const el = document.getElementById('corpusStatusText');
+        const btn = document.getElementById('btnSyncCorpus');
+        const swEl = document.getElementById('cfgSwStatus');
+        if (el) el.textContent = text;
+        if (swEl) swEl.textContent = text;
+        if (btn) {
+          btn.disabled = isBusy;
+          btn.textContent = isBusy ? 'Syncing...' : 'Sync Full Packs';
+        }
+      },
+
+      async init() {
+        // 1. Load cached extended corpus immediately from IndexedDB
+        const cached = await this.readCache('full_corpus_v1');
+        if (Array.isArray(cached) && cached.length > 0) {
+          this.mergeCorpus(cached);
+          this.setStatus(`Offline corpus ready: ${this.loadedWords.length.toLocaleString()} words cached`);
+          return;
+        }
+
+        // 2. Otherwise automatically sync in background if online
+        this.setStatus(`Core baseline (${BUILTIN_VOCAB_DB.length} words) · Syncing 1k–6k+...`, true);
+        if (navigator.onLine !== false) {
+          this.syncAll(false);
+        } else {
+          this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) · Connect to auto-sync 6,000+`);
+        }
+      },
+
+      async fetchJsonSafe(url) {
+        const res = await fetch(url, { mode: 'cors' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await res.json();
+      },
+
+      async syncAll(showFeedback = false) {
+        if (this.syncing) return;
+        this.syncing = true;
+        this.setStatus('Downloading Top 1,000 / 2,000 / 4,000 / 6,000+ packs...', true);
+
+        const collected = [];
+        try {
+          // 1. Kanjikana Core 1000 (True frequency ranks 1-1000)
+          try {
+            const core1k = await this.fetchJsonSafe('https://cdn.jsdelivr.net/gh/blossom-software/kanjikana-core-1000@main/kanjikana-core-1000.json');
+            const list = Array.isArray(core1k) ? core1k : (core1k.words || []);
+            list.forEach((entry, idx) => {
+              const norm = this.normalizeWord(entry, entry.rank || (130 + idx), 1);
+              if (norm) collected.push(norm);
+            });
+          } catch (e) {
+            console.warn('Core 1000 fetch notice:', e);
+          }
+
+          // 2. OpenJLPT N5..N1 (Adds 6,000+ JLPT words + Tatoeba examples across 1k/2k/4k/6k+)
+          const levels = [
+            { code: 'n5', startRank: 200,  tier: 1 },
+            { code: 'n4', startRank: 1001, tier: 2 },
+            { code: 'n3', startRank: 1700, tier: 2 },
+            { code: 'n2', startRank: 2600, tier: 3 },
+            { code: 'n1', startRank: 4300, tier: 3 }
+          ];
+
+          const results = await Promise.allSettled(
+            levels.map(lvl =>
+              this.fetchJsonSafe(`https://cdn.jsdelivr.net/gh/evanclan/OpenJLPT@main/data/json/vocab/${lvl.code}.json`)
+                .then(data => ({ lvl, data }))
+            )
+          );
+
+          // Also build an example lookup so Core 1000 words gain real sentences if matched
+          const exampleByWord = new Map();
+          results.forEach(r => {
+            if (r.status !== 'fulfilled') return;
+            const { lvl, data } = r.value;
+            const arr = Array.isArray(data) ? data : (data.words || data.vocab || []);
+            arr.forEach((entry, idx) => {
+              if (Array.isArray(entry.examples) && entry.examples.length > 0 && entry.word) {
+                exampleByWord.set(`${entry.word}|${entry.reading || entry.word}`, entry.examples[0]);
+              }
+              const norm = this.normalizeWord(entry, lvl.startRank + idx, lvl.tier);
+              if (norm) collected.push(norm);
+            });
+          });
+
+          // Enrich Core 1000 entries that didn't have sentences
+          collected.forEach(w => {
+            if (w.exJa === `${w.kanji} (${w.kana})`) {
+              const ex = exampleByWord.get(`${w.kanji}|${w.kana}`);
+              if (ex && ex.ja) {
+                w.exJa = ex.ja;
+                w.exEn = ex.en || w.en;
+              }
+            }
+          });
+
+          // Re-assign sequential ranks above built-ins so 1k / 2k / 4k / 6k buckets stay balanced
+          const deduped = [];
+          const seen = new Set(BUILTIN_VOCAB_DB.map(w => `${w.kanji}|${w.kana}`));
+          for (const w of collected) {
+            const sig = `${w.kanji}|${w.kana}`;
+            if (!seen.has(sig)) {
+              seen.add(sig);
+              deduped.push(w);
+            }
+          }
+          deduped.forEach((w, idx) => {
+            w.rank = BUILTIN_VOCAB_DB.length + idx + 1;
+          });
+
+          if (deduped.length > 0) {
+            await this.writeCache('full_corpus_v1', deduped);
+            this.mergeCorpus(deduped);
+            buildCurriculum();
+            syncCohort();
+            renderCard();
+            renderSentences();
+            dealMatch();
+            updateDashboard();
+            this.setStatus(`Synced & cached offline: ${this.loadedWords.length.toLocaleString()} words`);
+            if (showFeedback) showAlert(`Synced ${this.loadedWords.length.toLocaleString()} Japanese words into offline storage!`, false);
+          } else {
+            this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) · Sync failed`);
+            if (showFeedback) showAlert('Could not download external word packs. Check internet connection or import a JSON/CSV deck in Settings.', true);
+          }
+        } catch (err) {
+          this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) · Sync unavailable`);
+          if (showFeedback) showAlert('Network sync failed. You can still study offline or import a JSON/CSV deck.', true);
+        } finally {
+          this.syncing = false;
+        }
+      },
+
+      async importCustomList(rawArray) {
+        const normalized = [];
+        rawArray.forEach((entry, idx) => {
+          const norm = this.normalizeWord(entry, entry.rank || (BUILTIN_VOCAB_DB.length + idx + 1), entry.tier);
+          if (norm) normalized.push(norm);
+        });
+        if (normalized.length === 0) return 0;
+
+        const existingCustom = (await this.readCache('full_corpus_v1')) || [];
+        const combined = [...normalized, ...existingCustom];
+        await this.writeCache('full_corpus_v1', combined);
+        this.mergeCorpus(combined);
+        buildCurriculum();
+        syncCohort();
+        renderCard();
+        renderSentences();
+        dealMatch();
+        updateDashboard();
+        this.setStatus(`Corpus ready: ${this.loadedWords.length.toLocaleString()} words cached offline`);
+        return normalized.length;
+      }
+    };
+
+    function handleDeckImport(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const text = String(e.target.result || '');
+          let rows = [];
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            rows = Array.isArray(parsed) ? parsed : (parsed.words || parsed.vocab || []);
+          } else {
+            // Simple CSV: kanji,kana,en[,cat,exJa,exEn]
+            const lines = text.split(/\r?\n/).filter(l => l.trim());
+            lines.forEach((line, idx) => {
+              const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+              if (idx === 0 && /kanji|word/i.test(cols[0])) return;
+              if (cols.length >= 2) {
+                rows.push({
+                  kanji: cols[0],
+                  kana: cols[1] || cols[0],
+                  en: cols[2] || cols[1],
+                  cat: cols[3] || undefined,
+                  exJa: cols[4] || undefined,
+                  exEn: cols[5] || undefined
+                });
+              }
+            });
+          }
+          const added = await CorpusEngine.importCustomList(rows);
+          if (added > 0) showAlert(`Imported ${added.toLocaleString()} words into offline storage!`, false);
+          else showAlert('No valid words found in file. Expected JSON or CSV (kanji,kana,en).', true);
+        } catch (err) {
+          showAlert('Failed to parse deck file.', true);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // CURRICULUM & LOOKUPS (FILTERED vs UNFILTERED)
+    // =========================================================================
     const MASTER_VOCAB = [];
     const VOCAB_BY_KEY = new Map();
+    const ALL_VOCAB_BY_KEY = new Map();
 
     function buildCurriculum() {
       MASTER_VOCAB.length = 0;
       VOCAB_BY_KEY.clear();
+      ALL_VOCAB_BY_KEY.clear();
 
       const allowParticles = SafeStorage.getItem('lex_filter_particles') !== 'false';
       const allowVerbs = SafeStorage.getItem('lex_filter_verbs') !== 'false';
@@ -2001,7 +2507,8 @@
       const allowAdverbs = SafeStorage.getItem('lex_filter_adverbs') !== 'false';
       const allowNouns = SafeStorage.getItem('lex_filter_nouns') !== 'false';
 
-      RAW_VOCAB_DB.forEach(w => {
+      CorpusEngine.loadedWords.forEach(w => {
+        ALL_VOCAB_BY_KEY.set(w.key, w);
         let ok = true;
         if (w.cat === 'particle' && !allowParticles) ok = false;
         if (w.cat === 'verb' && !allowVerbs) ok = false;
@@ -2015,11 +2522,26 @@
       });
 
       if (MASTER_VOCAB.length === 0) {
-        RAW_VOCAB_DB.forEach(w => {
+        CorpusEngine.loadedWords.forEach(w => {
           MASTER_VOCAB.push(w);
           VOCAB_BY_KEY.set(w.key, w);
         });
       }
+    }
+
+    function getActivePool() {
+      const activeIdx = WORD_GROUPS.findIndex(g => g.id === state.activeGroupId);
+      const allowedIds = new Set(
+        state.groupScopeMode === 'cumulative'
+          ? WORD_GROUPS.slice(0, activeIdx + 1).map(g => g.id)
+          : [state.activeGroupId]
+      );
+      let pool = MASTER_VOCAB.filter(w => allowedIds.has(getWordGroupId(w)));
+      // Fallback if selected high band hasn't synced yet while offline
+      if (pool.length === 0) {
+        pool = MASTER_VOCAB;
+      }
+      return pool;
     }
 
     // =========================================================================
@@ -2054,7 +2576,7 @@
         try {
           const all = window.speechSynthesis.getVoices();
           this.voices = all.filter(v => (v.lang || '').toLowerCase().replace('_', '-').startsWith('ja'));
-          
+
           const sel = document.getElementById('cfgVoiceSelect');
           if (sel) {
             sel.innerHTML = '<option value="auto">Auto-Select Best Japanese Engine</option>';
@@ -2074,7 +2596,7 @@
         SafeStorage.setItem('lex_voice_uri', uri);
       },
 
-      speak(text, speed = 0.75) {
+      speak(text, speed = state.speed) {
         if (!text || !('speechSynthesis' in window) || !window.speechSynthesis) return;
         try {
           if (window.speechSynthesis.paused) window.speechSynthesis.resume();
@@ -2101,7 +2623,7 @@
     };
 
     // =========================================================================
-    // BACKGROUND CANVAS ENGINE
+    // BACKGROUND CANVAS ENGINE (FIXED FONT + 30FPS BATTERY CAP)
     // =========================================================================
     const BgEngine = {
       canvas: null,
@@ -2112,6 +2634,7 @@
       particles: [],
       animId: null,
       running: false,
+      lastFrame: 0,
 
       init() {
         this.canvas = document.getElementById('bgCanvas');
@@ -2121,13 +2644,10 @@
 
         this.resize();
         window.addEventListener('resize', () => this.resize());
-        
+
         document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            this.stop();
-          } else {
-            this.start();
-          }
+          if (document.hidden) this.stop();
+          else this.start();
         });
 
         this.setColor(this.color);
@@ -2139,7 +2659,8 @@
       start() {
         if (!this.running) {
           this.running = true;
-          this.loop();
+          this.lastFrame = 0;
+          this.animId = requestAnimationFrame((ts) => this.loop(ts));
         }
       },
 
@@ -2201,7 +2722,7 @@
             this.particles.push({
               x: i * 34,
               y: Math.random() * -h,
-              speed: Math.random() * 1.5 + 1,
+              speed: Math.random() * 2 + 1.5,
               chars: 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン'
             });
           }
@@ -2212,14 +2733,19 @@
               y: Math.random() * h,
               r: Math.random() * 1.4 + 0.6,
               alpha: Math.random() * 0.5 + 0.2,
-              speedY: Math.random() * 0.4 + 0.1
+              speedY: Math.random() * 0.6 + 0.2
             });
           }
         }
       },
 
-      loop() {
+      loop(ts = 0) {
         if (!this.running || !this.ctx || !this.canvas) return;
+        this.animId = requestAnimationFrame((nextTs) => this.loop(nextTs));
+
+        // Cap to ~30fps to save mobile battery
+        if (ts - this.lastFrame < 33) return;
+        this.lastFrame = ts;
 
         const ctx = this.ctx;
         const w = this.canvas.width;
@@ -2228,14 +2754,13 @@
 
         if (this.preset === 'none') {
           ctx.clearRect(0, 0, w, h);
-          this.animId = requestAnimationFrame(() => this.loop());
           return;
         }
 
         if (this.preset === 'subtle-rain') {
           ctx.fillStyle = document.body.classList.contains('theme-light') ? 'rgba(247, 248, 250, 0.24)' : 'rgba(9, 10, 12, 0.24)';
           ctx.fillRect(0, 0, w, h);
-          ctx.font = '12px var(--font-mono)';
+          ctx.font = '12px ui-monospace, Menlo, Monaco, Consolas, monospace';
           ctx.fillStyle = `rgb(${rgb.r}, ${rgb.g}, ${rgb.b})`;
 
           this.particles.forEach(p => {
@@ -2256,8 +2781,6 @@
             if (p.y < 0) p.y = h;
           });
         }
-
-        this.animId = requestAnimationFrame(() => this.loop());
       }
     };
 
@@ -2287,15 +2810,25 @@
       }
     }
 
+    function loadCohortOffsets() {
+      const raw = SafeStorage.getItem('lex_cohort_offsets');
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      const legacyOffset = parseInt(SafeStorage.getItem('lex_cohort_offset'), 10) || 0;
+      return { '1k': legacyOffset, '2k': 0, '4k': 0, '6k': 0 };
+    }
+
     let state = {
-      tierLimit: parseInt(SafeStorage.getItem('lex_tier_total')) || 1,
-      dailyGoal: parseInt(SafeStorage.getItem('lex_daily_goal')) || 40,
+      activeGroupId: SafeStorage.getItem('lex_group_id') || '1k',
+      groupScopeMode: SafeStorage.getItem('lex_group_scope') || 'band',
+      dailyGoal: Math.max(5, Math.min(100, parseInt(SafeStorage.getItem('lex_daily_goal'), 10) || 40)),
       progressionMode: SafeStorage.getItem('lex_progression_mode') || 'sequential',
-      matchCount: parseInt(SafeStorage.getItem('lex_match_count')) || 8,
+      matchCount: parseInt(SafeStorage.getItem('lex_match_count'), 10) || 8,
       learnedMap: loadLearnedMap(),
       timeMap: JSON.parse(SafeStorage.getItem('lex_study_time_map') || '{}'),
       achievements: JSON.parse(SafeStorage.getItem('lex_achievements') || '{}'),
-      cohortOffset: parseInt(SafeStorage.getItem('lex_cohort_offset')) || 0,
+      cohortOffsets: loadCohortOffsets(),
       speed: parseFloat(SafeStorage.getItem('lex_speed')) || 0.75,
       theme: SafeStorage.getItem('lex_theme') || 'dark',
       cohort: [],
@@ -2341,8 +2874,8 @@
               <svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </div>
             <div>
-              <div class="achievement-title">${ach.title} ${unlocked ? '✓' : ''}</div>
-              <div class="achievement-desc">${ach.desc}</div>
+              <div class="achievement-title">${escapeHTML(ach.title)} ${unlocked ? '✓' : ''}</div>
+              <div class="achievement-desc">${escapeHTML(ach.desc)}</div>
             </div>
           `;
           container.appendChild(card);
@@ -2367,7 +2900,7 @@
       const seen = new Set();
       for (const [key, data] of Object.entries(state.learnedMap)) {
         if ((data.nextReview || 0) <= now && !seen.has(key)) {
-          const w = VOCAB_BY_KEY.get(key);
+          const w = ALL_VOCAB_BY_KEY.get(key);
           if (w) {
             dueList.push(w);
             seen.add(key);
@@ -2382,18 +2915,39 @@
       return state.cohort.every(word => Boolean(state.learnedMap[word.key]));
     }
 
+    function getCurrentGroupOffset() {
+      return state.cohortOffsets[state.activeGroupId] || 0;
+    }
+
+    function setCurrentGroupOffset(val) {
+      state.cohortOffsets[state.activeGroupId] = Math.max(0, val);
+      SafeStorage.setItem('lex_cohort_offsets', JSON.stringify(state.cohortOffsets));
+    }
+
+    function selectWordGroup(groupId) {
+      state.activeGroupId = groupId;
+      SafeStorage.setItem('lex_group_id', groupId);
+      syncCohort();
+      renderCard();
+      renderSentences();
+      dealMatch();
+      updateDashboard();
+    }
+
     function syncCohort() {
-      const pool = MASTER_VOCAB.filter(w => w.tier <= state.tierLimit);
+      const pool = getActivePool();
       if (pool.length === 0) {
-        state.cohort = [...RAW_VOCAB_DB.slice(0, state.dailyGoal)];
+        state.cohort = [...BUILTIN_VOCAB_DB.slice(0, state.dailyGoal)];
         currentWord = state.cohort[0];
         return;
       }
-      const start = (state.cohortOffset * state.dailyGoal) % pool.length;
+
+      const offset = getCurrentGroupOffset();
+      const batchCount = Math.max(1, Math.ceil(pool.length / state.dailyGoal));
+      const safeOffset = offset % batchCount;
+      const start = safeOffset * state.dailyGoal;
       state.cohort = pool.slice(start, start + state.dailyGoal);
-      if (state.cohort.length < state.dailyGoal && pool.length >= state.dailyGoal) {
-        state.cohort = state.cohort.concat(pool.slice(0, state.dailyGoal - state.cohort.length));
-      }
+
       if (state.cohort.length === 0) {
         state.cohort = pool.slice(0, Math.min(state.dailyGoal, pool.length));
       }
@@ -2413,11 +2967,10 @@
 
     function switchDailyCohort() {
       if (state.progressionMode === 'mastery-gate' && !isCohortAllMastered()) {
-        showAlert("Mastery Gate Active: All batch words must be validated before moving on!", true);
+        showAlert("Mastery Gate Active: Learn & validate 100% of current batch words before moving on!", true);
         return;
       }
-      state.cohortOffset++;
-      SafeStorage.setItem('lex_cohort_offset', state.cohortOffset);
+      setCurrentGroupOffset(getCurrentGroupOffset() + 1);
       syncCohort();
       renderCard();
       renderSentences();
@@ -2425,33 +2978,44 @@
       updateDashboard();
     }
 
+    let alertTimer = null;
     function showAlert(text, isDanger = true) {
       const alert = document.getElementById('globalAlert');
       if (!alert) return;
+      if (alertTimer) clearTimeout(alertTimer);
       alert.textContent = text;
       alert.style.display = 'block';
       alert.style.background = isDanger ? 'rgba(225, 29, 72, 0.12)' : 'rgba(16, 185, 129, 0.12)';
       alert.style.borderColor = isDanger ? 'var(--danger)' : 'var(--accent-green)';
       alert.style.color = isDanger ? 'var(--danger)' : 'var(--accent-green)';
-      setTimeout(() => { alert.style.display = 'none'; }, 3400
-);
+      alertTimer = setTimeout(() => { alert.style.display = 'none'; }, 3400);
     }
 
     // =========================================================================
     // DASHBOARD ENGINE
     // =========================================================================
     function updateDashboard() {
-      const tierTitle = state.tierLimit === 1 ? "JLPT N5–N4 Daily Core" : state.tierLimit === 2 ? "JLPT N5–N3 Expanded" : "JLPT N5–N1 Full Scope";
-      document.getElementById('dashCourseTitle').textContent = tierTitle;
-      document.getElementById('dashCourseDesc').textContent = `Curriculum Scope: Authentic Japanese Core (${MASTER_VOCAB.length} Items Active)`;
-      document.getElementById('dashCohortLabel').textContent = `Cohort #${String(state.cohortOffset + 1).padStart(2, '0')} Active`;
-      document.getElementById('hudTierBadge').textContent = `Tier ${state.tierLimit}`;
+      const groupObj = WORD_GROUPS.find(g => g.id === state.activeGroupId) || WORD_GROUPS[0];
+      const pool = getActivePool();
+      const offset = getCurrentGroupOffset();
+      const totalBatches = Math.max(1, Math.ceil(pool.length / state.dailyGoal));
+      const activeBatchNum = (offset % totalBatches) + 1;
+
+      document.getElementById('dashCourseTitle').textContent = groupObj.label;
+      document.getElementById('dashCourseDesc').textContent =
+        `${state.groupScopeMode === 'cumulative' ? 'Cumulative' : 'Band'}: ${pool.length.toLocaleString()} Active Words`;
+      document.getElementById('dashCohortLabel').textContent = `Cohort #${String(activeBatchNum).padStart(2, '0')} / ${totalBatches}`;
+      document.getElementById('hudTierBadge').textContent = groupObj.short;
+
+      document.querySelectorAll('#dashGroupPills .group-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.group === state.activeGroupId);
+      });
 
       const today = getTodayKey();
       const todayCount = Object.values(state.learnedMap).filter(item => item.date === today).length;
       document.getElementById('dashTodayNum').textContent = todayCount;
       document.getElementById('dashTodayGoal').textContent = state.dailyGoal;
-      const todayPct = Math.min(100, Math.round((todayCount / state.dailyGoal) * 100));
+      const todayPct = Math.min(100, Math.round((todayCount / Math.max(1, state.dailyGoal)) * 100));
       document.getElementById('dashTodayPct').textContent = `${todayPct}%`;
       document.getElementById('dashTodayBar').style.width = `${todayPct}%`;
       const todayRem = Math.max(0, state.dailyGoal - todayCount);
@@ -2462,15 +3026,16 @@
       document.getElementById('dashDueBadge').textContent = dueWords.length;
       document.getElementById('navTestBadge').textContent = dueWords.length;
 
-      const totalMastered = Object.keys(state.learnedMap).length;
-      const targetPool = MASTER_VOCAB.filter(w => w.tier <= state.tierLimit).length;
-      document.getElementById('dashTotalNum').textContent = totalMastered;
-      document.getElementById('dashTierTarget').textContent = targetPool;
-      const tierPct = targetPool ? Math.min(100, Math.round((totalMastered / targetPool) * 100)) : 0;
+      // Count mastered words *within* active pool so numerator & denominator always stay consistent
+      const masteredInScope = pool.filter(w => Boolean(state.learnedMap[w.key])).length;
+      const targetPool = pool.length;
+      document.getElementById('dashTotalNum').textContent = masteredInScope.toLocaleString();
+      document.getElementById('dashTierTarget').textContent = targetPool.toLocaleString();
+      const tierPct = targetPool ? Math.min(100, Math.round((masteredInScope / targetPool) * 100)) : 0;
       document.getElementById('dashTotalPct').textContent = `${tierPct}%`;
       document.getElementById('dashTotalBar').style.width = `${tierPct}%`;
-      const unlearned = Math.max(0, targetPool - totalMastered);
-      document.getElementById('dashTierRemaining').textContent = `${unlearned} unlearned in scope`;
+      const unlearned = Math.max(0, targetPool - masteredInScope);
+      document.getElementById('dashTierRemaining').textContent = `${unlearned.toLocaleString()} unlearned in group`;
 
       const estDays = Math.ceil(unlearned / Math.max(1, state.dailyGoal));
       document.getElementById('dashEstCompletion').textContent = `Est: ~${estDays} days`;
@@ -2478,22 +3043,25 @@
       TimeEngine.updateDisplay();
       checkMasteryBanner();
 
-      let t1 = 0, t2 = 0, t3 = 0;
-      Object.keys(state.learnedMap).forEach(key => {
-        const w = VOCAB_BY_KEY.get(key);
-        if (w) {
-          if (w.tier === 1) t1++;
-          else if (w.tier === 2) t2++;
-          else if (w.tier === 3) t3++;
-        }
-      });
-
-      const totalT1 = RAW_VOCAB_DB.filter(w => w.tier === 1).length;
-      const totalT2 = RAW_VOCAB_DB.filter(w => w.tier === 2).length;
-      const totalT3 = RAW_VOCAB_DB.filter(w => w.tier === 3).length;
-      document.getElementById('dashTier1Count').textContent = `${t1} / ${totalT1}`;
-      document.getElementById('dashTier2Count').textContent = `${t2} / ${totalT2}`;
-      document.getElementById('dashTier3Count').textContent = `${t3} / ${totalT3}`;
+      // Dynamic Frequency Group Breakdown
+      const breakdownEl = document.getElementById('dashGroupBreakdown');
+      if (breakdownEl) {
+        breakdownEl.innerHTML = '';
+        WORD_GROUPS.forEach(g => {
+          const groupWords = MASTER_VOCAB.filter(w => getWordGroupId(w) === g.id);
+          const groupMastered = groupWords.filter(w => Boolean(state.learnedMap[w.key])).length;
+          const row = document.createElement('div');
+          row.className = 'tier-stat-row';
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = `${g.label} (${g.desc})`;
+          const countStrong = document.createElement('strong');
+          countStrong.style.fontFamily = 'var(--font-mono)';
+          countStrong.textContent = `${groupMastered.toLocaleString()} / ${groupWords.length.toLocaleString()}`;
+          row.appendChild(labelSpan);
+          row.appendChild(countStrong);
+          breakdownEl.appendChild(row);
+        });
+      }
     }
 
     // =========================================================================
@@ -2503,6 +3071,7 @@
       if (!currentWord) syncCohort();
       if (!currentWord) return;
       const isMastered = Boolean(state.learnedMap[currentWord.key]);
+      const groupObj = WORD_GROUPS.find(g => g.id === getWordGroupId(currentWord)) || WORD_GROUPS[0];
 
       document.getElementById('cardFlipper').classList.remove('flipped');
       document.getElementById('cardIndexLabel').textContent = `${String(state.currentIndex + 1).padStart(2, '0')} / ${state.cohort.length}`;
@@ -2518,15 +3087,15 @@
       document.getElementById('cardRomaji').textContent = currentWord.romaji;
       document.getElementById('cardPhonetic').textContent = `[ ${currentWord.phonetic} ]`;
       document.getElementById('cardCategoryTag').textContent = (currentWord.cat || 'Core').toUpperCase();
-      document.getElementById('cardTierTag').textContent = `Tier ${currentWord.tier}`;
+      document.getElementById('cardTierTag').textContent = `${groupObj.short} · #${currentWord.rank || '?'}`;
 
       document.getElementById('cardEnglish').textContent = currentWord.en;
-      document.getElementById('cardBackId').textContent = currentWord.key;
-      document.getElementById('cardBackTier').textContent = currentWord.tier === 1 ? 'N5-N4 Core' : currentWord.tier === 2 ? 'N3 Interm.' : 'N2-N1 Adv.';
+      document.getElementById('cardBackId').textContent = `#${currentWord.rank || '?'}`;
+      document.getElementById('cardBackTier').textContent = groupObj.short;
       document.getElementById('cardBackCategory').textContent = (currentWord.cat || 'Core').toUpperCase();
 
       document.getElementById('cardExJa').textContent = currentWord.exJa || '';
-      document.getElementById('cardExKana').textContent = `${currentWord.exKana || ''} (${currentWord.exRomaji || ''}) [${currentWord.exPhonetic || ''}]`;
+      document.getElementById('cardExKana').textContent = `${currentWord.exKana || ''} (${currentWord.exRomaji || ''})`;
       document.getElementById('cardExEn').textContent = currentWord.exEn || '';
 
       const backStatus = document.getElementById('cardBackStatus');
@@ -2563,20 +3132,22 @@
 
     function markLearned() {
       if (!currentWord) return;
-      const today = getTodayKey();
-      const existing = state.learnedMap[currentWord.key];
-      const stage = existing ? Math.min(6, (existing.stage || 1) + 1) : 1;
-      const intervalDays = SRS_INTERVALS_DAYS[stage - 1];
+      const alreadyMastered = Boolean(state.learnedMap[currentWord.key]);
 
-      state.learnedMap[currentWord.key] = {
-        date: today,
-        stage: stage,
-        lastReviewed: Date.now(),
-        nextReview: Date.now() + (intervalDays * 86400000)
-      };
-      saveLearnedMap();
-      updateDashboard();
-      checkMasteryBanner();
+      if (!alreadyMastered) {
+        const today = getTodayKey();
+        state.learnedMap[currentWord.key] = {
+          date: today,
+          stage: 1,
+          lastReviewed: Date.now(),
+          nextReview: Date.now() + 86400000
+        };
+        saveLearnedMap();
+        updateDashboard();
+        checkMasteryBanner();
+      } else {
+        showAlert("Already mastered — SRS stages advance during Test reviews.", false);
+      }
 
       const nextUnlearnedIdx = state.cohort.findIndex((w, idx) => idx > state.currentIndex && !state.learnedMap[w.key]);
       if (nextUnlearnedIdx !== -1) {
@@ -2594,18 +3165,18 @@
       currentWord = state.cohort[state.currentIndex];
       renderCard();
       renderSentences();
-      renderReviewList();
+      renderReviewList(true);
     }
 
     function unlearnWord(key, promptNotice = true) {
       if (!state.learnedMap[key]) return;
-      const wordObj = VOCAB_BY_KEY.get(key);
+      const wordObj = ALL_VOCAB_BY_KEY.get(key);
       delete state.learnedMap[key];
       saveLearnedMap();
 
       syncCohort();
       renderCard();
-      renderReviewList();
+      renderReviewList(false);
       updateDashboard();
 
       if (promptNotice && wordObj) {
@@ -2614,16 +3185,18 @@
     }
 
     // =========================================================================
-    // RAPID MEMORY FLUSH (ZERO MASTERED WORDS REPETITION)
+    // RAPID MEMORY FLUSH
     // =========================================================================
     let flushState = {
-      batchSize: parseInt(SafeStorage.getItem('lex_flush_batch')) || 10,
-      timerSeconds: parseInt(SafeStorage.getItem('lex_flush_timer')) || 45,
+      stage: 'config',
+      batchSize: parseInt(SafeStorage.getItem('lex_flush_batch'), 10) || 10,
+      timerSeconds: parseInt(SafeStorage.getItem('lex_flush_timer'), 10) || 45,
       words: [],
       currentIndex: 0,
       timerInterval: null,
       timerEndTime: null,
-      results: []
+      results: [],
+      committed: false
     };
     let flushActiveWord = null;
 
@@ -2634,20 +3207,20 @@
     }
 
     function updateFlushBatchDisplay(val) {
-      flushState.batchSize = parseInt(val);
+      flushState.batchSize = parseInt(val, 10) || 10;
       SafeStorage.setItem('lex_flush_batch', flushState.batchSize);
       document.getElementById('flushBatchNumDisplay').textContent = `${flushState.batchSize} Words`;
       const slider = document.getElementById('flushBatchSlider');
       if (slider && slider.value !== String(flushState.batchSize)) slider.value = flushState.batchSize;
       document.querySelectorAll('.flush-chip-batch').forEach(chip => {
-        chip.classList.toggle('active', parseInt(chip.textContent) === flushState.batchSize);
+        chip.classList.toggle('active', parseInt(chip.textContent, 10) === flushState.batchSize);
       });
     }
 
     function setFlushBatch(val) { updateFlushBatchDisplay(val); }
 
     function updateFlushTimerDisplay(val) {
-      flushState.timerSeconds = parseInt(val);
+      flushState.timerSeconds = parseInt(val, 10) || 45;
       SafeStorage.setItem('lex_flush_timer', flushState.timerSeconds);
       let label = `${flushState.timerSeconds} Seconds`;
       if (flushState.timerSeconds >= 60) {
@@ -2660,8 +3233,8 @@
       document.querySelectorAll('.flush-chip-timer').forEach(chip => {
         let chipSec = 0;
         const text = chip.textContent.trim();
-        if (text.endsWith('s')) chipSec = parseInt(text);
-        else if (text.endsWith('m')) chipSec = parseInt(text) * 60;
+        if (text.endsWith('s')) chipSec = parseInt(text, 10);
+        else if (text.endsWith('m')) chipSec = parseInt(text, 10) * 60;
         chip.classList.toggle('active', chipSec === flushState.timerSeconds);
       });
     }
@@ -2669,51 +3242,49 @@
     function setFlushTimer(val) { updateFlushTimerDisplay(val); }
 
     function switchFlushView(stage) {
-      document.getElementById('flushViewConfig').style.display = 'none';
-      document.getElementById('flushViewPreview').style.display = 'none';
-      document.getElementById('flushViewTimer').style.display = 'none';
-      document.getElementById('flushViewRecall').style.display = 'none';
-      document.getElementById('flushViewResults').style.display = 'none';
-
-      if (stage === 'config') document.getElementById('flushViewConfig').style.display = 'block';
-      if (stage === 'preview') document.getElementById('flushViewPreview').style.display = 'block';
-      if (stage === 'timer') document.getElementById('flushViewTimer').style.display = 'block';
-      if (stage === 'recall') document.getElementById('flushViewRecall').style.display = 'block';
-      if (stage === 'results') document.getElementById('flushViewResults').style.display = 'block';
+      flushState.stage = stage;
+      document.getElementById('flushViewConfig').style.display = stage === 'config' ? 'block' : 'none';
+      document.getElementById('flushViewPreview').style.display = stage === 'preview' ? 'block' : 'none';
+      document.getElementById('flushViewTimer').style.display = stage === 'timer' ? 'block' : 'none';
+      document.getElementById('flushViewRecall').style.display = stage === 'recall' ? 'block' : 'none';
+      document.getElementById('flushViewResults').style.display = stage === 'results' ? 'block' : 'none';
     }
 
     function cancelFlushToConfig() {
-      if (flushState.timerInterval) clearInterval(flushState.timerInterval);
+      if (flushState.timerInterval) {
+        clearInterval(flushState.timerInterval);
+        flushState.timerInterval = null;
+      }
       switchFlushView('config');
     }
 
     function startFlushSession() {
       const source = document.getElementById('flushSourceSelect').value;
+      const activePool = getActivePool();
       let candidatePool = [];
 
       if (source === 'cohort-unlearned') {
         candidatePool = state.cohort.filter(w => !state.learnedMap[w.key]);
         if (candidatePool.length < flushState.batchSize) {
-          const unlearnedInTier = MASTER_VOCAB.filter(w => w.tier <= state.tierLimit && !state.learnedMap[w.key]);
+          const unlearnedInGroup = activePool.filter(w => !state.learnedMap[w.key]);
           const seen = new Set(candidatePool.map(w => w.key));
-          for (const w of unlearnedInTier) {
+          for (const w of unlearnedInGroup) {
             if (!seen.has(w.key)) {
               candidatePool.push(w);
               seen.add(w.key);
             }
           }
         }
-      } else if (source === 'tier-unlearned') {
-        candidatePool = MASTER_VOCAB.filter(w => w.tier <= state.tierLimit && !state.learnedMap[w.key]);
+      } else if (source === 'group-unlearned') {
+        candidatePool = activePool.filter(w => !state.learnedMap[w.key]);
       } else {
         candidatePool = MASTER_VOCAB.filter(w => !state.learnedMap[w.key]);
       }
 
-      // Hard enforcement: Absolutely zero mastered words can enter flush mode
       candidatePool = candidatePool.filter(w => !state.learnedMap[w.key]);
 
       if (candidatePool.length === 0) {
-        showAlert("All words in selected scope are already mastered! Select another tier or reset scope.", true);
+        showAlert("All words in selected scope are already mastered! Switch Word Group or reset.", true);
         return;
       }
 
@@ -2721,6 +3292,7 @@
       flushState.words = shuffled.slice(0, Math.min(flushState.batchSize, shuffled.length));
       flushState.results = [];
       flushState.currentIndex = 0;
+      flushState.committed = false;
 
       const container = document.getElementById('flushPreviewContainer');
       container.innerHTML = '';
@@ -2729,19 +3301,40 @@
       flushState.words.forEach(word => {
         const item = document.createElement('div');
         item.className = 'flush-preview-item';
-        item.innerHTML = `
-          <div>
-            <div style="display: flex; align-items: baseline; gap: 0.35rem;">
-              <span class="flush-preview-kanji">${word.kanji}</span>
-              <span class="flush-preview-sub">${word.kana} [${word.phonetic}]</span>
-            </div>
-            <div class="flush-preview-en">${word.en}</div>
-          </div>
-          <button class="btn" style="padding: 0.25rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak('${word.kana}', ${state.speed})">
-            <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            Pronounce
-          </button>
-        `;
+
+        const left = document.createElement('div');
+        const topLine = document.createElement('div');
+        topLine.style.display = 'flex';
+        topLine.style.alignItems = 'baseline';
+        topLine.style.gap = '0.35rem';
+
+        const kanjiSpan = document.createElement('span');
+        kanjiSpan.className = 'flush-preview-kanji';
+        kanjiSpan.textContent = word.kanji;
+
+        const subSpan = document.createElement('span');
+        subSpan.className = 'flush-preview-sub';
+        subSpan.textContent = `${word.kana} [${word.phonetic}]`;
+
+        topLine.appendChild(kanjiSpan);
+        topLine.appendChild(subSpan);
+
+        const enDiv = document.createElement('div');
+        enDiv.className = 'flush-preview-en';
+        enDiv.textContent = word.en;
+
+        left.appendChild(topLine);
+        left.appendChild(enDiv);
+
+        const speakBtn = document.createElement('button');
+        speakBtn.className = 'btn';
+        speakBtn.style.padding = '0.25rem 0.45rem';
+        speakBtn.speakBtn.style.fontSize = '0.68rem';
+        speakBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg> Pronounce`;
+        speakBtn.addEventListener('click', () => AudioEngine.speak(word.kana, state.speed));
+
+        item.appendChild(left);
+        item.appendChild(speakBtn);
         container.appendChild(item);
       });
 
@@ -2764,13 +3357,17 @@
 
         if (remainingSec <= 0) {
           clearInterval(flushState.timerInterval);
+          flushState.timerInterval = null;
           startFlushRecallPhase();
         }
       }, 250);
     }
 
     function skipFlushTimerToRecall() {
-      if (flushState.timerInterval) clearInterval(flushState.timerInterval);
+      if (flushState.timerInterval) {
+        clearInterval(flushState.timerInterval);
+        flushState.timerInterval = null;
+      }
       startFlushRecallPhase();
     }
 
@@ -2803,6 +3400,7 @@
     }
 
     function submitFlushAnswer() {
+      if (!flushActiveWord) return;
       const input = document.getElementById('flushRecallInput');
       const userText = input.value.trim();
       const evalResult = FuzzyEngine.evaluate(userText, flushActiveWord.en);
@@ -2820,12 +3418,17 @@
 
     function finishFlushSession() {
       switchFlushView('results');
-      const correctCount = flushState.results.filter(r => r.isCorrect).length;
-      const total = flushState.results.length;
-      const pct = total ? Math.round((correctCount / total) * 100) : 0;
+      const commitBtn = document.getElementById('btnFlushCommit');
+      if (commitBtn) {
+        commitBtn.disabled = false;
+        commitBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Commit Correct Words`;
+      }
 
-      document.getElementById('flushScoreRatio').textContent = `${correctCount} / ${total}`;
-      document.getElementById('flushScorePercent').textContent = `${pct}% Neural Retention`;
+      updateFlushScoreUI();
+
+      const pct = flushState.results.length
+        ? Math.round((flushState.results.filter(r => r.isCorrect).length / flushState.results.length) * 100)
+        : 0;
 
       let feedback = "Retention confirmed. Synaptic pathways active.";
       if (pct < 50) feedback = "Memory decay detected. Consider shortening retention timer.";
@@ -2843,58 +3446,101 @@
         const row = document.createElement('div');
         const statusClass = res.status === 'fuzzy' ? 'fuzzy' : res.isCorrect ? 'correct' : 'wrong';
         row.className = `flush-result-row ${statusClass}`;
-        row.innerHTML = `
-          <div>
-            <div style="display: flex; align-items: baseline; gap: 0.35rem;">
-              <span class="flush-preview-kanji">${res.word.kanji}</span>
-              <span class="flush-preview-sub">${res.word.kana}</span>
-            </div>
-            <div class="flush-user-ans">
-              Your answer: <span class="${res.status === 'fuzzy' ? 'fuzzy-text' : res.isCorrect ? 'correct-text' : 'wrong-text'}">${escapeHTML(res.userAnswer)}</span>
-              ${res.status === 'fuzzy' ? ' <em>(Typo tolerated)</em>' : ''}
-              ${!res.isCorrect ? ` · Target: <strong>${res.word.en}</strong>` : ''}
-            </div>
-          </div>
-          <div style="display: flex; gap: 0.3rem; align-items: center;">
-            <button class="btn" style="padding: 0.25rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak('${res.word.kana}', ${state.speed})">
-              <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            </button>
-            <button class="btn" style="padding: 0.25rem 0.45rem; font-size: 0.65rem;" onclick="toggleFlushResultCorrection(${idx})">
-              ${res.isCorrect ? 'Mark Wrong' : 'Mark Correct'}
-            </button>
-          </div>
-        `;
+
+        const left = document.createElement('div');
+        const topLine = document.createElement('div');
+        topLine.style.display = 'flex';
+        topLine.style.alignItems = 'baseline';
+        topLine.style.gap = '0.35rem';
+
+        const kanjiSpan = document.createElement('span');
+        kanjiSpan.className = 'flush-preview-kanji';
+        kanjiSpan.textContent = res.word.kanji;
+
+        const subSpan = document.createElement('span');
+        subSpan.className = 'flush-preview-sub';
+        subSpan.textContent = res.word.kana;
+
+        topLine.appendChild(kanjiSpan);
+        topLine.appendChild(subSpan);
+
+        const ansDiv = document.createElement('div');
+        ansDiv.className = 'flush-user-ans';
+        ansDiv.append('Your answer: ');
+
+        const ansSpan = document.createElement('span');
+        ansSpan.className = res.status === 'fuzzy' ? 'fuzzy-text' : res.isCorrect ? 'correct-text' : 'wrong-text';
+        ansSpan.textContent = res.userAnswer;
+        ansDiv.appendChild(ansSpan);
+
+        if (res.status === 'fuzzy') {
+          const em = document.createElement('em');
+          em.textContent = ' (Typo tolerated)';
+          ansDiv.appendChild(em);
+        }
+        if (!res.isCorrect) {
+          ansDiv.append(' · Target: ');
+          const strong = document.createElement('strong');
+          strong.textContent = res.word.en;
+          ansDiv.appendChild(strong);
+        }
+
+        left.appendChild(topLine);
+        left.appendChild(ansDiv);
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.gap = '0.3rem';
+        right.style.alignItems = 'center';
+
+        const speakBtn = document.createElement('button');
+        speakBtn.className = 'btn';
+        speakBtn.style.padding = '0.25rem 0.45rem';
+        speakBtn.style.fontSize = '0.68rem';
+        speakBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>`;
+        speakBtn.addEventListener('click', () => AudioEngine.speak(res.word.kana, state.speed));
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'btn';
+        toggleBtn.style.padding = '0.25rem 0.45rem';
+        toggleBtn.style.fontSize = '0.65rem';
+        toggleBtn.textContent = res.isCorrect ? 'Mark Wrong' : 'Mark Correct';
+        toggleBtn.addEventListener('click', () => toggleFlushResultCorrection(idx, row, ansSpan, toggleBtn));
+
+        right.appendChild(speakBtn);
+        right.appendChild(toggleBtn);
+        row.appendChild(left);
+        row.appendChild(right);
         container.appendChild(row);
       });
     }
 
-    function toggleFlushResultCorrection(idx) {
+    function updateFlushScoreUI() {
+      const correctCount = flushState.results.filter(r => r.isCorrect).length;
+      const total = flushState.results.length;
+      const pct = total ? Math.round((correctCount / total) * 100) : 0;
+      document.getElementById('flushScoreRatio').textContent = `${correctCount} / ${total}`;
+      document.getElementById('flushScorePercent').textContent = `${pct}% Neural Retention`;
+    }
+
+    function toggleFlushResultCorrection(idx, row, ansSpan, toggleBtn) {
       if (!flushState.results[idx]) return;
       flushState.results[idx].isCorrect = !flushState.results[idx].isCorrect;
       flushState.results[idx].status = flushState.results[idx].isCorrect ? 'exact' : 'wrong';
+      updateFlushScoreUI();
 
-      const correctCount = flushState.results.filter(r => r.isCorrect).length;
-      const total = flushState.results.length;
-      const pct = Math.round((correctCount / total) * 100);
-      document.getElementById('flushScoreRatio').textContent = `${correctCount} / ${total}`;
-      document.getElementById('flushScorePercent').textContent = `${pct}% Neural Retention`;
-
-      const rows = document.querySelectorAll('#flushResultsContainer .flush-result-row');
-      if (rows[idx]) {
-        const item = flushState.results[idx];
-        rows[idx].className = `flush-result-row ${item.isCorrect ? 'correct' : 'wrong'}`;
-        const ansSpan = rows[idx].querySelector('.flush-user-ans span');
-        if (ansSpan) ansSpan.className = item.isCorrect ? 'correct-text' : 'wrong-text';
-        const toggleBtn = rows[idx].querySelectorAll('button')[1];
-        if (toggleBtn) toggleBtn.textContent = item.isCorrect ? 'Mark Wrong' : 'Mark Correct';
-      }
+      const item = flushState.results[idx];
+      row.className = `flush-result-row ${item.isCorrect ? 'correct' : 'wrong'}`;
+      ansSpan.className = item.isCorrect ? 'correct-text' : 'wrong-text';
+      toggleBtn.textContent = item.isCorrect ? 'Mark Wrong' : 'Mark Correct';
     }
 
     function markAllFlushCorrectAsLearned() {
+      if (flushState.committed) return;
       const today = getTodayKey();
       let count = 0;
       flushState.results.forEach(res => {
-        if (res.isCorrect) {
+        if (res.isCorrect && !state.learnedMap[res.word.key]) {
           state.learnedMap[res.word.key] = {
             date: today,
             stage: 1,
@@ -2904,6 +3550,19 @@
           count++;
         }
       });
+
+      if (count === 0) {
+        showAlert('No new correct words to commit.', true);
+        return;
+      }
+
+      flushState.committed = true;
+      const commitBtn = document.getElementById('btnFlushCommit');
+      if (commitBtn) {
+        commitBtn.disabled = true;
+        commitBtn.textContent = `Committed (${count}) ✓`;
+      }
+
       saveLearnedMap();
       updateDashboard();
       syncCohort();
@@ -2917,17 +3576,36 @@
     }
 
     // =========================================================================
-    // RETENTION & VALIDATION TEST (NON-REPEATING, STRICTLY DUE)
+    // RETENTION & VALIDATION TEST (100% VALIDATION + SRS RE-QUEUE)
     // =========================================================================
     let testQueue = [];
     let currentTestWord = null;
     let testLocked = false;
     let isCohortValidationActive = false;
+    let testSessionTotal = 0;
+    let testCorrectCount = 0;
+    let testMissedKeys = new Set();
+    let testRequeuedOnce = new Set();
+
+    function setValidationUi(active) {
+      isCohortValidationActive = active;
+      const cancelBtn = document.getElementById('btnCancelValidation');
+      if (cancelBtn) cancelBtn.style.display = active ? 'inline-flex' : 'none';
+    }
+
+    function cancelCohortValidation() {
+      setValidationUi(false);
+      initDueSRSTest();
+    }
 
     function initDueSRSTest() {
-      isCohortValidationActive = false;
-      document.getElementById('testInstruction').textContent = "Choose the correct definition. Wrong answers drop interval stage.";
+      setValidationUi(false);
+      document.getElementById('testInstruction').textContent = "Choose the correct definition. Missed words re-queue and reset interval stage.";
       testQueue = getDueSRSWords().sort(() => 0.5 - Math.random());
+      testSessionTotal = testQueue.length;
+      testCorrectCount = 0;
+      testMissedKeys = new Set();
+      testRequeuedOnce = new Set();
 
       const testArea = document.getElementById('testArea');
       const emptyMsg = document.getElementById('testEmptyMessage');
@@ -2935,6 +3613,8 @@
       if (testQueue.length === 0) {
         testArea.style.display = 'none';
         emptyMsg.style.display = 'block';
+        document.getElementById('testSummaryTitle').textContent = 'All clear! No words currently due for SRS review.';
+        document.getElementById('testSummarySub').textContent = 'Practice new cards or test mastered vocabulary.';
         return;
       }
 
@@ -2944,10 +3624,14 @@
     }
 
     function startCohortValidationTest() {
+      setValidationUi(true);
       switchTab('test');
-      isCohortValidationActive = true;
-      document.getElementById('testInstruction').textContent = "Batch Validation: Answer all correctly to graduate this cohort!";
+      document.getElementById('testInstruction').textContent = "Batch Validation: Score 100% (0 mistakes) to graduate this cohort!";
       testQueue = [...state.cohort].sort(() => 0.5 - Math.random());
+      testSessionTotal = testQueue.length;
+      testCorrectCount = 0;
+      testMissedKeys = new Set();
+      testRequeuedOnce = new Set();
 
       document.getElementById('testArea').style.display = 'block';
       document.getElementById('testEmptyMessage').style.display = 'none';
@@ -2955,13 +3639,18 @@
     }
 
     function startCustomReviewTest() {
-      isCohortValidationActive = false;
-      const allMastered = Object.keys(state.learnedMap).map(k => VOCAB_BY_KEY.get(k)).filter(Boolean);
+      setValidationUi(false);
+      document.getElementById('testInstruction').textContent = "Practice Drill: Testing up to 20 mastered words.";
+      const allMastered = Object.keys(state.learnedMap).map(k => ALL_VOCAB_BY_KEY.get(k)).filter(Boolean);
       if (allMastered.length === 0) {
         showAlert("No mastered words to test yet.", true);
         return;
       }
       testQueue = allMastered.sort(() => 0.5 - Math.random()).slice(0, 20);
+      testSessionTotal = testQueue.length;
+      testCorrectCount = 0;
+      testMissedKeys = new Set();
+      testRequeuedOnce = new Set();
 
       document.getElementById('testArea').style.display = 'block';
       document.getElementById('testEmptyMessage').style.display = 'none';
@@ -2973,15 +3662,33 @@
       if (!testQueue || testQueue.length === 0) {
         document.getElementById('testArea').style.display = 'none';
         document.getElementById('testEmptyMessage').style.display = 'block';
-        
-        if (isCohortValidationActive) {
-          showAlert("Batch Validation Complete! Cohort graduated.", false);
-          AchievementEngine.unlock('mastery_gate');
-          AchievementEngine.unlock('batch_first');
-          state.cohortOffset++;
-          SafeStorage.setItem('lex_cohort_offset', state.cohortOffset);
-          syncCohort();
+
+        const wasValidation = isCohortValidationActive;
+        setValidationUi(false);
+
+        if (wasValidation) {
+          if (testMissedKeys.size === 0 && testSessionTotal > 0) {
+            document.getElementById('testSummaryTitle').textContent = `Cohort Validated 100% (${testSessionTotal}/${testSessionTotal})!`;
+            document.getElementById('testSummarySub').textContent = 'Next cohort unlocked and ready.';
+            showAlert("Batch Validation Complete (100%)! Cohort graduated.", false);
+            AchievementEngine.unlock('mastery_gate');
+            AchievementEngine.unlock('batch_first');
+            setCurrentGroupOffset(getCurrentGroupOffset() + 1);
+            syncCohort();
+          } else {
+            const passed = Math.max(0, testSessionTotal - testMissedKeys.size);
+            document.getElementById('testSummaryTitle').textContent = `Validation Incomplete: ${passed} / ${testSessionTotal} First-Try`;
+            document.getElementById('testSummarySub').textContent = `Missed ${testMissedKeys.size} word(s). 100% accuracy is required to graduate the cohort.`;
+            showAlert(`Validation requires 100% accuracy (${testMissedKeys.size} missed). Retry when ready!`, true);
+          }
+        } else if (testSessionTotal > 0) {
+          const firstTry = Math.max(0, testSessionTotal - testMissedKeys.size);
+          document.getElementById('testSummaryTitle').textContent = `Session Complete: ${firstTry} / ${testSessionTotal} First-Try Accuracy`;
+          document.getElementById('testSummarySub').textContent = testMissedKeys.size > 0
+            ? `${testMissedKeys.size} missed word(s) remain due or reset to Stage 1.`
+            : 'Perfect review session!';
         }
+
         updateDashboard();
         return;
       }
@@ -3018,7 +3725,7 @@
       }
 
       if (picked.length < 3) {
-        const fallbackDistractors = RAW_VOCAB_DB.filter(w => {
+        const fallbackDistractors = CorpusEngine.loadedWords.filter(w => {
           if (w.key === currentTestWord.key || usedKeys.has(w.key)) return false;
           if (w.kanji === curKanji || w.kana === curKana) return false;
           const cleanMean = FuzzyEngine.clean(w.en);
@@ -3043,22 +3750,26 @@
       options.forEach(opt => {
         const btn = document.createElement('button');
         btn.className = 'test-btn-option';
+        btn.dataset.key = opt.key;
         btn.textContent = opt.en;
-        btn.onclick = () => handleTestAnswer(opt.key, btn);
+        btn.addEventListener('click', () => handleTestAnswer(opt.key, btn));
         grid.appendChild(btn);
       });
     }
 
     function handleTestAnswer(selectedKey, btnElement) {
-      if (testLocked) return;
+      if (testLocked || !currentTestWord) return;
       testLocked = true;
 
       const isCorrect = selectedKey === currentTestWord.key;
 
       if (isCorrect) {
         btnElement.classList.add('correct');
+        testCorrectCount++;
         const entry = state.learnedMap[currentTestWord.key] || { stage: 1 };
-        const nextStage = Math.min(6, (entry.stage || 1) + 1);
+        const nextStage = testMissedKeys.has(currentTestWord.key)
+          ? 1
+          : Math.min(6, (entry.stage || 1) + 1);
         const intervalDays = SRS_INTERVALS_DAYS[nextStage - 1];
 
         state.learnedMap[currentTestWord.key] = {
@@ -3074,27 +3785,37 @@
       } else {
         btnElement.classList.add('wrong');
         const correctBtn = Array.from(document.querySelectorAll('.test-btn-option'))
-          .find(b => b.textContent === currentTestWord.en);
+          .find(b => b.dataset.key === currentTestWord.key);
         if (correctBtn) correctBtn.classList.add('correct');
 
         const failedWord = currentTestWord;
+        testMissedKeys.add(failedWord.key);
+
         if (state.learnedMap[failedWord.key]) {
           state.learnedMap[failedWord.key].stage = 1;
-          state.learnedMap[failedWord.key].nextReview = Date.now() + 86400000;
+          // Keep immediately due until answered correctly
+          state.learnedMap[failedWord.key].nextReview = Date.now();
           saveLearnedMap();
         }
-        testQueue.shift();
 
-        showAlert(`Incorrect. "${failedWord.kanji}" interval reset to Stage 1.`);
+        testQueue.shift();
+        // Re-queue missed item once later in the active session (when not strictly failing cohort validation)
+        if (!isCohortValidationActive && !testRequeuedOnce.has(failedWord.key)) {
+          testRequeuedOnce.add(failedWord.key);
+          const insertPos = Math.min(testQueue.length, 3);
+          testQueue.splice(insertPos, 0, failedWord);
+        }
+
+        showAlert(`Incorrect. "${failedWord.kanji}" reset to Stage 1.`);
         setTimeout(() => nextTestQuestion(), 1200);
       }
     }
 
     // =========================================================================
-    // SENTENCES
+    // SENTENCES (SAFE EVENT BINDING)
     // =========================================================================
     function changeSentencePage(step) {
-      const maxPages = Math.ceil(state.cohort.length / state.sentencePageSize);
+      const maxPages = Math.max(1, Math.ceil(state.cohort.length / state.sentencePageSize));
       state.sentencePage = Math.max(0, Math.min(maxPages - 1, state.sentencePage + step));
       renderSentences();
     }
@@ -3110,7 +3831,7 @@
       const pageSlice = state.cohort.slice(start, end);
 
       const label = document.getElementById('sentencePageLabel');
-      if (label) label.textContent = `Words ${start + 1}–${end} of ${totalItems}`;
+      if (label) label.textContent = totalItems > 0 ? `Words ${start + 1}–${end} of ${totalItems}` : 'No words';
 
       const prevBtn = document.getElementById('btnSentencesPrev');
       const nextBtn = document.getElementById('btnSentencesNext');
@@ -3120,39 +3841,82 @@
       pageSlice.forEach(word => {
         const row = document.createElement('div');
         row.className = 'sentence-row';
-        row.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
-            <div style="display: flex; align-items: center; gap: 0.4rem;">
-              <span style="font-size: 0.72rem; font-weight: 700;">${word.kanji}</span>
-              <span class="category-badge">${(word.cat || 'Core').toUpperCase()}</span>
-            </div>
-            <div class="audio-group">
-              <button class="btn" style="padding: 0.2rem 0.4rem; font-size: 0.68rem;" onclick="AudioEngine.speak('${word.exJa}', ${state.speed})">
-                <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                Listen
-              </button>
-            </div>
-          </div>
-          <div class="sentence-jp">${word.exJa}</div>
-          <div class="sentence-pronounce">${word.exKana} (${word.exRomaji}) [${word.exPhonetic}]</div>
-          <div class="sentence-en">${word.exEn}</div>
-        `;
+
+        const header = document.createElement('div');
+        header.style.display = 'flex';
+        header.style.justifyContent = 'space-between';
+        header.style.alignItems = 'center';
+        header.style.marginBottom = '0.25rem';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.style.display = 'flex';
+        titleWrap.style.alignItems = 'center';
+        titleWrap.style.gap = '0.4rem';
+
+        const wordTitle = document.createElement('span');
+        wordTitle.style.fontSize = '0.72rem';
+        wordTitle.style.fontWeight = '700';
+        wordTitle.textContent = word.kanji;
+
+        const badge = document.createElement('span');
+        badge.className = 'category-badge';
+        badge.textContent = (word.cat || 'Core').toUpperCase();
+
+        titleWrap.appendChild(wordTitle);
+        titleWrap.appendChild(badge);
+
+        const listenBtn = document.createElement('button');
+        listenBtn.className = 'btn';
+        listenBtn.style.padding = '0.2rem 0.4rem';
+        listenBtn.style.fontSize = '0.68rem';
+        listenBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg> Listen`;
+        listenBtn.addEventListener('click', () => AudioEngine.speak(word.exJa || word.kana, state.speed));
+
+        header.appendChild(titleWrap);
+        header.appendChild(listenBtn);
+
+        const jpDiv = document.createElement('div');
+        jpDiv.className = 'sentence-jp';
+        jpDiv.textContent = word.exJa || word.kanji;
+
+        const pronDiv = document.createElement('div');
+        pronDiv.className = 'sentence-pronounce';
+        pronDiv.textContent = `${word.exKana || word.kana} (${word.exRomaji || word.romaji})`;
+
+        const enDiv = document.createElement('div');
+        enDiv.className = 'sentence-en';
+        enDiv.textContent = word.exEn || word.en;
+
+        row.appendChild(header);
+        row.appendChild(jpDiv);
+        row.appendChild(pronDiv);
+        row.appendChild(enDiv);
         container.appendChild(row);
       });
     }
 
     // =========================================================================
-    // REVIEW DIRECTORY
+    // REVIEW DIRECTORY (DEBOUNCED SEARCH + PAGINATED FOR 6,000+ WORDS)
     // =========================================================================
-    function renderReviewList() {
+    let reviewRenderLimit = 50;
+    let reviewDebounceTimer = null;
+
+    function debouncedReviewRender() {
+      if (reviewDebounceTimer) clearTimeout(reviewDebounceTimer);
+      reviewDebounceTimer = setTimeout(() => renderReviewList(true), 120);
+    }
+
+    function renderReviewList(resetLimit = true) {
       const container = document.getElementById('reviewListContainer');
       if (!container) return;
+      if (resetLimit) reviewRenderLimit = 50;
+
       const searchEl = document.getElementById('reviewSearchInput');
       const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
       const keys = Object.keys(state.learnedMap).reverse();
 
       const words = keys.map(key => {
-        const item = VOCAB_BY_KEY.get(key);
+        const item = ALL_VOCAB_BY_KEY.get(key);
         const meta = state.learnedMap[key];
         return { item, date: meta ? meta.date : '', stage: meta ? meta.stage : 1 };
       }).filter(o => Boolean(o.item));
@@ -3166,51 +3930,114 @@
                w.en.toLowerCase().includes(q);
       });
 
+      const visibleSlice = filtered.slice(0, reviewRenderLimit);
       const countLabel = document.getElementById('reviewCountLabel');
-      if (countLabel) countLabel.textContent = `Displaying ${filtered.length} of ${words.length} learned words`;
+      if (countLabel) {
+        countLabel.textContent = `Displaying ${visibleSlice.length} of ${filtered.length} matching (${words.length} total learned)`;
+      }
       container.innerHTML = '';
 
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div style="text-align: center; padding: 2rem 1rem; color: var(--text-dim); font-size: 0.8rem;">
-            ${words.length === 0 ? 'No words learned yet. Practice with Flashcards or Flush mode to build your lexicon.' : 'No matching vocabulary found.'}
-          </div>
-        `;
+        const empty = document.createElement('div');
+        empty.style.textAlign = 'center';
+        empty.style.padding = '2rem 1rem';
+        empty.style.color = 'var(--text-dim)';
+        empty.style.fontSize = '0.8rem';
+        empty.textContent = words.length === 0
+          ? 'No words learned yet. Practice with Flashcards or Flush mode to build your lexicon.'
+          : 'No matching vocabulary found.';
+        container.appendChild(empty);
         return;
       }
 
-      filtered.forEach(({ item, date, stage }) => {
+      const frag = document.createDocumentFragment();
+      visibleSlice.forEach(({ item, stage }) => {
         const row = document.createElement('div');
         row.className = 'review-card';
-        row.innerHTML = `
-          <div>
-            <div style="display: flex; align-items: baseline;">
-              <span class="review-meta-kanji">${item.kanji}</span>
-              <span class="category-badge">${(item.cat || 'Core').toUpperCase()}</span>
-              <span class="review-date-badge">Stage ${stage}</span>
-            </div>
-            <div class="review-meta-sub">${item.kana} · ${item.romaji} [${item.phonetic}]</div>
-            <div class="review-meta-en">${item.en}</div>
-          </div>
-          <div style="display: flex; gap: 0.35rem; align-items: center;">
-            <button class="btn" style="padding: 0.3rem 0.5rem; font-size: 0.68rem;" onclick="AudioEngine.speak('${item.kana}', ${state.speed})">
-              <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            </button>
-            <button class="btn btn-danger" style="padding: 0.3rem 0.6rem; font-size: 0.68rem;" onclick="unlearnWord('${item.key}')">
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-              Unlearn
-            </button>
-          </div>
-        `;
-        container.appendChild(row);
+
+        const left = document.createElement('div');
+        const topRow = document.createElement('div');
+        topRow.style.display = 'flex';
+        topRow.style.alignItems = 'baseline';
+
+        const kanjiSpan = document.createElement('span');
+        kanjiSpan.className = 'review-meta-kanji';
+        kanjiSpan.textContent = item.kanji;
+
+        const catSpan = document.createElement('span');
+        catSpan.className = 'category-badge';
+        catSpan.textContent = (item.cat || 'Core').toUpperCase();
+
+        const stageSpan = document.createElement('span');
+        stageSpan.className = 'review-date-badge';
+        stageSpan.textContent = `Stage ${stage}`;
+
+        topRow.appendChild(kanjiSpan);
+        topRow.appendChild(catSpan);
+        topRow.appendChild(stageSpan);
+
+        const subDiv = document.createElement('div');
+        subDiv.className = 'review-meta-sub';
+        subDiv.textContent = `${item.kana} · ${item.romaji} [${item.phonetic}]`;
+
+        const enDiv = document.createElement('div');
+        enDiv.className = 'review-meta-en';
+        enDiv.textContent = item.en;
+
+        left.appendChild(topRow);
+        left.appendChild(subDiv);
+        left.appendChild(enDiv);
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.gap = '0.35rem';
+        right.style.alignItems = 'center';
+
+        const audioBtn = document.createElement('button');
+        audioBtn.className = 'btn';
+        audioBtn.style.padding = '0.3rem 0.5rem';
+        audioBtn.style.fontSize = '0.68rem';
+        audioBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>`;
+        audioBtn.addEventListener('click', () => AudioEngine.speak(item.kana, state.speed));
+
+        const unlearnBtn = document.createElement('button');
+        unlearnBtn.className = 'btn btn-danger';
+        unlearnBtn.style.padding = '0.3rem 0.6rem';
+        unlearnBtn.style.fontSize = '0.68rem';
+        unlearnBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg> Unlearn`;
+        unlearnBtn.addEventListener('click', () => unlearnWord(item.key));
+
+        right.appendChild(audioBtn);
+        right.appendChild(unlearnBtn);
+
+        row.appendChild(left);
+        row.appendChild(right);
+        frag.appendChild(row);
       });
+      container.appendChild(frag);
+
+      if (filtered.length > visibleSlice.length) {
+        const moreBtn = document.createElement('button');
+        moreBtn.className = 'btn';
+        moreBtn.style.width = '100%';
+        moreBtn.style.marginTop = '0.4rem';
+        moreBtn.textContent = `Load 50 More (${filtered.length - visibleSlice.length} remaining)`;
+        moreBtn.addEventListener('click', () => {
+          reviewRenderLimit += 50;
+          renderReviewList(false);
+        });
+        container.appendChild(moreBtn);
+      }
     }
 
     // =========================================================================
-    // MATCH MODE (ZERO DUPLICATE CARDS / UNTOUCHED CSS)
+    // MATCH MODE (RACE-SAFE + COMPLETION BANNER)
     // =========================================================================
     let matchFirst = null;
     let matchLock = false;
+    let matchResetTimer = null;
+    let matchSolvedPairs = 0;
+    let matchTotalPairs = 0;
 
     function setMatchSize(num) {
       state.matchCount = num;
@@ -3222,19 +4049,29 @@
     }
 
     function dealMatch() {
+      if (matchResetTimer) {
+        clearTimeout(matchResetTimer);
+        matchResetTimer = null;
+      }
       matchFirst = null;
       matchLock = false;
+      matchSolvedPairs = 0;
+
+      const completeBanner = document.getElementById('matchCompleteBanner');
+      if (completeBanner) completeBanner.style.display = 'none';
+
       const grid = document.getElementById('matrixGrid');
       if (!grid) return;
       grid.innerHTML = '';
+      grid.style.display = 'grid';
       grid.className = `match-grid count-${state.matchCount}`;
 
+      const activePool = getActivePool();
       const pairsNeeded = Math.min(Math.floor(state.matchCount / 2), MASTER_VOCAB.length);
 
-      // Prioritize unlearned words from cohort
       let unlearned = state.cohort.filter(w => !state.learnedMap[w.key]);
       if (unlearned.length < pairsNeeded) {
-        const moreUnlearned = MASTER_VOCAB.filter(w => w.tier <= state.tierLimit && !state.learnedMap[w.key]);
+        const moreUnlearned = activePool.filter(w => !state.learnedMap[w.key]);
         const seen = new Set(unlearned.map(w => w.key));
         for (const w of moreUnlearned) {
           if (!seen.has(w.key)) {
@@ -3249,34 +4086,50 @@
         sample = [...unlearned].sort(() => 0.5 - Math.random()).slice(0, pairsNeeded);
       } else {
         sample = [...unlearned];
-        // Only if the unlearned pool is completely depleted, backfill unique mastered items
-        const fallback = MASTER_VOCAB.filter(w => !sample.some(s => s.key === w.key)).sort(() => 0.5 - Math.random());
+        const fallback = activePool
+          .filter(w => !sample.some(s => s.key === w.key))
+          .sort(() => 0.5 - Math.random());
         for (const item of fallback) {
           sample.push(item);
           if (sample.length === pairsNeeded) break;
         }
       }
 
+      matchTotalPairs = sample.length;
       let tiles = [];
       sample.forEach(item => {
         tiles.push({
           key: item.key,
-          type: 'jp',
           render(div) {
-            div.innerHTML = `
-              <button class="tile-speaker" onclick="event.stopPropagation(); AudioEngine.speak('${item.kana}', ${state.speed});" title="Listen">
-                <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-              </button>
-              <div class="tile-jp-main">${item.kanji}</div>
-              <div class="tile-jp-sub">${item.kana}</div>
-            `;
+            const spkBtn = document.createElement('button');
+            spkBtn.className = 'tile-speaker';
+            spkBtn.title = 'Listen';
+            spkBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>`;
+            spkBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              AudioEngine.speak(item.kana, state.speed);
+            });
+
+            const mainDiv = document.createElement('div');
+            mainDiv.className = 'tile-jp-main';
+            mainDiv.textContent = item.kanji;
+
+            const subDiv = document.createElement('div');
+            subDiv.className = 'tile-jp-sub';
+            subDiv.textContent = item.kana;
+
+            div.appendChild(spkBtn);
+            div.appendChild(mainDiv);
+            div.appendChild(subDiv);
           }
         });
         tiles.push({
           key: item.key,
-          type: 'en',
           render(div) {
-            div.innerHTML = `<div class="tile-en-main">${item.en}</div>`;
+            const enDiv = document.createElement('div');
+            enDiv.className = 'tile-en-main';
+            enDiv.textContent = item.en;
+            div.appendChild(enDiv);
           }
         });
       });
@@ -3287,7 +4140,7 @@
         div.className = 'match-tile';
         div.dataset.key = data.key;
         data.render(div);
-        div.onclick = () => onTileClick(div);
+        div.addEventListener('click', () => onTileClick(div));
         grid.appendChild(div);
       });
     }
@@ -3311,27 +4164,41 @@
         matchFirst.classList.add('solved');
         tile.classList.add('solved');
         matchFirst = null;
+        matchSolvedPairs++;
+
+        if (matchSolvedPairs >= matchTotalPairs && matchTotalPairs > 0) {
+          setTimeout(() => {
+            const grid = document.getElementById('matrixGrid');
+            const banner = document.getElementById('matchCompleteBanner');
+            if (grid) grid.style.display = 'none';
+            if (banner) banner.style.display = 'block';
+          }, 260);
+        }
       } else {
         matchLock = true;
+        const firstTile = matchFirst;
         tile.classList.add('wrong');
-        matchFirst.classList.add('wrong');
-        setTimeout(() => {
+        firstTile.classList.add('wrong');
+        matchResetTimer = setTimeout(() => {
           tile.classList.remove('wrong', 'selected');
-          if (matchFirst) matchFirst.classList.remove('wrong', 'selected');
+          firstTile.classList.remove('wrong', 'selected');
           matchFirst = null;
           matchLock = false;
+          matchResetTimer = null;
         }, 350);
       }
     }
 
     // =========================================================================
-    // SETTINGS MODAL
+    // SETTINGS MODAL (SNAPSHOT + REVERT ON CANCEL)
     // =========================================================================
+    let settingsSnapshot = null;
+
     function switchSettingsPanel(id) {
       document.querySelectorAll('.sidebar-btn').forEach(b => b.classList.remove('active'));
       document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
 
-      const btn = document.getElementById(`sideBtn-${id}`) || Array.from(document.querySelectorAll('.sidebar-btn')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(id));
+      const btn = document.getElementById(`sideBtn-${id}`);
       if (btn) btn.classList.add('active');
 
       const p = document.getElementById(`panel-${id}`);
@@ -3350,14 +4217,23 @@
       const modal = document.getElementById('settingsModal');
       if (modal) modal.classList.toggle('open', open);
       if (open) {
-        document.getElementById('cfgTier').value = state.tierLimit;
+        settingsSnapshot = {
+          theme: state.theme,
+          voiceURI: AudioEngine.selectedURI,
+          bgPreset: BgEngine.preset,
+          bgColor: BgEngine.color,
+          bgOpacity: BgEngine.opacity
+        };
+
+        document.getElementById('cfgWordGroup').value = state.activeGroupId;
+        document.getElementById('cfgGroupScope').value = state.groupScopeMode;
         document.getElementById('cfgGoal').value = state.dailyGoal;
         document.getElementById('cfgProgressionMode').value = state.progressionMode;
         document.getElementById('cfgSpeed').value = state.speed;
         document.getElementById('speedVal').textContent = `${state.speed}x`;
         document.getElementById('cfgBgPreset').value = BgEngine.preset;
         document.getElementById('cfgBgOpacity').value = BgEngine.opacity;
-        
+
         document.getElementById('cfgCatParticles').checked = SafeStorage.getItem('lex_filter_particles') !== 'false';
         document.getElementById('cfgCatVerbs').checked = SafeStorage.getItem('lex_filter_verbs') !== 'false';
         document.getElementById('cfgCatAdjectives').checked = SafeStorage.getItem('lex_filter_adjectives') !== 'false';
@@ -3370,13 +4246,29 @@
       }
     }
 
-    function saveSettings() {
-      state.tierLimit = parseInt(document.getElementById('cfgTier').value);
-      state.dailyGoal = parseInt(document.getElementById('cfgGoal').value);
-      state.progressionMode = document.getElementById('cfgProgressionMode').value;
-      state.speed = parseFloat(document.getElementById('cfgSpeed').value);
+    function cancelSettings() {
+      if (settingsSnapshot) {
+        setTheme(settingsSnapshot.theme);
+        AudioEngine.setVoice(settingsSnapshot.voiceURI);
+        BgEngine.setPreset(settingsSnapshot.bgPreset);
+        BgEngine.setColor(settingsSnapshot.bgColor);
+        BgEngine.setOpacity(settingsSnapshot.bgOpacity);
+        settingsSnapshot = null;
+      }
+      toggleSettings(false);
+    }
 
-      SafeStorage.setItem('lex_tier_total', state.tierLimit);
+    function saveSettings() {
+      settingsSnapshot = null;
+      state.activeGroupId = document.getElementById('cfgWordGroup').value || '1k';
+      state.groupScopeMode = document.getElementById('cfgGroupScope').value || 'band';
+      const parsedGoal = parseInt(document.getElementById('cfgGoal').value, 10);
+      state.dailyGoal = Math.max(5, Math.min(100, isNaN(parsedGoal) ? 40 : parsedGoal));
+      state.progressionMode = document.getElementById('cfgProgressionMode').value;
+      state.speed = parseFloat(document.getElementById('cfgSpeed').value) || 0.75;
+
+      SafeStorage.setItem('lex_group_id', state.activeGroupId);
+      SafeStorage.setItem('lex_group_scope', state.groupScopeMode);
       SafeStorage.setItem('lex_daily_goal', state.dailyGoal);
       SafeStorage.setItem('lex_progression_mode', state.progressionMode);
       SafeStorage.setItem('lex_speed', state.speed);
@@ -3401,16 +4293,17 @@
         state.learnedMap = {};
         state.timeMap = {};
         state.achievements = {};
-        state.cohortOffset = 0;
+        state.cohortOffsets = { '1k': 0, '2k': 0, '4k': 0, '6k': 0 };
         SafeStorage.removeItem('lex_learned_history');
         SafeStorage.removeItem('lex_study_time_map');
         SafeStorage.removeItem('lex_achievements');
         SafeStorage.removeItem('lex_cohort_offset');
+        SafeStorage.removeItem('lex_cohort_offsets');
         buildCurriculum();
         syncCohort();
         renderCard();
         renderSentences();
-        renderReviewList();
+        renderReviewList(true);
         dealMatch();
         updateDashboard();
         toggleSettings(false);
@@ -3438,9 +4331,10 @@
       } else if (view === 'flush') {
         updateFlushBatchDisplay(flushState.batchSize);
         updateFlushTimerDisplay(flushState.timerSeconds);
-        switchFlushView('config');
+        // Preserve active timer/recall/preview session instead of wiping it
+        switchFlushView(flushState.stage || 'config');
       } else if (view === 'review') {
-        renderReviewList();
+        renderReviewList(true);
       } else if (view === 'test') {
         if (!isCohortValidationActive) initDueSRSTest();
       } else if (view === 'sentences') {
@@ -3449,15 +4343,44 @@
         dealMatch();
       }
 
-      const activeBtn = Array.from(document.querySelectorAll('.bottom-tab-btn')).find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(view));
+      const activeBtn = Array.from(document.querySelectorAll('.bottom-tab-btn'))
+        .find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${view}'`));
       if (activeBtn) activeBtn.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     // =========================================================================
+    // PWA INSTALL & SERVICE WORKER REGISTRATION
+    // =========================================================================
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnPwaInstall');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    async function triggerPwaInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch (e) {}
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btnPwaInstall');
+      if (btn) btn.style.display = 'none';
+    }
+
+    function registerServiceWorker() {
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    // =========================================================================
     // APPLICATION BOOTSTRAP
     // =========================================================================
-    function initApp() {
+    async function initApp() {
+      registerServiceWorker();
       buildCurriculum();
       setTheme(state.theme);
       AudioEngine.init();
@@ -3476,6 +4399,15 @@
         document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
         savedMatchBtn.classList.add('active');
       }
+      dealMatch();
+
+      // Load cached IndexedDB corpus or auto-sync 1k–6k+ in background
+      await CorpusEngine.init();
+      buildCurriculum();
+      syncCohort();
+      updateDashboard();
+      renderCard();
+      renderSentences();
       dealMatch();
     }
 
