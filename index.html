@@ -139,7 +139,7 @@
       max-width: 660px;
       width: 100%;
       margin: 0 auto;
-      padding: 0.6rem 0.85rem 0.35rem;
+      padding: 0.6rem 0.85rem 0.3rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -158,6 +158,32 @@
       padding: 0 5px;
       border-radius: var(--radius-sm);
     }
+
+    /* SESSION FLOW BAR (MOMENTUM) */
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      margin-bottom: 0.55rem;
+    }
+    .flow-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.32rem 0.45rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .flow-chip.hot { border-color: var(--accent-cyan); background: rgba(6, 182, 212, 0.08); }
+    .flow-chip.blaze { border-color: var(--accent-green); background: rgba(16, 185, 129, 0.08); }
+    .flow-label { font-family: var(--font-mono); font-size: 0.56rem; color: var(--text-dim); letter-spacing: 0.04em; }
+    .flow-val { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--text); margin-top: 1px; }
+    .flow-chip.hot .flow-val { color: var(--accent-cyan); }
+    .flow-chip.blaze .flow-val { color: var(--accent-green); }
 
     nav.app-bottom-nav {
       position: fixed;
@@ -223,7 +249,7 @@
       max-width: 660px;
       width: 100%;
       margin: 0 auto;
-      padding: 0.4rem 0.85rem calc(4.8rem + env(safe-area-inset-bottom));
+      padding: 0.35rem 0.85rem calc(4.8rem + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
     }
@@ -255,25 +281,25 @@
     .dash-course-title { font-size: clamp(0.95rem, 4vw, 1.05rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
     .dash-course-desc { font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono); margin-top: 0.15rem; }
 
-    .group-pills {
+    .group-pills, .mode-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.35rem;
       margin-top: 0.55rem;
     }
-    .group-pill {
+    .group-pill, .mode-pill {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       color: var(--text-muted);
       font-family: var(--font-mono);
       font-size: 0.66rem;
-      padding: 0.22rem 0.5rem;
+      padding: 0.24rem 0.52rem;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.15s;
     }
-    .group-pill:hover { border-color: var(--border-hover); color: var(--text); }
-    .group-pill.active {
+    .group-pill:hover, .mode-pill:hover { border-color: var(--border-hover); color: var(--text); }
+    .group-pill.active, .mode-pill.active {
       background: var(--accent-cyan-glow);
       color: var(--accent-cyan);
       border-color: var(--accent-cyan);
@@ -364,10 +390,35 @@
     .mastery-test-title { font-size: 0.8rem; font-weight: 700; color: var(--accent-green); display: flex; align-items: center; gap: 0.35rem; }
     .mastery-test-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 0.15rem; }
 
+    /* MICRO-SPRINT BAR */
+    .sprint-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.45rem 0.7rem;
+      margin-bottom: 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+    }
+    .sprint-dots { display: flex; gap: 5px; align-items: center; }
+    .sprint-dot {
+      width: 18px;
+      height: 5px;
+      border-radius: 3px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .sprint-dot.done { background: var(--accent-cyan); border-color: var(--accent-cyan); }
+
     .card-space {
       perspective: 1000px;
-      min-height: 310px;
-      height: clamp(310px, 46vh, 375px);
+      min-height: 300px;
+      height: clamp(300px, 44vh, 365px);
       margin-bottom: 0.6rem;
       cursor: pointer;
     }
@@ -576,10 +627,26 @@
       transition: all 0.15s;
     }
 
+    .match-telemetry {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.4rem 0.7rem;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .match-telemetry strong { color: var(--text); }
+    .match-telemetry strong.combo-hot { color: var(--accent-cyan); }
+
     .match-complete-banner {
       display: none;
       text-align: center;
-      padding: 2rem 1rem;
+      padding: 1.6rem 1rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -657,9 +724,18 @@
       text-align: center;
       margin-bottom: 0.65rem;
     }
-    .test-word-jp { font-family: var(--font-jp); font-size: clamp(2.2rem, 8vw, 2.7rem); font-weight: 700; margin: 0.4rem 0 0.15rem; }
-    .test-word-reading { font-family: var(--font-jp); font-size: 1rem; color: var(--text-muted); margin-bottom: 0.25rem; }
-    .test-word-phonetic { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); margin-bottom: 1rem; }
+    .test-word-jp { font-family: var(--font-jp); font-size: clamp(1.9rem, 7.5vw, 2.5rem); font-weight: 700; margin: 0.45rem 0 0.2rem; line-height: 1.25; }
+    .test-word-reading { font-family: var(--font-jp); font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .test-word-phonetic { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-dim); margin-bottom: 0.9rem; }
+    .cloze-blank {
+      display: inline-block;
+      border-bottom: 2px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+      padding: 0 8px;
+      margin: 0 3px;
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+    }
 
     .test-options-grid { display: grid; grid-template-columns: 1fr; gap: 0.45rem; width: 100%; }
     .test-btn-option {
@@ -677,6 +753,21 @@
     .test-btn-option:hover { background: var(--surface-hover); border-color: var(--border-hover); }
     .test-btn-option.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--accent-green); color: var(--accent-green); }
     .test-btn-option.wrong { background: rgba(225, 29, 72, 0.15); border-color: var(--danger); color: var(--danger); }
+
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin: 0.85rem 0;
+    }
+    .summary-stat {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.4rem;
+    }
+    .summary-stat-val { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .summary-stat-lbl { font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); margin-top: 2px; }
 
     .flush-shell { display: flex; flex-direction: column; gap: 0.65rem; padding-bottom: 2rem; }
     .flush-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.85rem; position: relative; }
@@ -726,32 +817,22 @@
     .flush-preview-sub { font-size: 0.68rem; color: var(--text-muted); font-family: var(--font-mono); }
     .flush-preview-en { font-size: 0.78rem; font-weight: 600; color: var(--text); margin-top: 0.15rem; }
 
-    .flush-timer-box { text-align: center; padding: 1.8rem 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .flush-timer-box { text-align: center; padding: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
     .flush-countdown-clock {
       font-family: var(--font-mono);
-      font-size: clamp(2.6rem, 9vw, 3.4rem);
+      font-size: clamp(2rem, 7vw, 2.7rem);
       font-weight: 700;
       color: var(--accent-cyan);
       letter-spacing: -0.02em;
-      text-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
-      margin: 0.5rem 0 0.2rem;
+      margin: 0.25rem 0;
     }
-    .flush-countdown-sub { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1.25rem; max-width: 320px; line-height: 1.4; }
-    .flush-pulse-ring {
-      width: 70px;
-      height: 70px;
-      border-radius: 50%;
-      border: 2px solid var(--accent-cyan);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: cyanPulse 2s infinite ease-in-out;
-      margin-bottom: 0.5rem;
-    }
-    @keyframes cyanPulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.4); }
-      70% { transform: scale(1.05); box-shadow: 0 0 0 14px rgba(6, 182, 212, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+    .flush-countdown-sub { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.75rem; max-width: 360px; line-height: 1.35; }
+    .flush-interleave-box {
+      width: 100%;
+      margin: 0.4rem 0 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      text-align: left;
     }
 
     .flush-recall-card {
@@ -1035,13 +1116,33 @@
     <main>
       <div class="alert-banner" id="globalAlert"></div>
 
+      <!-- SESSION MOMENTUM BAR -->
+      <div class="flow-bar" id="sessionFlowBar">
+        <div class="flow-chip" id="flowStreakChip">
+          <span class="flow-label">STREAK</span>
+          <span class="flow-val" id="flowStreakVal">0</span>
+        </div>
+        <div class="flow-chip">
+          <span class="flow-label">SESSION</span>
+          <span class="flow-val" id="flowSessionVal">0</span>
+        </div>
+        <div class="flow-chip">
+          <span class="flow-label">PACE</span>
+          <span class="flow-val" id="flowPaceVal">0.0/m</span>
+        </div>
+        <div class="flow-chip" id="flowDailyChip">
+          <span class="flow-label">DAYS</span>
+          <span class="flow-val" id="flowDailyVal">0</span>
+        </div>
+      </div>
+
       <div class="mastery-test-banner" id="batchMasteryBanner">
         <div>
           <div class="mastery-test-title">
             <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
             Cohort Mastered // Validation Ready
           </div>
-          <div class="mastery-test-sub">All words in current batch learned. Score 100% to unlock next cohort!</div>
+          <div class="mastery-test-sub">All words in current batch learned. Score 100% to unlock next cohort.</div>
         </div>
         <button class="btn btn-primary" style="padding: 0.35rem 0.65rem; font-size: 0.72rem;" onclick="startCohortValidationTest()">
           Validate Cohort
@@ -1157,17 +1258,17 @@
           <div class="dash-card">
             <div>
               <div class="dash-card-label">
-                <span>DRILL MODES</span>
+                <span>QUICK START</span>
                 <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
               </div>
               <div style="display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.2rem;">
-                <button class="btn btn-cyan" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;" onclick="switchTab('flush')">
-                  Rapid Memory Flush
-                  <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                </button>
                 <button class="btn btn-primary" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;" onclick="switchTab('cards')">
-                  Flashcards
+                  5-Word Micro-Sprint
                   <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+                <button class="btn btn-cyan" style="padding: 0.3rem 0.5rem; font-size: 0.7rem;" onclick="launchTestMode('mixed')">
+                  Mixed Drill (10)
+                  <svg class="icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
                 </button>
               </div>
             </div>
@@ -1178,92 +1279,149 @@
         <div id="dashGroupBreakdown"></div>
       </section>
 
-      <!-- 2. FLASHCARDS -->
+      <!-- 2. FLASHCARDS + MICRO-SPRINTS -->
       <section id="tab-cards" style="display: none;">
-        <div class="card-space" onclick="flipCard()">
-          <div class="card-flipper" id="cardFlipper">
-
-            <div class="card-side">
-              <div class="card-top">
-                <span id="cardIndexLabel">01 / 40</span>
-                <span class="card-status-tag" id="cardStatusTag">NEW</span>
-                <div class="audio-group" onclick="event.stopPropagation()">
-                  <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord ? currentWord.kana : '', state.speed)">
-                    <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                    Listen
-                  </button>
-                  <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord ? currentWord.kana : '', 0.6)">
-                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    Slow
-                  </button>
-                </div>
-              </div>
-
-              <div class="card-mid">
-                <div class="kanji-text" id="cardKanji">--</div>
-                <div class="kana-text" id="cardKana">--</div>
-                <div class="romaji-text" id="cardRomaji">--</div>
-                <div>
-                  <span class="pronounce-tag" id="cardPhonetic">[ -- ]</span>
-                  <span class="category-badge" id="cardCategoryTag">NOUN</span>
-                </div>
-              </div>
-
-              <div class="card-bot">
-                <span>Tap card to flip for meaning & sentence</span>
-                <span id="cardTierTag">Top 1,000</span>
-              </div>
+        <div class="sprint-bar">
+          <div style="display: flex; align-items: center; gap: 0.45rem;">
+            <button class="mode-pill active" id="btnToggleSprint" onclick="toggleMicroSprint()">Sprint: ON</button>
+            <div class="sprint-dots" id="sprintDots">
+              <span class="sprint-dot"></span>
+              <span class="sprint-dot"></span>
+              <span class="sprint-dot"></span>
+              <span class="sprint-dot"></span>
+              <span class="sprint-dot"></span>
             </div>
+            <span id="sprintCountLabel" style="color: var(--text-muted);">0 / 5</span>
+          </div>
+          <button class="btn" id="btnRunSprintNow" style="padding: 0.18rem 0.45rem; font-size: 0.65rem; display: none;" onclick="startMicroSprintQuiz()">
+            Quiz Now
+          </button>
+        </div>
 
-            <div class="card-side card-side-back">
-              <div class="card-top">
-                <span>Definition & Context</span>
-                <span id="cardBackId">#1</span>
-              </div>
+        <div id="cardsMainView">
+          <div class="card-space" onclick="flipCard()">
+            <div class="card-flipper" id="cardFlipper">
 
-              <div class="card-mid">
-                <div class="meaning-text" id="cardEnglish">--</div>
-                <div style="display: flex; gap: 0.35rem; align-items: center; justify-content: center; margin-bottom: 0.35rem;">
-                  <span class="tier-label" id="cardBackTier">Top 1,000</span>
-                  <span class="category-badge" id="cardBackCategory">NOUN</span>
-                </div>
-
-                <div class="card-example-box" onclick="event.stopPropagation()">
-                  <div class="card-example-header">
-                    <span>EXAMPLE SENTENCE</span>
-                    <button class="btn btn-icon" style="padding: 2px 6px; font-size: 0.62rem;" onclick="AudioEngine.speak(currentWord && currentWord.exJa ? currentWord.exJa : (currentWord ? currentWord.kana : ''), state.speed)" title="Listen to Sentence">
+              <div class="card-side">
+                <div class="card-top">
+                  <span id="cardIndexLabel">01 / 40</span>
+                  <span class="card-status-tag" id="cardStatusTag">NEW</span>
+                  <div class="audio-group" onclick="event.stopPropagation()">
+                    <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord ? currentWord.kana : '', state.speed)">
                       <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-                      Sentence
+                      Listen
+                    </button>
+                    <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentWord ? currentWord.kana : '', 0.6)">
+                      <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      Slow
                     </button>
                   </div>
-                  <div class="card-example-ja" id="cardExJa">--</div>
-                  <div class="card-example-kana" id="cardExKana">--</div>
-                  <div class="card-example-en" id="cardExEn">--</div>
+                </div>
+
+                <div class="card-mid">
+                  <div class="kanji-text" id="cardKanji">--</div>
+                  <div class="kana-text" id="cardKana">--</div>
+                  <div class="romaji-text" id="cardRomaji">--</div>
+                  <div>
+                    <span class="pronounce-tag" id="cardPhonetic">[ -- ]</span>
+                    <span class="category-badge" id="cardCategoryTag">NOUN</span>
+                  </div>
+                </div>
+
+                <div class="card-bot">
+                  <span>Tap card to flip for meaning & sentence</span>
+                  <span id="cardTierTag">Top 1,000</span>
                 </div>
               </div>
 
-              <div class="card-bot">
-                <span>Tap to return</span>
-                <span id="cardBackStatus">Unlearned</span>
-              </div>
-            </div>
+              <div class="card-side card-side-back">
+                <div class="card-top">
+                  <span>Definition & Context</span>
+                  <span id="cardBackId">#1</span>
+                </div>
 
+                <div class="card-mid">
+                  <div class="meaning-text" id="cardEnglish">--</div>
+                  <div style="display: flex; gap: 0.35rem; align-items: center; justify-content: center; margin-bottom: 0.35rem;">
+                    <span class="tier-label" id="cardBackTier">Top 1,000</span>
+                    <span class="category-badge" id="cardBackCategory">NOUN</span>
+                  </div>
+
+                  <div class="card-example-box" onclick="event.stopPropagation()">
+                    <div class="card-example-header">
+                      <span>EXAMPLE SENTENCE</span>
+                      <button class="btn btn-icon" style="padding: 2px 6px; font-size: 0.62rem;" onclick="AudioEngine.speak(currentWord && currentWord.exJa ? currentWord.exJa : (currentWord ? currentWord.kana : ''), state.speed)" title="Listen to Sentence">
+                        <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        Sentence
+                      </button>
+                    </div>
+                    <div class="card-example-ja" id="cardExJa">--</div>
+                    <div class="card-example-kana" id="cardExKana">--</div>
+                    <div class="card-example-en" id="cardExEn">--</div>
+                  </div>
+                </div>
+
+                <div class="card-bot">
+                  <span>Tap to return</span>
+                  <span id="cardBackStatus">Unlearned</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="deck-controls">
+            <button class="btn" onclick="cycleWord(1)">
+              Skip
+              <svg class="icon" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+            </button>
+            <button class="btn btn-primary" onclick="markLearned()">
+              Learned
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </button>
           </div>
         </div>
 
-        <div class="deck-controls">
-          <button class="btn" onclick="cycleWord(1)">
-            Skip
-            <svg class="icon" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
-          </button>
-          <button class="btn btn-primary" onclick="markLearned()">
-            Learned
-            <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          </button>
+        <!-- INLINE MICRO-SPRINT QUIZ -->
+        <div id="sprintQuizView" style="display: none;">
+          <div class="test-box">
+            <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+              <span class="flush-badge-tag" id="sprintQuizStep">Sprint Check 1 / 5</span>
+              <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="exitMicroSprintQuiz()">Skip Check</button>
+            </div>
+            <div class="test-word-jp" id="sprintQuizPrompt">--</div>
+            <div class="test-word-reading" id="sprintQuizSub">--</div>
+            <div class="test-options-grid" id="sprintQuizOptions"></div>
+          </div>
+        </div>
+
+        <div id="sprintDoneView" style="display: none;">
+          <div class="test-box">
+            <div class="flush-badge-tag">Sprint Cleared</div>
+            <div style="font-size: 1.05rem; font-weight: 700; margin-top: 0.5rem;" id="sprintDoneTitle">5-Word Checkpoint Complete</div>
+            <div class="summary-stats-grid" style="width: 100%;">
+              <div class="summary-stat">
+                <div class="summary-stat-val" id="sprintDoneAcc">100%</div>
+                <div class="summary-stat-lbl">ACCURACY</div>
+              </div>
+              <div class="summary-stat">
+                <div class="summary-stat-val" id="sprintDoneSpeed">1.4s</div>
+                <div class="summary-stat-lbl">AVG SPEED</div>
+              </div>
+              <div class="summary-stat">
+                <div class="summary-stat-val" id="sprintDoneStreak">5</div>
+                <div class="summary-stat-lbl">PEAK STREAK</div>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="continueAfterSprint()">
+              Continue Next 5 Words
+              <svg class="icon" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
         </div>
       </section>
 
-      <!-- 3. RAPID MEMORY FLUSH -->
+      <!-- 3. RAPID MEMORY FLUSH (WITH INTERLEAVED PLAY) -->
       <section id="tab-flush" style="display: none;">
         <div class="flush-shell">
 
@@ -1279,7 +1437,7 @@
 
               <div style="font-size: 0.88rem; font-weight: 700; margin-bottom: 0.2rem;">Rapid Memory Flush</div>
               <div style="font-size: 0.72rem; color: var(--text-muted); line-height: 1.35; margin-bottom: 0.9rem;">
-                Acquire fresh, unlearned vocabulary into active working memory during a timed delay, followed by typo-tolerant recall grading.
+                Acquire fresh words into working memory, play an interleaved mini-match during the retention delay, then recall from memory.
               </div>
 
               <div class="flush-cfg-group">
@@ -1320,6 +1478,13 @@
                 </select>
               </div>
 
+              <div class="flush-cfg-group">
+                <label class="switch-label" style="border-bottom: none; padding: 0.25rem 0;">
+                  <span>Interleaved Mini-Match During Wait (No Dead Time)</span>
+                  <input type="checkbox" class="switch-input" id="cfgFlushInterleave" checked>
+                </label>
+              </div>
+
               <button class="btn btn-cyan" style="width: 100%; padding: 0.55rem; font-size: 0.82rem;" onclick="startFlushSession()">
                 <svg class="icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 Launch Preview Phase
@@ -1348,7 +1513,7 @@
                 </button>
                 <button class="btn btn-cyan" style="flex: 2;" onclick="startFlushIntermission()">
                   <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                  Begin Retention Countdown
+                  Begin Retention Delay
                 </button>
               </div>
             </div>
@@ -1356,18 +1521,24 @@
 
           <div id="flushViewTimer" style="display: none;">
             <div class="flush-card flush-timer-box">
-              <div class="flush-pulse-ring">
-                <svg class="icon icon-lg" style="color: var(--accent-cyan);" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-              </div>
-              <div class="flush-badge-tag" style="margin-bottom: 0.4rem;">Phase 2 // Short-Term Retention</div>
+              <div class="flush-badge-tag" style="margin-bottom: 0.25rem;">Phase 2 // Interleaved Retention Delay</div>
               <div class="flush-countdown-clock" id="flushCountdownTime">00:45</div>
-              <div class="flush-countdown-sub">
-                Hold the definitions in your active working memory without looking at external notes.
+              <div class="flush-countdown-sub" id="flushInterleaveSub">
+                Clear these unrelated pairs while your brain holds the new words in working memory.
               </div>
+
+              <div class="flush-interleave-box" id="flushInterleaveBox">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-dim);">
+                  <span>INTERLEAVED DISTRACTOR MATCH</span>
+                  <span id="flushInterleaveScore">Pairs: 0</span>
+                </div>
+                <div class="match-grid count-8" id="flushInterleaveGrid"></div>
+              </div>
+
               <div style="display: flex; gap: 0.45rem;">
                 <button class="btn btn-danger" onclick="cancelFlushToConfig()">Abort</button>
                 <button class="btn btn-cyan" onclick="skipFlushTimerToRecall()">
-                  Skip Wait & Test Now
+                  Skip Wait &amp; Test Now
                   <svg class="icon" viewBox="0 0 24 24"><polyline points="13 17 18 12 13 7"></polyline><polyline points="6 17 11 12 6 7"></polyline></svg>
                 </button>
               </div>
@@ -1441,17 +1612,26 @@
         <div id="reviewListContainer"></div>
       </section>
 
-      <!-- 5. RETENTION & VALIDATION TEST -->
+      <!-- 5. ACTIVE MIXED DRILLS & SRS TEST -->
       <section id="tab-test" style="display: none;">
+        <div class="mode-pills" id="testModePills" style="margin-top: 0; margin-bottom: 0.6rem;">
+          <button class="mode-pill active" data-tmode="srs" onclick="launchTestMode('srs')">SRS Queue</button>
+          <button class="mode-pill" data-tmode="mixed" onclick="launchTestMode('mixed')">Mixed (10)</button>
+          <button class="mode-pill" data-tmode="cloze" onclick="launchTestMode('cloze')">Sentence Cloze</button>
+          <button class="mode-pill" data-tmode="reading" onclick="launchTestMode('reading')">Reading</button>
+          <button class="mode-pill" data-tmode="audio" onclick="launchTestMode('audio')">Audio Only</button>
+        </div>
+
         <div id="testArea">
           <div class="test-box">
             <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
               <span style="font-size: 0.68rem; color: var(--text-dim); font-family: var(--font-mono);" id="testProgressLabel">Queue: 0 / 0</span>
-              <div style="display: flex; gap: 0.3rem;">
+              <div style="display: flex; gap: 0.3rem; align-items: center;">
+                <span class="tier-label" id="testKindBadge">MEANING</span>
                 <button class="btn" id="btnCancelValidation" style="display: none; padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="cancelCohortValidation()">
                   Exit Validation
                 </button>
-                <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="AudioEngine.speak(currentTestWord ? currentTestWord.kana : '', state.speed)">
+                <button class="btn" id="btnTestAudio" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="playCurrentTestAudio()">
                   <svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                   Audio
                 </button>
@@ -1463,21 +1643,40 @@
             <div class="test-word-phonetic" id="testPhonetic">[ -- ]</div>
 
             <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.65rem;" id="testInstruction">
-              Choose the correct definition. Wrong answers re-queue and drop interval stage.
+              Choose the correct definition. Missed words re-queue and reset interval stage.
             </div>
 
             <div class="test-options-grid" id="testOptionsGrid"></div>
           </div>
         </div>
-        <div id="testEmptyMessage" style="display: none; text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.8rem;">
+
+        <div id="testEmptyMessage" style="display: none; text-align: center; padding: 1.5rem 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); color: var(--text-muted); font-size: 0.8rem;">
           <div style="margin-bottom: 0.5rem; color: var(--accent-green);">
             <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
           </div>
-          <div id="testSummaryTitle">All clear! No words currently due for SRS review.</div>
-          <div id="testSummarySub" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem;">Practice new cards or test mastered vocabulary.</div>
-          <div style="display: flex; gap: 0.45rem; justify-content: center; margin-top: 0.85rem;">
+          <div id="testSummaryTitle" style="font-weight: 700; color: var(--text);">All clear! No words currently due for SRS review.</div>
+          <div id="testSummarySub" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem;">Try Mixed Drill, Sentence Cloze, Reading, or Audio Only above.</div>
+
+          <div class="summary-stats-grid" id="testSummaryStats" style="display: none;">
+            <div class="summary-stat">
+              <div class="summary-stat-val" id="sumTestAcc">100%</div>
+              <div class="summary-stat-lbl">ACCURACY</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-stat-val" id="sumTestSpeed">0.0s</div>
+              <div class="summary-stat-lbl">AVG SPEED</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-stat-val" id="sumTestPace">--</div>
+              <div class="summary-stat-lbl">VS LAST</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.45rem; justify-content: center; margin-top: 0.85rem; flex-wrap: wrap;">
+            <button class="btn btn-cyan" onclick="launchTestMode('mixed')">
+              Mixed Drill (10)
+            </button>
             <button class="btn" onclick="startCustomReviewTest()">
-              <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
               Practice Mastered (20)
             </button>
           </div>
@@ -1507,19 +1706,28 @@
             <button class="size-btn active" id="btnMatch8" onclick="setMatchSize(8)">8 Cards</button>
             <button class="size-btn" id="btnMatch16" onclick="setMatchSize(16)">16 Cards</button>
             <button class="size-btn" id="btnMatch32" onclick="setMatchSize(32)">32 Cards</button>
+            <button class="size-btn" id="btnMatchBlitz" onclick="setMatchBlitz(true)">60s Blitz</button>
           </div>
           <button class="btn" style="padding: 0.2rem 0.45rem; font-size: 0.68rem;" onclick="dealMatch()">
             <svg class="icon" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
             Deal
           </button>
         </div>
+
+        <div class="match-telemetry">
+          <span>TIME: <strong id="matchTimerVal">0.0s</strong></span>
+          <span>COMBO: <strong id="matchComboVal">x1</strong></span>
+          <span id="matchClearedWrap" style="display: none;">CLEARED: <strong id="matchClearedVal">0</strong></span>
+          <span>BEST: <strong id="matchBestVal">--</strong></span>
+        </div>
+
         <div class="match-grid count-8" id="matrixGrid"></div>
         <div class="match-complete-banner" id="matchCompleteBanner">
           <div style="color: var(--accent-green); margin-bottom: 0.4rem;">
             <svg class="icon icon-lg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
           </div>
-          <div style="font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem;">All Pairs Matched!</div>
-          <div style="font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.75rem;">Ready for another randomized round?</div>
+          <div style="font-weight: 700; font-size: 0.92rem; margin-bottom: 0.2rem;" id="matchCompleteTitle">Round Complete</div>
+          <div style="font-size: 0.72rem; color: var(--text-muted); font-family: var(--font-mono); margin-bottom: 0.75rem;" id="matchCompleteSub">Ready for another randomized round?</div>
           <button class="btn btn-primary" onclick="dealMatch()">Deal Next Round</button>
         </div>
       </section>
@@ -1587,11 +1795,11 @@
       <div class="modal-body">
         <div class="modal-sidebar">
           <button id="sideBtn-general" class="sidebar-btn active" onclick="switchSettingsPanel('general')">General</button>
-          <button id="sideBtn-voice" class="sidebar-btn" onclick="switchSettingsPanel('voice')">Voice & Audio</button>
+          <button id="sideBtn-voice" class="sidebar-btn" onclick="switchSettingsPanel('voice')">Voice &amp; Audio</button>
           <button id="sideBtn-curriculum" class="sidebar-btn" onclick="switchSettingsPanel('curriculum')">Word Groups</button>
           <button id="sideBtn-progression" class="sidebar-btn" onclick="switchSettingsPanel('progression')">Progression Logic</button>
           <button id="sideBtn-background" class="sidebar-btn" onclick="switchSettingsPanel('background')">Background</button>
-          <button id="sideBtn-legal" class="sidebar-btn" onclick="switchSettingsPanel('legal')">Legal & Citations</button>
+          <button id="sideBtn-legal" class="sidebar-btn" onclick="switchSettingsPanel('legal')">Legal &amp; Citations</button>
         </div>
 
         <div class="modal-content">
@@ -1604,12 +1812,12 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label">Offline & Corpus Sync</label>
+              <label class="form-label">Offline &amp; Corpus Sync</label>
               <div id="cfgSwStatus" style="font-size: 0.72rem; color: var(--text-dim); margin-top: 0.2rem; line-height: 1.4;">
                 IndexedDB offline vocabulary cache active.
               </div>
               <div style="display: flex; gap: 0.4rem; margin-top: 0.5rem; flex-wrap: wrap;">
-                <button class="btn btn-cyan" onclick="CorpusEngine.syncAll(true)">Sync Full 1k–6k+ Packs</button>
+                <button class="btn btn-cyan" onclick="CorpusEngine.syncAll(true)">Sync Full 1k-6k+ Packs</button>
                 <label class="btn" style="cursor: pointer;">
                   Import JSON / CSV Deck
                   <input type="file" id="cfgDeckUpload" accept=".json,.csv" style="display: none;" onchange="handleDeckImport(event)">
@@ -1651,43 +1859,43 @@
                 <option value="1k">Top 1,000 Most Common (Core Survival)</option>
                 <option value="2k">2,000 Words (Everyday Fluency)</option>
                 <option value="4k">4,000 Words (Intermediate / Media)</option>
-                <option value="6k">6,000+ Words (Full JLPT N5–N1 Scope)</option>
+                <option value="6k">6,000+ Words (Full JLPT N5-N1 Scope)</option>
               </select>
             </div>
 
             <div class="form-group">
               <label class="form-label">Group Scope Mode</label>
               <select class="input-control" id="cfgGroupScope">
-                <option value="band">Selected Band Only (e.g., 1,001–2,000 only)</option>
+                <option value="band">Selected Band Only (e.g., 1,001-2,000 only)</option>
                 <option value="cumulative">Cumulative (Include all easier groups up to selection)</option>
               </select>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Daily Batch Size (5–100)</label>
+              <label class="form-label">Daily Batch Size (5-100)</label>
               <input type="number" class="input-control" id="cfgGoal" min="5" max="100" value="40">
             </div>
 
             <div class="dash-section-title" style="margin-top: 0.8rem;">Category Inclusions</div>
             <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.4rem 0.65rem;">
               <label class="switch-label">
-                <span>Particles (助詞 — は, が, を, に, で, と...)</span>
+                <span>Particles (は, が, を, に, で, と...)</span>
                 <input type="checkbox" class="switch-input" id="cfgCatParticles" checked>
               </label>
               <label class="switch-label">
-                <span>Verbs (Godan, Ichidan & Suru)</span>
+                <span>Verbs (Godan, Ichidan &amp; Suru)</span>
                 <input type="checkbox" class="switch-input" id="cfgCatVerbs" checked>
               </label>
               <label class="switch-label">
-                <span>Adjectives (I-Adjectives & Na-Adjectives)</span>
+                <span>Adjectives (I-Adjectives &amp; Na-Adjectives)</span>
                 <input type="checkbox" class="switch-input" id="cfgCatAdjectives" checked>
               </label>
               <label class="switch-label">
-                <span>Adverbs (Time, Degree & Manner)</span>
+                <span>Adverbs (Time, Degree &amp; Manner)</span>
                 <input type="checkbox" class="switch-input" id="cfgCatAdverbs" checked>
               </label>
               <label class="switch-label">
-                <span>Nouns & Expressions (Core Lexicon)</span>
+                <span>Nouns &amp; Expressions (Core Lexicon)</span>
                 <input type="checkbox" class="switch-input" id="cfgCatNouns" checked>
               </label>
             </div>
@@ -1741,13 +1949,13 @@
             <div class="legal-card">
               <div class="legal-title">
                 <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-                Software License & Vocabulary Citations
+                Software License &amp; Vocabulary Citations
               </div>
               <div class="legal-body">
                 Application distributed under the MIT License. Extended frequency &amp; JLPT datasets automatically synced from open-licensed community corpora:
               </div>
-              <div class="legal-mono">• Kanjikana Core 1000 (CC BY 4.0) — https://kanjikana.com/en/words/core-1000
-• OpenJLPT Vocabulary &amp; Examples (JMdict / EDRDG &amp; Tatoeba CC BY 2.0 FR) — github.com/evanclan/OpenJLPT
+              <div class="legal-mono">- Kanjikana Core 1000 (CC BY 4.0) - kanjikana.com/en/words/core-1000
+- OpenJLPT Vocabulary &amp; Examples (JMdict / EDRDG &amp; Tatoeba CC BY 2.0 FR) - github.com/evanclan/OpenJLPT
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.</div>
             </div>
@@ -1809,7 +2017,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     };
 
     // =========================================================================
-    // KANA -> ROMAJI & PHONETIC AUTO-GENERATOR (FOR AUTO-SYNCED / IMPORTED WORDS)
+    // KANA -> ROMAJI & PHONETIC CONVERTER
     // =========================================================================
     const KanaUtil = {
       toHiragana(str) {
@@ -1889,10 +2097,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // WORD GROUPS CONFIGURATION (1,000 / 2,000 / 4,000 / 6,000+)
     // =========================================================================
     const WORD_GROUPS = [
-      { id: '1k', label: 'Top 1,000 Most Common', short: 'Top 1,000', minRank: 1,    maxRank: 1000, desc: 'Core Survival (Ranks 1–1,000)' },
-      { id: '2k', label: '2,000 Common Words',    short: '2,000',     minRank: 1001, maxRank: 2000, desc: 'Everyday Fluency (Ranks 1,001–2,000)' },
-      { id: '4k', label: '4,000 Intermediate',    short: '4,000',     minRank: 2001, maxRank: 4000, desc: 'Intermediate & Media (Ranks 2,001–4,000)' },
-      { id: '6k', label: '6,000+ Full Lexicon',   short: '6,000+',    minRank: 4001, maxRank: 99999, desc: 'Advanced JLPT N2–N1 (Ranks 4,001+)' }
+      { id: '1k', label: 'Top 1,000 Most Common', short: 'Top 1,000', minRank: 1,    maxRank: 1000, desc: 'Core Survival (Ranks 1-1,000)' },
+      { id: '2k', label: '2,000 Common Words',    short: '2,000',     minRank: 1001, maxRank: 2000, desc: 'Everyday Fluency (Ranks 1,001-2,000)' },
+      { id: '4k', label: '4,000 Intermediate',    short: '4,000',     minRank: 2001, maxRank: 4000, desc: 'Intermediate & Media (Ranks 2,001-4,000)' },
+      { id: '6k', label: '6,000+ Full Lexicon',   short: '6,000+',    minRank: 4001, maxRank: 99999, desc: 'Advanced JLPT N2-N1 (Ranks 4,001+)' }
     ];
 
     function getWordGroupId(word) {
@@ -1903,7 +2111,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // TIME TRACKING
+    // TIME TRACKING & SESSION MOMENTUM ENGINE (FEATURE #6)
     // =========================================================================
     function getTodayKey() {
       const d = new Date();
@@ -1914,6 +2122,85 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       d.setDate(d.getDate() - 1);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
+
+    const FlowEngine = {
+      sessionStart: Date.now(),
+      sessionActions: 0,
+      streak: 0,
+      bestSessionStreak: 0,
+      dailyStreak: { count: 0, lastDate: '' },
+
+      init() {
+        try {
+          const saved = JSON.parse(SafeStorage.getItem('lex_daily_streak') || '{}');
+          this.dailyStreak = {
+            count: Number(saved.count) || 0,
+            lastDate: saved.lastDate || ''
+          };
+          const today = getTodayKey();
+          const yesterday = getYesterdayKey();
+          if (this.dailyStreak.lastDate && this.dailyStreak.lastDate !== today && this.dailyStreak.lastDate !== yesterday) {
+            this.dailyStreak.count = 0;
+          }
+        } catch (e) {}
+        this.render();
+      },
+
+      touchDailyStreak() {
+        const today = getTodayKey();
+        const yesterday = getYesterdayKey();
+        if (this.dailyStreak.lastDate === today) {
+          if (this.dailyStreak.count === 0) this.dailyStreak.count = 1;
+        } else if (this.dailyStreak.lastDate === yesterday) {
+          this.dailyStreak.count += 1;
+        } else {
+          this.dailyStreak.count = 1;
+        }
+        this.dailyStreak.lastDate = today;
+        SafeStorage.setItem('lex_daily_streak', JSON.stringify(this.dailyStreak));
+      },
+
+      recordHit(countsTowardDaily = true) {
+        this.streak += 1;
+        this.sessionActions += 1;
+        if (this.streak > this.bestSessionStreak) this.bestSessionStreak = this.streak;
+        if (countsTowardDaily) this.touchDailyStreak();
+        this.render();
+      },
+
+      recordMiss() {
+        this.streak = 0;
+        this.render();
+      },
+
+      getPacePerMin() {
+        const mins = Math.max(0.25, (Date.now() - this.sessionStart) / 60000);
+        return (this.sessionActions / mins).toFixed(1);
+      },
+
+      render() {
+        const streakEl = document.getElementById('flowStreakVal');
+        const sessEl = document.getElementById('flowSessionVal');
+        const paceEl = document.getElementById('flowPaceVal');
+        const dailyEl = document.getElementById('flowDailyVal');
+        const streakChip = document.getElementById('flowStreakChip');
+        const dailyChip = document.getElementById('flowDailyChip');
+
+        if (streakEl) streakEl.textContent = String(this.streak);
+        if (sessEl) sessEl.textContent = String(this.sessionActions);
+        if (paceEl) paceEl.textContent = `${this.getPacePerMin()}/m`;
+        if (dailyEl) dailyEl.textContent = String(this.dailyStreak.count);
+
+        if (streakChip) {
+          streakChip.classList.remove('hot', 'blaze');
+          if (this.streak >= 10) streakChip.classList.add('blaze');
+          else if (this.streak >= 5) streakChip.classList.add('hot');
+        }
+        if (dailyChip) {
+          dailyChip.classList.toggle('blaze', this.dailyStreak.count > 0 && this.dailyStreak.lastDate === getTodayKey());
+        }
+      }
+    };
 
     const TimeEngine = {
       lastTick: Date.now(),
@@ -1934,6 +2221,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           this.lastTick = now;
           this.save();
           this.updateDisplay();
+          FlowEngine.render();
         }
       },
       save() {
@@ -1987,7 +2275,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         const cleanUser = this.clean(userInput);
         if (!cleanUser) return { match: false, status: 'wrong', dist: 99 };
 
-        // Strip parenthetical hints like "(weather)" or "(with neg)" BEFORE splitting
         const strippedTarget = (targetDefinition || '').replace(/\([^)]*\)/g, '');
         const candidates = strippedTarget
           .toLowerCase()
@@ -2020,7 +2307,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // BUILT-IN OFFLINE BASELINE CORPUS (127 CURATED WORDS)
     // =========================================================================
     const BUILTIN_VOCAB_DB = [
-      // TIER 1: ESSENTIAL PARTICLES
       { key: "p_wa", rank: 1, tier: 1, cat: "particle", kanji: "は", kana: "は", romaji: "wa", phonetic: "wah", en: "Topic marker", exJa: "これは本です。", exKana: "これ は ほん です。", exRomaji: "kore wa hon desu", exPhonetic: "koh-reh wah hon dess", exEn: "This is a book." },
       { key: "p_ga", rank: 2, tier: 1, cat: "particle", kanji: "が", kana: "が", romaji: "ga", phonetic: "gah", en: "Subject marker", exJa: "猫がいます。", exKana: "ねこ が います。", exRomaji: "neko ga imasu", exPhonetic: "neh-koh gah ee-mahss", exEn: "There is a cat." },
       { key: "p_o", rank: 3, tier: 1, cat: "particle", kanji: "を", kana: "を", romaji: "o", phonetic: "oh", en: "Direct object marker", exJa: "ご飯を食べます。", exKana: "ごはん を たべます。", exRomaji: "gohan o tabemasu", exPhonetic: "goh-hahn oh tah-beh-mahss", exEn: "I eat rice." },
@@ -2041,7 +2327,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { key: "p_ka", rank: 18, tier: 1, cat: "particle", kanji: "か", kana: "か", romaji: "ka", phonetic: "kah", en: "Question marker / Or", exJa: "行きますか。", exKana: "いきます か。", exRomaji: "ikimasu ka", exPhonetic: "ee-kee-mahss kah", exEn: "Will you go?" },
       { key: "p_no", rank: 19, tier: 1, cat: "particle", kanji: "の", kana: "の", romaji: "no", phonetic: "noh", en: "Possessive / Of", exJa: "私の車です。", exKana: "わたし の くるま です。", exRomaji: "watashi no kuruma desu", exPhonetic: "wah-tah-shee noh koo-roo-mah dess", exEn: "It is my car." },
 
-      // TIER 1: DAILY VERBS
       { key: "v_iku", rank: 20, tier: 1, cat: "verb", kanji: "行く", kana: "いく", romaji: "iku", phonetic: "ee-koo", en: "To go", exJa: "学校へ行きます。", exKana: "がっこう へ いきます。", exRomaji: "gakkou e ikimasu", exPhonetic: "gahk-koh eh ee-kee-mahss", exEn: "I go to school." },
       { key: "v_kuru", rank: 21, tier: 1, cat: "verb", kanji: "来る", kana: "くる", romaji: "kuru", phonetic: "koo-roo", en: "To come", exJa: "友達が来ます。", exKana: "ともだち が きます。", exRomaji: "tomodachi ga kimasu", exPhonetic: "toh-moh-dah-chee gah kee-mahss", exEn: "A friend comes." },
       { key: "v_suru", rank: 22, tier: 1, cat: "verb", kanji: "する", kana: "する", romaji: "suru", phonetic: "soo-roo", en: "To do", exJa: "宿題をします。", exKana: "しゅくだい を します。", exRomaji: "shukudai o shimasu", exPhonetic: "shoo-koo-dye oh shee-mahss", exEn: "I do homework." },
@@ -2078,7 +2363,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { key: "v_hataraku", rank: 53, tier: 1, cat: "verb", kanji: "働く", kana: "はたらく", romaji: "hataraku", phonetic: "hah-tah-rah-koo", en: "To work", exJa: "病院で働いています。", exKana: "びょういん で はたらいて います。", exRomaji: "byouin de hataraite imasu", exPhonetic: "byoh-een deh hah-tah-rye-teh ee-mahss", exEn: "I work at a hospital." },
       { key: "v_yasumu", rank: 54, tier: 1, cat: "verb", kanji: "休む", kana: "やすむ", romaji: "yasumu", phonetic: "yah-soo-moo", en: "To rest / To take off", exJa: "今日は仕事を休みます。", exKana: "きょう は しごと を やすみます。", exRomaji: "kyou wa shigoto o yasumimasu", exPhonetic: "kyoh wah shee-goh-toh oh yah-soo-mee-mahss", exEn: "I am taking today off from work." },
 
-      // TIER 1: ADJECTIVES
       { key: "adj_ookii", rank: 55, tier: 1, cat: "adj", kanji: "大きい", kana: "おおきい", romaji: "ookii", phonetic: "oh-kee", en: "Big / Large", exJa: "大きい家です。", exKana: "おおきい いえ です。", exRomaji: "ookii ie desu", exPhonetic: "oh-kee ee-eh dess", exEn: "It is a big house." },
       { key: "adj_chiisai", rank: 56, tier: 1, cat: "adj", kanji: "小さい", kana: "ちいさい", romaji: "chiisai", phonetic: "chee-sye", en: "Small / Little", exJa: "小さい花です。", exKana: "ちいさい はな です。", exRomaji: "chiisai hana desu", exPhonetic: "chee-sye hah-nah dess", exEn: "It is a small flower." },
       { key: "adj_takai", rank: 57, tier: 1, cat: "adj", kanji: "高い", kana: "たかい", romaji: "takai", phonetic: "tah-kye", en: "Expensive / High", exJa: "値段が高いです。", exKana: "ねだん が たかい です。", exRomaji: "nedan ga takai desu", exPhonetic: "neh-dahn gah tah-kye dess", exEn: "The price is high." },
@@ -2100,7 +2384,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { key: "adj_muzukashii", rank: 73, tier: 1, cat: "adj", kanji: "難しい", kana: "むずかしい", romaji: "muzukashii", phonetic: "moo-zoo-kah-shee", en: "Difficult / Hard", exJa: "漢字は難しいです。", exKana: "かんじ は むずかしい です。", exRomaji: "kanji wa muzukashii desu", exPhonetic: "kahn-jee wah moo-zoo-kah-shee dess", exEn: "Kanji is difficult." },
       { key: "adj_yasashii", rank: 74, tier: 1, cat: "adj", kanji: "易しい", kana: "やさしい", romaji: "yasashii", phonetic: "yah-sah-shee", en: "Easy / Simple", exJa: "易しい質問です。", exKana: "やさしい しつもん です。", exRomaji: "yasashii shitsumon desu", exPhonetic: "yah-sah-shee sheet-soo-mon dess", exEn: "It is an easy question." },
 
-      // TIER 1: ADVERBS & TIME
       { key: "adv_kyou", rank: 75, tier: 1, cat: "adverb", kanji: "今日", kana: "きょう", romaji: "kyou", phonetic: "kyoh", en: "Today", exJa: "今日行きます。", exKana: "きょう いきます。", exRomaji: "kyou ikimasu", exPhonetic: "kyoh ee-kee-mahss", exEn: "I will go today." },
       { key: "adv_ashita", rank: 76, tier: 1, cat: "adverb", kanji: "明日", kana: "あした", romaji: "ashita", phonetic: "ah-shee-tah", en: "Tomorrow", exJa: "明日会いましょう。", exKana: "あした あいましょう。", exRomaji: "ashita aimashou", exPhonetic: "ah-shee-tah eye-mah-shoh", exEn: "Let's meet tomorrow." },
       { key: "adv_kinou", rank: 77, tier: 1, cat: "adverb", kanji: "昨日", kana: "きのう", romaji: "kinou", phonetic: "kee-noh", en: "Yesterday", exJa: "昨日は雨でした。", exKana: "きのう は あめ でした。", exRomaji: "kinou wa ame deshita", exPhonetic: "kee-noh wah ah-meh deh-shee-tah", exEn: "It was rainy yesterday." },
@@ -2112,7 +2395,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { key: "adv_mou", rank: 83, tier: 1, cat: "adverb", kanji: "もう", kana: "もう", romaji: "mou", phonetic: "moh", en: "Already / Anymore", exJa: "もう終わりました。", exKana: "もう おわりました。", exRomaji: "mou owarimashita", exPhonetic: "moh oh-wah-ree-mah-shee-tah", exEn: "It has already ended." },
       { key: "adv_mada", rank: 84, tier: 1, cat: "adverb", kanji: "まだ", kana: "まだ", romaji: "mada", phonetic: "mah-dah", en: "Still / Not yet", exJa: "まだ分かりません。", exKana: "まだ わかりません。", exRomaji: "mada wakarimasen", exPhonetic: "mah-dah wah-kah-ree-mah-sen", exEn: "I do not understand yet." },
 
-      // TIER 1: CORE NOUNS
       { key: "n_watashi", rank: 85, tier: 1, cat: "noun", kanji: "私", kana: "わたし", romaji: "watashi", phonetic: "wah-tah-shee", en: "I / Myself", exJa: "私は学生です。", exKana: "わたし は がくせい です。", exRomaji: "watashi wa gakusei desu", exPhonetic: "wah-tah-shee wah gahk-say dess", exEn: "I am a student." },
       { key: "n_hito", rank: 86, tier: 1, cat: "noun", kanji: "人", kana: "ひと", romaji: "hito", phonetic: "hee-toh", en: "Person / People", exJa: "優しい人です。", exKana: "やさしい ひと です。", exRomaji: "yasashii hito desu", exPhonetic: "yah-sah-shee hee-toh dess", exEn: "That is a kind person." },
       { key: "n_mizu", rank: 87, tier: 1, cat: "noun", kanji: "水", kana: "みず", romaji: "mizu", phonetic: "mee-zoo", en: "Water", exJa: "水を飲みます。", exKana: "みず を のみます。", exRomaji: "mizu o nomimasu", exPhonetic: "mee-zoo oh noh-mee-mahss", exEn: "I drink water." },
@@ -2129,7 +2411,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { key: "n_shigoto", rank: 98, tier: 1, cat: "noun", kanji: "仕事", kana: "しごと", romaji: "shigoto", phonetic: "shee-goh-toh", en: "Work / Job", exJa: "仕事に集中します。", exKana: "しごと に しゅうちゅう します。", exRomaji: "shigoto ni shuuchuu shimasu", exPhonetic: "shee-goh-toh nee shoo-choo shee-mahss", exEn: "I concentrate on my work." },
       { key: "n_heya", rank: 99, tier: 1, cat: "noun", kanji: "部屋", kana: "へや", romaji: "heya", phonetic: "heh-yah", en: "Room", exJa: "部屋を掃除しました。", exKana: "へや を そうじ しました。", exRomaji: "heya o souji shimashita", exPhonetic: "heh-yah oh soh-jee shee-mah-shee-tah", exEn: "I cleaned my room." },
 
-      // TIER 2 (2k Band Baseline)
       { key: "t2_junbi", rank: 1001, tier: 2, cat: "noun", kanji: "準備", kana: "じゅんび", romaji: "junbi", phonetic: "joon-bee", en: "Preparation", exJa: "準備ができました。", exKana: "じゅんび が できました。", exRomaji: "junbi ga dekimashita", exPhonetic: "joon-bee gah deh-kee-mah-shee-tah", exEn: "Preparations are complete." },
       { key: "t2_renraku", rank: 1002, tier: 2, cat: "noun", kanji: "連絡", kana: "れんらく", romaji: "renraku", phonetic: "ren-rah-koo", en: "Contact / Message", exJa: "後で連絡します。", exKana: "あと で れんらく します。", exRomaji: "ato de renraku shimasu", exPhonetic: "ah-toh deh ren-rah-koo shee-mahss", exEn: "I will contact you later." },
       { key: "t2_yakusoku", rank: 1003, tier: 2, cat: "noun", kanji: "約束", kana: "やくそく", romaji: "yakusoku", phonetic: "yah-koo-soh-koo", en: "Promise / Appointment", exJa: "約束を守ります。", exKana: "やくそく を まもります。", exRomaji: "yakusoku o mamorimasu", exPhonetic: "yah-koo-soh-koo oh mah-moh-ree-mahss", exEn: "I keep promises." },
@@ -2146,7 +2427,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       { key: "t2_tsutaeru", rank: 1014, tier: 2, cat: "verb", kanji: "伝える", kana: "つたえる", romaji: "tsutaeru", phonetic: "tsoo-tah-eh-roo", en: "To convey / To transmit", exJa: "気持ちを伝えます。", exKana: "きもち を つたえます。", exRomaji: "kimochi o tsutaemasu", exPhonetic: "kee-moh-chee oh tsoo-tah-eh-mahss", exEn: "I convey my feelings." },
       { key: "t2_teinei", rank: 1015, tier: 2, cat: "adj", kanji: "丁寧", kana: "ていねい", romaji: "teinei", phonetic: "tay-nay", en: "Polite / Courteous", exJa: "丁寧な言葉遣いです。", exKana: "ていねい な ことばづかい です。", exRomaji: "teinei na kotobazukai desu", exPhonetic: "tay-nay nah koh-toh-bah-zoo-kye dess", exEn: "It is polite language phrasing." },
 
-      // TIER 3 (4k+ Band Baseline)
       { key: "t3_gainen", rank: 4001, tier: 3, cat: "noun", kanji: "概念", kana: "がいねん", romaji: "gainen", phonetic: "gye-nen", en: "Concept / Idea", exJa: "基本概念を理解する。", exKana: "きほん がいねん を りかい する。", exRomaji: "kihon gainen o rikai suru", exPhonetic: "kee-hon gye-nen oh ree-kye soo-roo", exEn: "Understand fundamental concepts." },
       { key: "t3_haaku", rank: 4002, tier: 3, cat: "noun", kanji: "把握", kana: "はあく", romaji: "haaku", phonetic: "hah-ah-koo", en: "Grasp / Comprehension", exJa: "状況を把握します。", exKana: "じょうきょう を はあく します。", exRomaji: "joukyou o haaku shimasu", exPhonetic: "joh-kyoh oh hah-ah-koo shee-mahss", exEn: "I grasp the situation." },
       { key: "t3_keikou", rank: 4003, tier: 3, cat: "noun", kanji: "傾向", kana: "けいこう", romaji: "keikou", phonetic: "kay-koh", en: "Tendency / Trend", exJa: "増加の傾向があります。", exKana: "ぞうか の けいこう が あります。", exRomaji: "zouka no keikou ga arimasu", exPhonetic: "zoh-kah noh kay-koh gah ah-ree-mahss", exEn: "There is an upward trend." },
@@ -2304,7 +2584,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       },
 
       async init() {
-        // 1. Load cached extended corpus immediately from IndexedDB
         const cached = await this.readCache('full_corpus_v1');
         if (Array.isArray(cached) && cached.length > 0) {
           this.mergeCorpus(cached);
@@ -2312,12 +2591,11 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           return;
         }
 
-        // 2. Otherwise automatically sync in background if online
-        this.setStatus(`Core baseline (${BUILTIN_VOCAB_DB.length} words) · Syncing 1k–6k+...`, true);
+        this.setStatus(`Core baseline (${BUILTIN_VOCAB_DB.length} words) - Syncing 1k-6k+...`, true);
         if (navigator.onLine !== false) {
-          this.syncAll(false);
+          await this.syncAll(false);
         } else {
-          this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) · Connect to auto-sync 6,000+`);
+          this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) - Connect to auto-sync 6,000+`);
         }
       },
 
@@ -2334,7 +2612,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
         const collected = [];
         try {
-          // 1. Kanjikana Core 1000 (True frequency ranks 1-1000)
           try {
             const core1k = await this.fetchJsonSafe('https://cdn.jsdelivr.net/gh/blossom-software/kanjikana-core-1000@main/kanjikana-core-1000.json');
             const list = Array.isArray(core1k) ? core1k : (core1k.words || []);
@@ -2342,11 +2619,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
               const norm = this.normalizeWord(entry, entry.rank || (130 + idx), 1);
               if (norm) collected.push(norm);
             });
-          } catch (e) {
-            console.warn('Core 1000 fetch notice:', e);
-          }
+          } catch (e) {}
 
-          // 2. OpenJLPT N5..N1 (Adds 6,000+ JLPT words + Tatoeba examples across 1k/2k/4k/6k+)
           const levels = [
             { code: 'n5', startRank: 200,  tier: 1 },
             { code: 'n4', startRank: 1001, tier: 2 },
@@ -2362,7 +2636,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             )
           );
 
-          // Also build an example lookup so Core 1000 words gain real sentences if matched
           const exampleByWord = new Map();
           results.forEach(r => {
             if (r.status !== 'fulfilled') return;
@@ -2377,7 +2650,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             });
           });
 
-          // Enrich Core 1000 entries that didn't have sentences
           collected.forEach(w => {
             if (w.exJa === `${w.kanji} (${w.kana})`) {
               const ex = exampleByWord.get(`${w.kanji}|${w.kana}`);
@@ -2388,7 +2660,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             }
           });
 
-          // Re-assign sequential ranks above built-ins so 1k / 2k / 4k / 6k buckets stay balanced
           const deduped = [];
           const seen = new Set(BUILTIN_VOCAB_DB.map(w => `${w.kanji}|${w.kana}`));
           for (const w of collected) {
@@ -2412,13 +2683,13 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             dealMatch();
             updateDashboard();
             this.setStatus(`Synced & cached offline: ${this.loadedWords.length.toLocaleString()} words`);
-            if (showFeedback) showAlert(`Synced ${this.loadedWords.length.toLocaleString()} Japanese words into offline storage!`, false);
+            if (showFeedback) showAlert(`Synced ${this.loadedWords.length.toLocaleString()} Japanese words into offline storage.`, false);
           } else {
-            this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) · Sync failed`);
-            if (showFeedback) showAlert('Could not download external word packs. Check internet connection or import a JSON/CSV deck in Settings.', true);
+            this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) - Sync failed`);
+            if (showFeedback) showAlert('Could not download external word packs. Check internet connection or import a JSON/CSV deck.', true);
           }
         } catch (err) {
-          this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) · Sync unavailable`);
+          this.setStatus(`Offline baseline (${BUILTIN_VOCAB_DB.length} words) - Sync unavailable`);
           if (showFeedback) showAlert('Network sync failed. You can still study offline or import a JSON/CSV deck.', true);
         } finally {
           this.syncing = false;
@@ -2460,7 +2731,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             const parsed = JSON.parse(text);
             rows = Array.isArray(parsed) ? parsed : (parsed.words || parsed.vocab || []);
           } else {
-            // Simple CSV: kanji,kana,en[,cat,exJa,exEn]
             const lines = text.split(/\r?\n/).filter(l => l.trim());
             lines.forEach((line, idx) => {
               const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
@@ -2478,7 +2748,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             });
           }
           const added = await CorpusEngine.importCustomList(rows);
-          if (added > 0) showAlert(`Imported ${added.toLocaleString()} words into offline storage!`, false);
+          if (added > 0) showAlert(`Imported ${added.toLocaleString()} words into offline storage.`, false);
           else showAlert('No valid words found in file. Expected JSON or CSV (kanji,kana,en).', true);
         } catch (err) {
           showAlert('Failed to parse deck file.', true);
@@ -2490,7 +2760,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // CURRICULUM & LOOKUPS (FILTERED vs UNFILTERED)
+    // CURRICULUM & LOOKUPS
     // =========================================================================
     const MASTER_VOCAB = [];
     const VOCAB_BY_KEY = new Map();
@@ -2537,10 +2807,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           : [state.activeGroupId]
       );
       let pool = MASTER_VOCAB.filter(w => allowedIds.has(getWordGroupId(w)));
-      // Fallback if selected high band hasn't synced yet while offline
-      if (pool.length === 0) {
-        pool = MASTER_VOCAB;
-      }
+      if (pool.length === 0) pool = MASTER_VOCAB;
       return pool;
     }
 
@@ -2566,9 +2833,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             window.addEventListener('click', unlock, { once: true });
             window.addEventListener('touchstart', unlock, { once: true });
           }
-        } catch (err) {
-          console.warn("Speech API notice:", err);
-        }
+        } catch (err) {}
       },
 
       loadVoices() {
@@ -2616,14 +2881,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
           if (chosen) utter.voice = chosen;
 
           window.speechSynthesis.speak(utter);
-        } catch (e) {
-          console.warn("Speech synthesis notice:", e);
-        }
+        } catch (e) {}
       }
     };
 
     // =========================================================================
-    // BACKGROUND CANVAS ENGINE (FIXED FONT + 30FPS BATTERY CAP)
+    // BACKGROUND CANVAS ENGINE
     // =========================================================================
     const BgEngine = {
       canvas: null,
@@ -2743,7 +3006,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (!this.running || !this.ctx || !this.canvas) return;
         this.animId = requestAnimationFrame((nextTs) => this.loop(nextTs));
 
-        // Cap to ~30fps to save mobile battery
         if (ts - this.lastFrame < 33) return;
         this.lastFrame = ts;
 
@@ -2841,6 +3103,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     const ACHIEVEMENTS_DEF = [
       { id: "batch_first", title: "Neural Link Established", desc: "Complete or validate your very first vocabulary cohort." },
+      { id: "sprint_5", title: "Sprint Momentum", desc: "Complete a 5-word Micro-Sprint checkpoint." },
       { id: "flush_burst", title: "Synapse Overdrive", desc: "Complete an active recall burst in Rapid Memory Flush mode." },
       { id: "flush_perfect", title: "Flawless Retention", desc: "Achieve 100% neural recall score on a Flush batch." },
       { id: "mastery_gate", title: "Cohort Domination", desc: "Validate 100% of an entire batch under testing validation." },
@@ -2874,7 +3137,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
               <svg class="icon icon-lg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
             </div>
             <div>
-              <div class="achievement-title">${escapeHTML(ach.title)} ${unlocked ? '✓' : ''}</div>
+              <div class="achievement-title">${escapeHTML(ach.title)} ${unlocked ? '[UNLOCKED]' : ''}</div>
               <div class="achievement-desc">${escapeHTML(ach.desc)}</div>
             </div>
           `;
@@ -2967,7 +3230,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function switchDailyCohort() {
       if (state.progressionMode === 'mastery-gate' && !isCohortAllMastered()) {
-        showAlert("Mastery Gate Active: Learn & validate 100% of current batch words before moving on!", true);
+        showAlert("Mastery Gate Active: Learn and validate 100% of current batch words before moving on.", true);
         return;
       }
       setCurrentGroupOffset(getCurrentGroupOffset() + 1);
@@ -3026,7 +3289,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       document.getElementById('dashDueBadge').textContent = dueWords.length;
       document.getElementById('navTestBadge').textContent = dueWords.length;
 
-      // Count mastered words *within* active pool so numerator & denominator always stay consistent
       const masteredInScope = pool.filter(w => Boolean(state.learnedMap[w.key])).length;
       const targetPool = pool.length;
       document.getElementById('dashTotalNum').textContent = masteredInScope.toLocaleString();
@@ -3043,7 +3305,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       TimeEngine.updateDisplay();
       checkMasteryBanner();
 
-      // Dynamic Frequency Group Breakdown
       const breakdownEl = document.getElementById('dashGroupBreakdown');
       if (breakdownEl) {
         breakdownEl.innerHTML = '';
@@ -3065,8 +3326,150 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // FLASHCARD DRILL
+    // FLASHCARDS + 5-WORD MICRO-SPRINTS (FEATURE #1)
     // =========================================================================
+    let sprintEnabled = SafeStorage.getItem('lex_sprint_enabled') !== 'false';
+    let sprintQueue = [];
+    let sprintQuizItems = [];
+    let sprintQuizIdx = 0;
+    let sprintQuizCorrect = 0;
+    let sprintQuizStart = 0;
+    let sprintPeakStreak = 0;
+    let sprintCurrStreak = 0;
+    let sprintLocked = false;
+
+    function updateSprintBar() {
+      const btn = document.getElementById('btnToggleSprint');
+      const lbl = document.getElementById('sprintCountLabel');
+      const runBtn = document.getElementById('btnRunSprintNow');
+      const dots = document.querySelectorAll('#sprintDots .sprint-dot');
+
+      if (btn) {
+        btn.textContent = sprintEnabled ? 'Sprint: ON' : 'Sprint: OFF';
+        btn.classList.toggle('active', sprintEnabled);
+      }
+      if (lbl) lbl.textContent = sprintEnabled ? `${sprintQueue.length} / 5` : 'Off';
+      if (runBtn) runBtn.style.display = (sprintEnabled && sprintQueue.length >= 2) ? 'inline-flex' : 'none';
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('done', sprintEnabled && idx < sprintQueue.length);
+      });
+    }
+
+    function toggleMicroSprint() {
+      sprintEnabled = !sprintEnabled;
+      SafeStorage.setItem('lex_sprint_enabled', sprintEnabled);
+      if (!sprintEnabled) exitMicroSprintQuiz();
+      updateSprintBar();
+    }
+
+    function startMicroSprintQuiz() {
+      if (sprintQueue.length === 0) return;
+      sprintQuizItems = [...sprintQueue].sort(() => 0.5 - Math.random());
+      sprintQuizIdx = 0;
+      sprintQuizCorrect = 0;
+      sprintQuizStart = Date.now();
+      sprintPeakStreak = 0;
+      sprintCurrStreak = 0;
+      sprintLocked = false;
+
+      document.getElementById('cardsMainView').style.display = 'none';
+      document.getElementById('sprintDoneView').style.display = 'none';
+      document.getElementById('sprintQuizView').style.display = 'block';
+      nextSprintQuizQuestion();
+    }
+
+    function exitMicroSprintQuiz() {
+      document.getElementById('sprintQuizView').style.display = 'none';
+      document.getElementById('sprintDoneView').style.display = 'none';
+      document.getElementById('cardsMainView').style.display = 'block';
+      renderCard();
+    }
+
+    function continueAfterSprint() {
+      sprintQueue = [];
+      updateSprintBar();
+      exitMicroSprintQuiz();
+    }
+
+    function nextSprintQuizQuestion() {
+      sprintLocked = false;
+      if (sprintQuizIdx >= sprintQuizItems.length) {
+        const elapsedSec = Math.max(0.5, (Date.now() - sprintQuizStart) / 1000);
+        const avgSec = (elapsedSec / sprintQuizItems.length).toFixed(1);
+        const acc = Math.round((sprintQuizCorrect / sprintQuizItems.length) * 100);
+
+        document.getElementById('sprintQuizView').style.display = 'none';
+        document.getElementById('sprintDoneView').style.display = 'block';
+        document.getElementById('sprintDoneAcc').textContent = `${acc}%`;
+        document.getElementById('sprintDoneSpeed').textContent = `${avgSec}s`;
+        document.getElementById('sprintDoneStreak').textContent = String(sprintPeakStreak);
+        AchievementEngine.unlock('sprint_5');
+        return;
+      }
+
+      const word = sprintQuizItems[sprintQuizIdx];
+      document.getElementById('sprintQuizStep').textContent = `Sprint Check ${sprintQuizIdx + 1} / ${sprintQuizItems.length}`;
+
+      const useReading = (sprintQuizIdx % 3 === 1) && word.kanji !== word.kana;
+      document.getElementById('sprintQuizPrompt').textContent = word.kanji;
+      document.getElementById('sprintQuizSub').textContent = useReading
+        ? 'Select the correct reading (kana)'
+        : `${word.kana} - Select the English meaning`;
+
+      const optPool = (useReading
+        ? MASTER_VOCAB.filter(w => w.key !== word.key && w.kana !== word.kana)
+        : MASTER_VOCAB.filter(w => w.key !== word.key && FuzzyEngine.clean(w.en) !== FuzzyEngine.clean(word.en))
+      ).sort(() => 0.5 - Math.random());
+
+      const distractors = [];
+      const usedVals = new Set([useReading ? word.kana : FuzzyEngine.clean(word.en)]);
+      for (const d of optPool) {
+        const val = useReading ? d.kana : FuzzyEngine.clean(d.en);
+        if (!usedVals.has(val)) {
+          usedVals.add(val);
+          distractors.push(d);
+          if (distractors.length === 3) break;
+        }
+      }
+
+      const options = [word, ...distractors].sort(() => 0.5 - Math.random());
+      const grid = document.getElementById('sprintQuizOptions');
+      grid.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'test-btn-option';
+        btn.dataset.key = opt.key;
+        btn.textContent = useReading ? opt.kana : opt.en;
+        btn.addEventListener('click', () => {
+          if (sprintLocked) return;
+          sprintLocked = true;
+          if (opt.key === word.key) {
+            btn.classList.add('correct');
+            sprintQuizCorrect++;
+            sprintCurrStreak++;
+            if (sprintCurrStreak > sprintPeakStreak) sprintPeakStreak = sprintCurrStreak;
+            FlowEngine.recordHit(true);
+            setTimeout(() => {
+              sprintQuizIdx++;
+              nextSprintQuizQuestion();
+            }, 280);
+          } else {
+            btn.classList.add('wrong');
+            sprintCurrStreak = 0;
+            FlowEngine.recordMiss();
+            const rightBtn = Array.from(grid.children).find(b => b.dataset.key === word.key);
+            if (rightBtn) rightBtn.classList.add('correct');
+            setTimeout(() => {
+              sprintQuizIdx++;
+              nextSprintQuizQuestion();
+            }, 900);
+          }
+        });
+        grid.appendChild(btn);
+      });
+    }
+
     function renderCard() {
       if (!currentWord) syncCohort();
       if (!currentWord) return;
@@ -3078,7 +3481,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
       const statusTag = document.getElementById('cardStatusTag');
       if (statusTag) {
-        statusTag.textContent = isMastered ? 'Mastered ✓' : 'New';
+        statusTag.textContent = isMastered ? 'MASTERED' : 'NEW';
         statusTag.className = isMastered ? 'card-status-tag mastered' : 'card-status-tag';
       }
 
@@ -3099,8 +3502,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       document.getElementById('cardExEn').textContent = currentWord.exEn || '';
 
       const backStatus = document.getElementById('cardBackStatus');
-      backStatus.textContent = isMastered ? 'Mastered ✓' : 'Unlearned';
+      backStatus.textContent = isMastered ? 'Mastered' : 'Unlearned';
       backStatus.style.color = isMastered ? 'var(--accent-green)' : 'var(--text-dim)';
+      updateSprintBar();
     }
 
     function flipCard() {
@@ -3132,21 +3536,28 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function markLearned() {
       if (!currentWord) return;
-      const alreadyMastered = Boolean(state.learnedMap[currentWord.key]);
+      const learnedTarget = currentWord;
+      const alreadyMastered = Boolean(state.learnedMap[learnedTarget.key]);
 
       if (!alreadyMastered) {
         const today = getTodayKey();
-        state.learnedMap[currentWord.key] = {
+        state.learnedMap[learnedTarget.key] = {
           date: today,
           stage: 1,
           lastReviewed: Date.now(),
           nextReview: Date.now() + 86400000
         };
         saveLearnedMap();
+        FlowEngine.recordHit(true);
         updateDashboard();
         checkMasteryBanner();
+
+        if (sprintEnabled && !sprintQueue.some(w => w.key === learnedTarget.key)) {
+          sprintQueue.push(learnedTarget);
+          updateSprintBar();
+        }
       } else {
-        showAlert("Already mastered — SRS stages advance during Test reviews.", false);
+        showAlert("Already mastered - SRS stages advance during Test reviews.", false);
       }
 
       const nextUnlearnedIdx = state.cohort.findIndex((w, idx) => idx > state.currentIndex && !state.learnedMap[w.key]);
@@ -3157,12 +3568,18 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         if (firstUnlearned !== -1) {
           state.currentIndex = firstUnlearned;
         } else {
-          showAlert("Batch Mastered! Validation test available.", false);
+          showAlert("Batch Mastered. Validation test available.", false);
           state.currentIndex = (state.currentIndex + 1) % state.cohort.length;
         }
       }
 
       currentWord = state.cohort[state.currentIndex];
+
+      if (sprintEnabled && sprintQueue.length >= 5) {
+        startMicroSprintQuiz();
+        return;
+      }
+
       renderCard();
       renderSentences();
       renderReviewList(true);
@@ -3185,7 +3602,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // RAPID MEMORY FLUSH
+    // RAPID MEMORY FLUSH + INTERLEAVED PLAY (FEATURE #5)
     // =========================================================================
     let flushState = {
       stage: 'config',
@@ -3196,7 +3613,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       timerInterval: null,
       timerEndTime: null,
       results: [],
-      committed: false
+      committed: false,
+      interleavePairs: 0,
+      interleaveFirst: null,
+      interleaveLock: false,
+      interleaveTimer: null,
+      interleaveSolved: 0
     };
     let flushActiveWord = null;
 
@@ -3255,6 +3677,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         clearInterval(flushState.timerInterval);
         flushState.timerInterval = null;
       }
+      if (flushState.interleaveTimer) {
+        clearTimeout(flushState.interleaveTimer);
+        flushState.interleaveTimer = null;
+      }
       switchFlushView('config');
     }
 
@@ -3284,7 +3710,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       candidatePool = candidatePool.filter(w => !state.learnedMap[w.key]);
 
       if (candidatePool.length === 0) {
-        showAlert("All words in selected scope are already mastered! Switch Word Group or reset.", true);
+        showAlert("All words in selected scope are already mastered. Switch Word Group or reset.", true);
         return;
       }
 
@@ -3329,7 +3755,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         const speakBtn = document.createElement('button');
         speakBtn.className = 'btn';
         speakBtn.style.padding = '0.25rem 0.45rem';
-        speakBtn.speakBtn.style.fontSize = '0.68rem';
+        speakBtn.style.fontSize = '0.68rem';
         speakBtn.innerHTML = `<svg class="icon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg> Pronounce`;
         speakBtn.addEventListener('click', () => AudioEngine.speak(word.kana, state.speed));
 
@@ -3342,9 +3768,125 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       container.scrollTop = 0;
     }
 
+    function buildFlushInterleaveBoard() {
+      const grid = document.getElementById('flushInterleaveGrid');
+      const scoreEl = document.getElementById('flushInterleaveScore');
+      if (!grid) return;
+
+      if (flushState.interleaveTimer) {
+        clearTimeout(flushState.interleaveTimer);
+        flushState.interleaveTimer = null;
+      }
+      flushState.interleaveFirst = null;
+      flushState.interleaveLock = false;
+      flushState.interleaveSolved = 0;
+      grid.innerHTML = '';
+
+      if (scoreEl) scoreEl.textContent = `Pairs: ${flushState.interleavePairs}`;
+
+      const flushKeys = new Set(flushState.words.map(w => w.key));
+      // Prefer mastered words first, then any unrelated words not in current flush batch
+      const learnedPool = Object.keys(state.learnedMap)
+        .filter(k => !flushKeys.has(k))
+        .map(k => ALL_VOCAB_BY_KEY.get(k))
+        .filter(Boolean);
+
+      let sourcePool = learnedPool.length >= 4
+        ? learnedPool
+        : MASTER_VOCAB.filter(w => !flushKeys.has(w.key));
+
+      if (sourcePool.length < 4) sourcePool = CorpusEngine.loadedWords.filter(w => !flushKeys.has(w.key));
+
+      const chosen = [...sourcePool].sort(() => 0.5 - Math.random()).slice(0, 4);
+      const tiles = [];
+      chosen.forEach(item => {
+        tiles.push({ key: item.key, kind: 'jp', item });
+        tiles.push({ key: item.key, kind: 'en', item });
+      });
+      tiles.sort(() => 0.5 - Math.random());
+
+      tiles.forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'match-tile';
+        div.style.minHeight = '58px';
+        div.dataset.key = t.key;
+        if (t.kind === 'jp') {
+          const m = document.createElement('div');
+          m.className = 'tile-jp-main';
+          m.style.fontSize = '1rem';
+          m.textContent = t.item.kanji;
+          const s = document.createElement('div');
+          s.className = 'tile-jp-sub';
+          s.textContent = t.item.kana;
+          div.appendChild(m);
+          div.appendChild(s);
+        } else {
+          const e = document.createElement('div');
+          e.className = 'tile-en-main';
+          e.style.fontSize = '0.74rem';
+          e.textContent = t.item.en;
+          div.appendChild(e);
+        }
+
+        div.addEventListener('click', () => {
+          if (flushState.interleaveLock || div.classList.contains('solved')) return;
+          if (!flushState.interleaveFirst) {
+            flushState.interleaveFirst = div;
+            div.classList.add('selected');
+            return;
+          }
+          if (flushState.interleaveFirst === div) {
+            div.classList.remove('selected');
+            flushState.interleaveFirst = null;
+            return;
+          }
+          if (flushState.interleaveFirst.dataset.key === div.dataset.key) {
+            flushState.interleaveFirst.classList.add('solved');
+            div.classList.add('solved');
+            flushState.interleaveFirst = null;
+            flushState.interleavePairs++;
+            flushState.interleaveSolved++;
+            FlowEngine.recordHit(false);
+            if (scoreEl) scoreEl.textContent = `Pairs: ${flushState.interleavePairs}`;
+            if (flushState.interleaveSolved >= chosen.length) {
+              setTimeout(() => {
+                if (flushState.stage === 'timer') buildFlushInterleaveBoard();
+              }, 220);
+            }
+          } else {
+            flushState.interleaveLock = true;
+            const prev = flushState.interleaveFirst;
+            div.classList.add('wrong');
+            prev.classList.add('wrong');
+            FlowEngine.recordMiss();
+            flushState.interleaveTimer = setTimeout(() => {
+              div.classList.remove('wrong', 'selected');
+              prev.classList.remove('wrong', 'selected');
+              flushState.interleaveFirst = null;
+              flushState.interleaveLock = false;
+            }, 300);
+          }
+        });
+        grid.appendChild(div);
+      });
+    }
+
     function startFlushIntermission() {
       switchFlushView('timer');
       const clockEl = document.getElementById('flushCountdownTime');
+      const useInterleave = document.getElementById('cfgFlushInterleave').checked;
+      const box = document.getElementById('flushInterleaveBox');
+      const sub = document.getElementById('flushInterleaveSub');
+
+      flushState.interleavePairs = 0;
+      if (box) box.style.display = useInterleave ? 'block' : 'none';
+      if (sub) {
+        sub.textContent = useInterleave
+          ? 'Clear these unrelated pairs while your brain holds the new words in working memory.'
+          : 'Hold the definitions in active working memory until the countdown completes.';
+      }
+      if (useInterleave) buildFlushInterleaveBoard();
+
       flushState.timerEndTime = Date.now() + (flushState.timerSeconds * 1000);
       clockEl.textContent = formatTimeSec(flushState.timerSeconds);
 
@@ -3405,6 +3947,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const userText = input.value.trim();
       const evalResult = FuzzyEngine.evaluate(userText, flushActiveWord.en);
 
+      if (evalResult.match) FlowEngine.recordHit(true);
+      else FlowEngine.recordMiss();
+
       flushState.results.push({
         word: flushActiveWord,
         userAnswer: userText || '(Blank)',
@@ -3431,9 +3976,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         : 0;
 
       let feedback = "Retention confirmed. Synaptic pathways active.";
-      if (pct < 50) feedback = "Memory decay detected. Consider shortening retention timer.";
+      if (pct < 50) feedback = "Memory decay detected. Try a shorter delay or smaller batch.";
       else if (pct === 100) {
-        feedback = "Flawless score! Immediate active working memory confirmed.";
+        feedback = "Flawless score. Immediate active working memory confirmed.";
         AchievementEngine.unlock('flush_perfect');
       }
       AchievementEngine.unlock('flush_burst');
@@ -3560,7 +4105,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const commitBtn = document.getElementById('btnFlushCommit');
       if (commitBtn) {
         commitBtn.disabled = true;
-        commitBtn.textContent = `Committed (${count}) ✓`;
+        commitBtn.textContent = `Committed (${count})`;
       }
 
       saveLearnedMap();
@@ -3576,16 +4121,20 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // RETENTION & VALIDATION TEST (100% VALIDATION + SRS RE-QUEUE)
+    // ACTIVE MIXED DRILLS & SRS TEST (FEATURE #4 & #6)
     // =========================================================================
+    let testMode = 'srs'; // 'srs' | 'mixed' | 'cloze' | 'reading' | 'audio'
     let testQueue = [];
     let currentTestWord = null;
+    let currentQuestionKind = 'meaning'; // 'meaning' | 'cloze' | 'reading' | 'audio'
     let testLocked = false;
     let isCohortValidationActive = false;
     let testSessionTotal = 0;
-    let testCorrectCount = 0;
+    let testQuestionIdx = 0;
     let testMissedKeys = new Set();
     let testRequeuedOnce = new Set();
+    let testQuestionStart = 0;
+    let testResponseTimes = [];
 
     function setValidationUi(active) {
       isCohortValidationActive = active;
@@ -3593,19 +4142,68 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       if (cancelBtn) cancelBtn.style.display = active ? 'inline-flex' : 'none';
     }
 
+    function updateTestModePills() {
+      document.querySelectorAll('#testModePills .mode-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tmode === testMode);
+      });
+    }
+
+    function launchTestMode(mode) {
+      testMode = mode || 'srs';
+      setValidationUi(false);
+      updateTestModePills();
+      switchTab('test', true);
+
+      if (mode === 'srs') {
+        initDueSRSTest();
+        return;
+      }
+
+      // Build 10-item active drill from cohort + active group
+      const activePool = getActivePool();
+      const baseSource = state.cohort.length >= 10 ? state.cohort : activePool;
+      let candidates = [...baseSource];
+
+      if (mode === 'reading') {
+        const kanjiOnly = candidates.filter(w => w.kanji !== w.kana);
+        candidates = kanjiOnly.length >= 4 ? kanjiOnly : activePool.filter(w => w.kanji !== w.kana);
+      } else if (mode === 'cloze') {
+        const withSentences = candidates.filter(w => w.exJa && w.exJa !== `${w.kanji} (${w.kana})`);
+        if (withSentences.length >= 4) candidates = withSentences;
+      }
+
+      if (candidates.length === 0) candidates = CorpusEngine.loadedWords;
+
+      testQueue = [...candidates].sort(() => 0.5 - Math.random()).slice(0, 10);
+      testSessionTotal = testQueue.length;
+      testQuestionIdx = 0;
+      testMissedKeys = new Set();
+      testRequeuedOnce = new Set();
+      testResponseTimes = [];
+
+      document.getElementById('testArea').style.display = 'block';
+      document.getElementById('testEmptyMessage').style.display = 'none';
+      nextTestQuestion();
+    }
+
     function cancelCohortValidation() {
       setValidationUi(false);
+      testMode = 'srs';
+      updateTestModePills();
       initDueSRSTest();
     }
 
     function initDueSRSTest() {
       setValidationUi(false);
+      testMode = 'srs';
+      updateTestModePills();
       document.getElementById('testInstruction').textContent = "Choose the correct definition. Missed words re-queue and reset interval stage.";
       testQueue = getDueSRSWords().sort(() => 0.5 - Math.random());
       testSessionTotal = testQueue.length;
-      testCorrectCount = 0;
+      testQuestionIdx = 0;
       testMissedKeys = new Set();
       testRequeuedOnce = new Set();
+      testResponseTimes = [];
 
       const testArea = document.getElementById('testArea');
       const emptyMsg = document.getElementById('testEmptyMessage');
@@ -3613,8 +4211,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       if (testQueue.length === 0) {
         testArea.style.display = 'none';
         emptyMsg.style.display = 'block';
-        document.getElementById('testSummaryTitle').textContent = 'All clear! No words currently due for SRS review.';
-        document.getElementById('testSummarySub').textContent = 'Practice new cards or test mastered vocabulary.';
+        document.getElementById('testSummaryStats').style.display = 'none';
+        document.getElementById('testSummaryTitle').textContent = 'All clear. No words currently due for SRS review.';
+        document.getElementById('testSummarySub').textContent = 'Try Mixed Drill, Sentence Cloze, Reading, or Audio Only above.';
         return;
       }
 
@@ -3624,14 +4223,17 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     function startCohortValidationTest() {
+      testMode = 'srs';
+      updateTestModePills();
       setValidationUi(true);
-      switchTab('test');
-      document.getElementById('testInstruction').textContent = "Batch Validation: Score 100% (0 mistakes) to graduate this cohort!";
+      switchTab('test', true);
+      document.getElementById('testInstruction').textContent = "Batch Validation: Score 100% (0 mistakes) to graduate this cohort.";
       testQueue = [...state.cohort].sort(() => 0.5 - Math.random());
       testSessionTotal = testQueue.length;
-      testCorrectCount = 0;
+      testQuestionIdx = 0;
       testMissedKeys = new Set();
       testRequeuedOnce = new Set();
+      testResponseTimes = [];
 
       document.getElementById('testArea').style.display = 'block';
       document.getElementById('testEmptyMessage').style.display = 'none';
@@ -3640,7 +4242,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function startCustomReviewTest() {
       setValidationUi(false);
-      document.getElementById('testInstruction').textContent = "Practice Drill: Testing up to 20 mastered words.";
+      testMode = 'mixed';
+      updateTestModePills();
       const allMastered = Object.keys(state.learnedMap).map(k => ALL_VOCAB_BY_KEY.get(k)).filter(Boolean);
       if (allMastered.length === 0) {
         showAlert("No mastered words to test yet.", true);
@@ -3648,13 +4251,74 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       }
       testQueue = allMastered.sort(() => 0.5 - Math.random()).slice(0, 20);
       testSessionTotal = testQueue.length;
-      testCorrectCount = 0;
+      testQuestionIdx = 0;
       testMissedKeys = new Set();
       testRequeuedOnce = new Set();
+      testResponseTimes = [];
 
       document.getElementById('testArea').style.display = 'block';
       document.getElementById('testEmptyMessage').style.display = 'none';
       nextTestQuestion();
+    }
+
+    function buildClozeSentence(word) {
+      const sent = word.exJa || '';
+      if (!sent || sent === `${word.kanji} (${word.kana})`) return null;
+
+      // 1. Exact kanji match
+      if (word.kanji && sent.includes(word.kanji)) {
+        return sent.replace(word.kanji, '______');
+      }
+
+      // 2. Conjugated stem match for kanji verbs/adjectives
+      const hasKanji = /[\u4e00-\u9faf]/.test(word.kanji || '');
+      if (hasKanji && word.kanji.length >= 2) {
+        for (let len = word.kanji.length - 1; len >= 1; len--) {
+          const stem = word.kanji.slice(0, len);
+          if (!/[\u4e00-\u9faf]/.test(stem)) continue;
+          const idx = sent.indexOf(stem);
+          if (idx !== -1) {
+            let end = idx + stem.length;
+            while (end < sent.length && /[\u3040-\u309f]/.test(sent[end])) {
+              end++;
+              // Stop if hitting common particles after short stem match
+              if (end - (idx + stem.length) >= 4) break;
+            }
+            const replaced = sent.slice(0, idx) + '______' + sent.slice(end);
+            return replaced;
+          }
+        }
+      }
+
+      // 3. Exact kana match (multi-char)
+      if (word.kana && word.kana.length >= 2 && sent.includes(word.kana)) {
+        return sent.replace(word.kana, '______');
+      }
+      return null;
+    }
+
+    function resolveQuestionKind(word) {
+      if (isCohortValidationActive) return 'meaning';
+      if (testMode === 'srs') return 'meaning';
+      if (testMode === 'cloze') return buildClozeSentence(word) ? 'cloze' : 'meaning';
+      if (testMode === 'reading') return word.kanji !== word.kana ? 'reading' : 'meaning';
+      if (testMode === 'audio') return 'audio';
+
+      // 'mixed': rotate through all 4 active modes
+      const cycle = ['meaning', 'cloze', 'reading', 'audio'];
+      let pick = cycle[testQuestionIdx % cycle.length];
+      if (pick === 'cloze' && !buildClozeSentence(word)) pick = 'meaning';
+      if (pick === 'reading' && word.kanji === word.kana) pick = 'audio';
+      return pick;
+    }
+
+    function playCurrentTestAudio() {
+      if (!currentTestWord) return;
+      if (currentQuestionKind === 'cloze' && currentTestWord.exJa) {
+        AudioEngine.speak(currentTestWord.exJa, state.speed);
+      } else {
+        AudioEngine.speak(currentTestWord.kana, state.speed);
+      }
     }
 
     function nextTestQuestion() {
@@ -3666,11 +4330,35 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         const wasValidation = isCohortValidationActive;
         setValidationUi(false);
 
+        const statsGrid = document.getElementById('testSummaryStats');
+        if (testSessionTotal > 0 && testResponseTimes.length > 0) {
+          const avgSec = testResponseTimes.reduce((a, b) => a + b, 0) / testResponseTimes.length;
+          const prevAvg = parseFloat(SafeStorage.getItem('lex_last_test_speed'));
+          SafeStorage.setItem('lex_last_test_speed', avgSec.toFixed(2));
+
+          const firstTry = Math.max(0, testSessionTotal - testMissedKeys.size);
+          const acc = Math.round((firstTry / testSessionTotal) * 100);
+
+          statsGrid.style.display = 'grid';
+          document.getElementById('sumTestAcc').textContent = `${acc}%`;
+          document.getElementById('sumTestSpeed').textContent = `${avgSec.toFixed(1)}s`;
+          if (!isNaN(prevAvg)) {
+            const diff = avgSec - prevAvg;
+            document.getElementById('sumTestPace').textContent = diff <= 0
+              ? `${Math.abs(diff).toFixed(1)}s faster`
+              : `+${diff.toFixed(1)}s slower`;
+          } else {
+            document.getElementById('sumTestPace').textContent = 'Baseline';
+          }
+        } else {
+          statsGrid.style.display = 'none';
+        }
+
         if (wasValidation) {
           if (testMissedKeys.size === 0 && testSessionTotal > 0) {
-            document.getElementById('testSummaryTitle').textContent = `Cohort Validated 100% (${testSessionTotal}/${testSessionTotal})!`;
+            document.getElementById('testSummaryTitle').textContent = `Cohort Validated 100% (${testSessionTotal}/${testSessionTotal})`;
             document.getElementById('testSummarySub').textContent = 'Next cohort unlocked and ready.';
-            showAlert("Batch Validation Complete (100%)! Cohort graduated.", false);
+            showAlert("Batch Validation Complete (100%). Cohort graduated.", false);
             AchievementEngine.unlock('mastery_gate');
             AchievementEngine.unlock('batch_first');
             setCurrentGroupOffset(getCurrentGroupOffset() + 1);
@@ -3679,14 +4367,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
             const passed = Math.max(0, testSessionTotal - testMissedKeys.size);
             document.getElementById('testSummaryTitle').textContent = `Validation Incomplete: ${passed} / ${testSessionTotal} First-Try`;
             document.getElementById('testSummarySub').textContent = `Missed ${testMissedKeys.size} word(s). 100% accuracy is required to graduate the cohort.`;
-            showAlert(`Validation requires 100% accuracy (${testMissedKeys.size} missed). Retry when ready!`, true);
+            showAlert(`Validation requires 100% accuracy (${testMissedKeys.size} missed). Retry when ready.`, true);
           }
         } else if (testSessionTotal > 0) {
           const firstTry = Math.max(0, testSessionTotal - testMissedKeys.size);
-          document.getElementById('testSummaryTitle').textContent = `Session Complete: ${firstTry} / ${testSessionTotal} First-Try Accuracy`;
+          document.getElementById('testSummaryTitle').textContent = `Drill Complete: ${firstTry} / ${testSessionTotal} First-Try`;
           document.getElementById('testSummarySub').textContent = testMissedKeys.size > 0
-            ? `${testMissedKeys.size} missed word(s) remain due or reset to Stage 1.`
-            : 'Perfect review session!';
+            ? `${testMissedKeys.size} missed word(s) flagged for extra review.`
+            : 'Clean sweep. Keep the streak going.';
         }
 
         updateDashboard();
@@ -3694,52 +4382,87 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       }
 
       currentTestWord = testQueue[0];
+      currentQuestionKind = resolveQuestionKind(currentTestWord);
+      testQuestionIdx++;
+      testQuestionStart = Date.now();
+
       document.getElementById('testProgressLabel').textContent = `Remaining: ${testQueue.length}`;
-      document.getElementById('testKanji').textContent = currentTestWord.kanji;
-      document.getElementById('testKana').textContent = currentTestWord.kana;
-      document.getElementById('testPhonetic').textContent = `[ ${currentTestWord.phonetic} ]`;
 
-      const curCleanEn = FuzzyEngine.clean(currentTestWord.en);
-      const curKanji = currentTestWord.kanji;
-      const curKana = currentTestWord.kana;
+      const jpEl = document.getElementById('testKanji');
+      const kanaEl = document.getElementById('testKana');
+      const phonEl = document.getElementById('testPhonetic');
+      const badgeEl = document.getElementById('testKindBadge');
+      const instEl = document.getElementById('testInstruction');
 
-      const candidateDistractors = MASTER_VOCAB.filter(w => {
+      jpEl.style.fontSize = '';
+      jpEl.innerHTML = '';
+
+      if (currentQuestionKind === 'cloze') {
+        badgeEl.textContent = 'SENTENCE CLOZE';
+        const cloze = buildClozeSentence(currentTestWord) || currentTestWord.exJa;
+        const parts = cloze.split('______');
+        parts.forEach((p, i) => {
+          jpEl.append(document.createTextNode(p));
+          if (i < parts.length - 1) {
+            const blank = document.createElement('span');
+            blank.className = 'cloze-blank';
+            blank.textContent = '______';
+            jpEl.appendChild(blank);
+          }
+        });
+        jpEl.style.fontSize = 'clamp(1.2rem, 4.5vw, 1.55rem)';
+        kanaEl.textContent = currentTestWord.exEn || currentTestWord.en;
+        phonEl.textContent = 'Fill in the missing Japanese word';
+        instEl.textContent = 'Select the word that completes the sentence.';
+      } else if (currentQuestionKind === 'reading') {
+        badgeEl.textContent = 'READING CHECK';
+        jpEl.textContent = currentTestWord.kanji;
+        kanaEl.textContent = currentTestWord.en;
+        phonEl.textContent = '[ Reading Hidden ]';
+        instEl.textContent = 'Select the correct kana reading for this kanji.';
+      } else if (currentQuestionKind === 'audio') {
+        badgeEl.textContent = 'AUDIO ONLY';
+        jpEl.textContent = '[ LISTEN ]';
+        kanaEl.textContent = 'Text hidden until answered';
+        phonEl.textContent = 'Tap Audio above to replay';
+        instEl.textContent = 'Listen to the Japanese pronunciation and pick its meaning.';
+        AudioEngine.speak(currentTestWord.kana, state.speed);
+      } else {
+        badgeEl.textContent = 'MEANING';
+        jpEl.textContent = currentTestWord.kanji;
+        kanaEl.textContent = currentTestWord.kana;
+        phonEl.textContent = `[ ${currentTestWord.phonetic} ]`;
+        instEl.textContent = isCohortValidationActive
+          ? 'Batch Validation: Answer all correctly to graduate this cohort.'
+          : 'Choose the correct English definition.';
+      }
+
+      // Build 3 unique distractors
+      const isReading = currentQuestionKind === 'reading';
+      const isCloze = currentQuestionKind === 'cloze';
+      const targetSig = isReading
+        ? currentTestWord.kana
+        : (isCloze ? currentTestWord.kanji : FuzzyEngine.clean(currentTestWord.en));
+
+      const allCandidates = [...MASTER_VOCAB, ...CorpusEngine.loadedWords];
+      const shuffledPool = allCandidates.filter(w => {
         if (w.key === currentTestWord.key) return false;
-        if (w.kanji === curKanji || w.kana === curKana) return false;
-        if (FuzzyEngine.clean(w.en) === curCleanEn) return false;
+        if (w.kanji === currentTestWord.kanji || w.kana === currentTestWord.kana) return false;
+        if (!isReading && !isCloze && FuzzyEngine.clean(w.en) === targetSig) return false;
         return true;
       }).sort(() => 0.5 - Math.random());
 
       const picked = [];
-      const usedMeanings = new Set([curCleanEn]);
+      const usedSigs = new Set([targetSig]);
       const usedKeys = new Set([currentTestWord.key]);
 
-      for (const dist of candidateDistractors) {
-        const cleanMean = FuzzyEngine.clean(dist.en);
-        if (!usedMeanings.has(cleanMean) && !usedKeys.has(dist.key)) {
+      for (const dist of shuffledPool) {
+        const sig = isReading ? dist.kana : (isCloze ? dist.kanji : FuzzyEngine.clean(dist.en));
+        if (!usedSigs.has(sig) && !usedKeys.has(dist.key)) {
           picked.push(dist);
-          usedMeanings.add(cleanMean);
+          usedSigs.add(sig);
           usedKeys.add(dist.key);
           if (picked.length === 3) break;
-        }
-      }
-
-      if (picked.length < 3) {
-        const fallbackDistractors = CorpusEngine.loadedWords.filter(w => {
-          if (w.key === currentTestWord.key || usedKeys.has(w.key)) return false;
-          if (w.kanji === curKanji || w.kana === curKana) return false;
-          const cleanMean = FuzzyEngine.clean(w.en);
-          return !usedMeanings.has(cleanMean);
-        }).sort(() => 0.5 - Math.random());
-
-        for (const dist of fallbackDistractors) {
-          const cleanMean = FuzzyEngine.clean(dist.en);
-          if (!usedMeanings.has(cleanMean) && !usedKeys.has(dist.key)) {
-            picked.push(dist);
-            usedMeanings.add(cleanMean);
-            usedKeys.add(dist.key);
-            if (picked.length === 3) break;
-          }
         }
       }
 
@@ -3751,7 +4474,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         const btn = document.createElement('button');
         btn.className = 'test-btn-option';
         btn.dataset.key = opt.key;
-        btn.textContent = opt.en;
+        if (isReading) btn.textContent = opt.kana;
+        else if (isCloze) btn.textContent = opt.kanji === opt.kana ? opt.kanji : `${opt.kanji} (${opt.kana})`;
+        else btn.textContent = opt.en;
         btn.addEventListener('click', () => handleTestAnswer(opt.key, btn));
         grid.appendChild(btn);
       });
@@ -3761,29 +4486,44 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       if (testLocked || !currentTestWord) return;
       testLocked = true;
 
+      const elapsed = Math.min(30, Math.max(0.2, (Date.now() - testQuestionStart) / 1000));
+      testResponseTimes.push(elapsed);
+
+      // Reveal text in audio-only / reading mode after answering
+      if (currentQuestionKind === 'audio' || currentQuestionKind === 'reading') {
+        document.getElementById('testKanji').textContent = currentTestWord.kanji;
+        document.getElementById('testKana').textContent = `${currentTestWord.kana} - ${currentTestWord.en}`;
+        document.getElementById('testPhonetic').textContent = `[ ${currentTestWord.phonetic} ]`;
+      }
+
       const isCorrect = selectedKey === currentTestWord.key;
 
       if (isCorrect) {
         btnElement.classList.add('correct');
-        testCorrectCount++;
-        const entry = state.learnedMap[currentTestWord.key] || { stage: 1 };
-        const nextStage = testMissedKeys.has(currentTestWord.key)
-          ? 1
-          : Math.min(6, (entry.stage || 1) + 1);
-        const intervalDays = SRS_INTERVALS_DAYS[nextStage - 1];
+        FlowEngine.recordHit(true);
 
-        state.learnedMap[currentTestWord.key] = {
-          date: entry.date || getTodayKey(),
-          stage: nextStage,
-          lastReviewed: Date.now(),
-          nextReview: Date.now() + (intervalDays * 86400000)
-        };
-        saveLearnedMap();
+        if (state.learnedMap[currentTestWord.key] || testMode === 'srs' || isCohortValidationActive) {
+          const entry = state.learnedMap[currentTestWord.key] || { stage: 1 };
+          const nextStage = testMissedKeys.has(currentTestWord.key)
+            ? 1
+            : Math.min(6, (entry.stage || 1) + 1);
+          const intervalDays = SRS_INTERVALS_DAYS[nextStage - 1];
+
+          state.learnedMap[currentTestWord.key] = {
+            date: entry.date || getTodayKey(),
+            stage: nextStage,
+            lastReviewed: Date.now(),
+            nextReview: Date.now() + (intervalDays * 86400000)
+          };
+          saveLearnedMap();
+        }
 
         testQueue.shift();
         setTimeout(() => nextTestQuestion(), 380);
       } else {
         btnElement.classList.add('wrong');
+        FlowEngine.recordMiss();
+
         const correctBtn = Array.from(document.querySelectorAll('.test-btn-option'))
           .find(b => b.dataset.key === currentTestWord.key);
         if (correctBtn) correctBtn.classList.add('correct');
@@ -3793,26 +4533,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
         if (state.learnedMap[failedWord.key]) {
           state.learnedMap[failedWord.key].stage = 1;
-          // Keep immediately due until answered correctly
           state.learnedMap[failedWord.key].nextReview = Date.now();
           saveLearnedMap();
         }
 
         testQueue.shift();
-        // Re-queue missed item once later in the active session (when not strictly failing cohort validation)
         if (!isCohortValidationActive && !testRequeuedOnce.has(failedWord.key)) {
           testRequeuedOnce.add(failedWord.key);
           const insertPos = Math.min(testQueue.length, 3);
           testQueue.splice(insertPos, 0, failedWord);
         }
 
-        showAlert(`Incorrect. "${failedWord.kanji}" reset to Stage 1.`);
+        showAlert(`Incorrect. "${failedWord.kanji}" (${failedWord.kana}) = ${failedWord.en}`);
         setTimeout(() => nextTestQuestion(), 1200);
       }
     }
 
     // =========================================================================
-    // SENTENCES (SAFE EVENT BINDING)
+    // SENTENCES
     // =========================================================================
     function changeSentencePage(step) {
       const maxPages = Math.max(1, Math.ceil(state.cohort.length / state.sentencePageSize));
@@ -3831,7 +4569,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       const pageSlice = state.cohort.slice(start, end);
 
       const label = document.getElementById('sentencePageLabel');
-      if (label) label.textContent = totalItems > 0 ? `Words ${start + 1}–${end} of ${totalItems}` : 'No words';
+      if (label) label.textContent = totalItems > 0 ? `Words ${start + 1}-${end} of ${totalItems}` : 'No words';
 
       const prevBtn = document.getElementById('btnSentencesPrev');
       const nextBtn = document.getElementById('btnSentencesNext');
@@ -4031,28 +4769,142 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     }
 
     // =========================================================================
-    // MATCH MODE (RACE-SAFE + COMPLETION BANNER)
+    // MATCH MODE + 60s SPEED BLITZ + COMBO + PERSONAL BEST (FEATURE #3)
     // =========================================================================
     let matchFirst = null;
     let matchLock = false;
     let matchResetTimer = null;
     let matchSolvedPairs = 0;
     let matchTotalPairs = 0;
+    let matchBlitzMode = false;
+    let matchTimerInterval = null;
+    let matchStartTime = 0;
+    let matchCombo = 0;
+    let matchPeakCombo = 0;
+    let matchBlitzPairs = 0;
+    let matchBestMap = JSON.parse(SafeStorage.getItem('lex_match_best') || '{}');
 
-    function setMatchSize(num) {
-      state.matchCount = num;
-      SafeStorage.setItem('lex_match_count', num);
+    function updateMatchButtons() {
       document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-      const activeBtn = document.getElementById(`btnMatch${num}`);
-      if (activeBtn) activeBtn.classList.add('active');
-      dealMatch();
+      if (matchBlitzMode) {
+        const b = document.getElementById('btnMatchBlitz');
+        if (b) b.classList.add('active');
+      } else {
+        const b = document.getElementById(`btnMatch${state.matchCount}`);
+        if (b) b.classList.add('active');
+      }
     }
 
-    function dealMatch() {
+    function setMatchSize(num) {
+      matchBlitzMode = false;
+      state.matchCount = num;
+      SafeStorage.setItem('lex_match_count', num);
+      updateMatchButtons();
+      dealMatch(true);
+    }
+
+    function setMatchBlitz(enabled) {
+      matchBlitzMode = Boolean(enabled);
+      updateMatchButtons();
+      dealMatch(true);
+    }
+
+    function stopMatchTimer() {
+      if (matchTimerInterval) {
+        clearInterval(matchTimerInterval);
+        matchTimerInterval = null;
+      }
+    }
+
+    function updateMatchTelemetryUI(elapsedSec = 0) {
+      const timerEl = document.getElementById('matchTimerVal');
+      const comboEl = document.getElementById('matchComboVal');
+      const clearedWrap = document.getElementById('matchClearedWrap');
+      const clearedVal = document.getElementById('matchClearedVal');
+      const bestEl = document.getElementById('matchBestVal');
+
+      const mult = matchCombo >= 8 ? 5 : matchCombo >= 5 ? 3 : matchCombo >= 2 ? 2 : 1;
+      if (comboEl) {
+        comboEl.textContent = `x${mult} (${matchCombo})`;
+        comboEl.className = mult >= 2 ? 'combo-hot' : '';
+      }
+
+      if (matchBlitzMode) {
+        const rem = Math.max(0, 60 - elapsedSec);
+        if (timerEl) timerEl.textContent = `${rem.toFixed(1)}s`;
+        if (clearedWrap) clearedWrap.style.display = 'inline';
+        if (clearedVal) clearedVal.textContent = String(matchBlitzPairs);
+        const best = matchBestMap['blitz'];
+        if (bestEl) bestEl.textContent = best ? `${best} pairs` : '--';
+      } else {
+        if (timerEl) timerEl.textContent = `${elapsedSec.toFixed(1)}s`;
+        if (clearedWrap) clearedWrap.style.display = 'none';
+        const best = matchBestMap[String(state.matchCount)];
+        if (bestEl) bestEl.textContent = best ? `${Number(best).toFixed(1)}s` : '--';
+      }
+    }
+
+    function startMatchClockIfNeeded() {
+      if (matchTimerInterval || matchStartTime !== 0) return;
+      matchStartTime = Date.now();
+      matchTimerInterval = setInterval(() => {
+        const elapsed = (Date.now() - matchStartTime) / 1000;
+        if (matchBlitzMode && elapsed >= 60) {
+          stopMatchTimer();
+          finishMatchRound(60);
+          return;
+        }
+        updateMatchTelemetryUI(elapsed);
+      }, 100);
+    }
+
+    function finishMatchRound(elapsedSec) {
+      stopMatchTimer();
+      const grid = document.getElementById('matrixGrid');
+      const banner = document.getElementById('matchCompleteBanner');
+      const titleEl = document.getElementById('matchCompleteTitle');
+      const subEl = document.getElementById('matchCompleteSub');
+      if (grid) grid.style.display = 'none';
+      if (banner) banner.style.display = 'block';
+
+      if (matchBlitzMode) {
+        const prev = Number(matchBestMap['blitz']) || 0;
+        const isBest = matchBlitzPairs > prev;
+        if (isBest && matchBlitzPairs > 0) {
+          matchBestMap['blitz'] = matchBlitzPairs;
+          SafeStorage.setItem('lex_match_best', JSON.stringify(matchBestMap));
+        }
+        if (titleEl) titleEl.textContent = isBest && matchBlitzPairs > 0 ? '60s Blitz Complete - NEW PERSONAL BEST' : '60s Blitz Complete';
+        if (subEl) subEl.textContent = `Cleared: ${matchBlitzPairs} pairs · Peak Combo: ${matchPeakCombo} · Best: ${matchBestMap['blitz'] || 0} pairs`;
+        updateMatchTelemetryUI(60);
+      } else {
+        const key = String(state.matchCount);
+        const prev = Number(matchBestMap[key]);
+        const isBest = !prev || elapsedSec < prev;
+        if (isBest) {
+          matchBestMap[key] = Number(elapsedSec.toFixed(1));
+          SafeStorage.setItem('lex_match_best', JSON.stringify(matchBestMap));
+        }
+        if (titleEl) titleEl.textContent = isBest ? 'All Pairs Matched - NEW PERSONAL BEST' : 'All Pairs Matched';
+        if (subEl) subEl.textContent = `Time: ${elapsedSec.toFixed(1)}s · Peak Combo: ${matchPeakCombo} · Best: ${Number(matchBestMap[key]).toFixed(1)}s`;
+        updateMatchTelemetryUI(elapsedSec);
+      }
+    }
+
+    function dealMatch(resetSession = true) {
       if (matchResetTimer) {
         clearTimeout(matchResetTimer);
         matchResetTimer = null;
       }
+      if (resetSession) {
+        stopMatchTimer();
+        matchStartTime = 0;
+        matchCombo = 0;
+        matchPeakCombo = 0;
+        matchBlitzPairs = 0;
+        updateMatchTelemetryUI(0);
+      }
+
       matchFirst = null;
       matchLock = false;
       matchSolvedPairs = 0;
@@ -4064,10 +4916,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       if (!grid) return;
       grid.innerHTML = '';
       grid.style.display = 'grid';
-      grid.className = `match-grid count-${state.matchCount}`;
+
+      const effectiveCount = matchBlitzMode ? 8 : state.matchCount;
+      grid.className = `match-grid count-${effectiveCount}`;
 
       const activePool = getActivePool();
-      const pairsNeeded = Math.min(Math.floor(state.matchCount / 2), MASTER_VOCAB.length);
+      const pairsNeeded = Math.min(Math.floor(effectiveCount / 2), MASTER_VOCAB.length);
 
       let unlearned = state.cohort.filter(w => !state.learnedMap[w.key]);
       if (unlearned.length < pairsNeeded) {
@@ -4147,6 +5001,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
     function onTileClick(tile) {
       if (matchLock || tile.classList.contains('solved')) return;
+      startMatchClockIfNeeded();
 
       if (!matchFirst) {
         matchFirst = tile;
@@ -4165,17 +5020,30 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         tile.classList.add('solved');
         matchFirst = null;
         matchSolvedPairs++;
+        matchCombo++;
+        if (matchCombo > matchPeakCombo) matchPeakCombo = matchCombo;
+        if (matchBlitzMode) matchBlitzPairs++;
+        FlowEngine.recordHit(false);
+
+        const elapsed = matchStartTime ? (Date.now() - matchStartTime) / 1000 : 0;
+        updateMatchTelemetryUI(elapsed);
 
         if (matchSolvedPairs >= matchTotalPairs && matchTotalPairs > 0) {
-          setTimeout(() => {
-            const grid = document.getElementById('matrixGrid');
-            const banner = document.getElementById('matchCompleteBanner');
-            if (grid) grid.style.display = 'none';
-            if (banner) banner.style.display = 'block';
-          }, 260);
+          if (matchBlitzMode) {
+            setTimeout(() => {
+              if (matchBlitzMode && matchTimerInterval) dealMatch(false);
+            }, 180);
+          } else {
+            setTimeout(() => finishMatchRound(elapsed), 240);
+          }
         }
       } else {
         matchLock = true;
+        matchCombo = 0;
+        FlowEngine.recordMiss();
+        const elapsed = matchStartTime ? (Date.now() - matchStartTime) / 1000 : 0;
+        updateMatchTelemetryUI(elapsed);
+
         const firstTile = matchFirst;
         tile.classList.add('wrong');
         firstTile.classList.add('wrong');
@@ -4283,7 +5151,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       syncCohort();
       renderCard();
       renderSentences();
-      dealMatch();
+      dealMatch(true);
       updateDashboard();
       toggleSettings(false);
     }
@@ -4294,17 +5162,21 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
         state.timeMap = {};
         state.achievements = {};
         state.cohortOffsets = { '1k': 0, '2k': 0, '4k': 0, '6k': 0 };
+        sprintQueue = [];
         SafeStorage.removeItem('lex_learned_history');
         SafeStorage.removeItem('lex_study_time_map');
         SafeStorage.removeItem('lex_achievements');
         SafeStorage.removeItem('lex_cohort_offset');
         SafeStorage.removeItem('lex_cohort_offsets');
+        SafeStorage.removeItem('lex_daily_streak');
+        FlowEngine.dailyStreak = { count: 0, lastDate: '' };
+        FlowEngine.render();
         buildCurriculum();
         syncCohort();
         renderCard();
         renderSentences();
         renderReviewList(true);
-        dealMatch();
+        dealMatch(true);
         updateDashboard();
         toggleSettings(false);
       }
@@ -4313,7 +5185,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
     // =========================================================================
     // BOTTOM TABS CONTROLLER
     // =========================================================================
-    function switchTab(view) {
+    function switchTab(view, skipAutoTestInit = false) {
+      if (view !== 'match') stopMatchTimer();
+
       document.querySelectorAll('.bottom-tab-btn').forEach(b => b.classList.remove('active'));
       const tabs = ['dashboard', 'cards', 'flush', 'review', 'test', 'sentences', 'match'];
       tabs.forEach(t => {
@@ -4331,16 +5205,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       } else if (view === 'flush') {
         updateFlushBatchDisplay(flushState.batchSize);
         updateFlushTimerDisplay(flushState.timerSeconds);
-        // Preserve active timer/recall/preview session instead of wiping it
         switchFlushView(flushState.stage || 'config');
       } else if (view === 'review') {
         renderReviewList(true);
       } else if (view === 'test') {
-        if (!isCohortValidationActive) initDueSRSTest();
+        if (!skipAutoTestInit && !isCohortValidationActive) initDueSRSTest();
       } else if (view === 'sentences') {
         renderSentences();
       } else if (view === 'match') {
-        dealMatch();
+        updateMatchButtons();
+        dealMatch(true);
       }
 
       const activeBtn = Array.from(document.querySelectorAll('.bottom-tab-btn'))
@@ -4385,6 +5259,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       setTheme(state.theme);
       AudioEngine.init();
       BgEngine.init();
+      FlowEngine.init();
       TimeEngine.init();
       syncCohort();
       updateDashboard();
@@ -4394,21 +5269,16 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
       updateFlushBatchDisplay(flushState.batchSize);
       updateFlushTimerDisplay(flushState.timerSeconds);
 
-      const savedMatchBtn = document.getElementById(`btnMatch${state.matchCount}`);
-      if (savedMatchBtn) {
-        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
-        savedMatchBtn.classList.add('active');
-      }
-      dealMatch();
+      updateMatchButtons();
+      dealMatch(true);
 
-      // Load cached IndexedDB corpus or auto-sync 1k–6k+ in background
       await CorpusEngine.init();
       buildCurriculum();
       syncCohort();
       updateDashboard();
       renderCard();
       renderSentences();
-      dealMatch();
+      dealMatch(true);
     }
 
     if (document.readyState === 'loading') {
